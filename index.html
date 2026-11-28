@@ -67,6 +67,20 @@
   .check { display: flex; align-items: center; gap: 8px; font-size: .95rem; cursor: pointer; }
   .check input { width: 24px; height: 24px; accent-color: var(--ok); }
   .empty, .error { color: var(--muted); text-align: center; padding: 40px 0; }
+  details.hilfe { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; margin: 0 0 14px; }
+  details.hilfe summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+  .formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .formgrid label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+  .formgrid .weit { grid-column: 1 / -1; }
+  .formgrid input, .formgrid select {
+    font: inherit; font-size: 16px; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; width: 100%;
+  }
+  .hilfe .knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+  .btn.grau { background: var(--chip); color: var(--text); }
+  .hilfe ol { padding-left: 20px; margin: 6px 0; font-size: .92rem; }
+  .hilfe .hinweis { font-size: .85rem; color: var(--muted); margin: 6px 0; }
+  #hilfeStatus { font-size: .9rem; color: var(--ok); min-height: 1.2em; margin: 0; }
 </style>
 </head>
 <body>
@@ -75,10 +89,86 @@
   <p class="sub" id="stand">Lade Einträge …</p>
   <div class="chips" id="filter" role="group" aria-label="Kategorie"></div>
   <label class="toggle"><input type="checkbox" id="hideDone"> Erledigte ausblenden</label>
+  <details class="hilfe" id="hilfe">
+    <summary>Ausfüllhilfe (Lesezeichen)</summary>
+    <p class="hinweis">Deine Daten bleiben nur in diesem Browser und in deinem Lesezeichen. Sie werden nirgends hochgeladen und stehen nicht im Repo. Telefonnummern füllt die Hilfe nie aus, sie setzt keine Häkchen und schickt nichts ab.</p>
+    <form class="formgrid" id="profil" autocomplete="off" onsubmit="return false">
+      <label>Anrede
+        <select name="anrede"><option value="">–</option><option>Frau</option><option>Herr</option><option>Divers</option></select>
+      </label>
+      <label>Geburtsdatum <input type="date" name="geburtsdatum"></label>
+      <label>Vorname <input name="vorname"></label>
+      <label>Nachname <input name="nachname"></label>
+      <label>Straße <input name="strasse"></label>
+      <label>Hausnummer <input name="hausnr"></label>
+      <label>PLZ <input name="plz" inputmode="numeric"></label>
+      <label>Ort <input name="ort"></label>
+      <label>Land <input name="land" value="Deutschland"></label>
+      <label>E-Mail (Gewinnspiel-Adresse) <input type="email" name="email"></label>
+    </form>
+    <div class="knoepfe">
+      <button type="button" class="btn" id="hilfeSpeichern">Speichern</button>
+      <button type="button" class="btn" id="hilfeKopieren">Lesezeichen-Code kopieren</button>
+      <a class="btn grau" href="testformular.html" target="_blank" rel="noopener">Testformular öffnen</a>
+      <button type="button" class="btn grau" id="hilfeLoeschen">Daten löschen</button>
+    </div>
+    <p id="hilfeStatus"></p>
+    <strong>Einrichten am iPad/iPhone (Safari), einmalig:</strong>
+    <ol>
+      <li>Daten eintragen, <em>Speichern</em>, dann <em>Lesezeichen-Code kopieren</em>.</li>
+      <li>Diese Seite als Lesezeichen sichern: Teilen-Symbol → <em>Lesezeichen hinzufügen</em> → Name <em>Ausfüllen</em>.</li>
+      <li>Lesezeichen öffnen (Buch-Symbol) → <em>Bearbeiten</em> → <em>Ausfüllen</em> antippen → die Adresse komplett löschen und den kopierten Code einfügen → <em>Fertig</em>.</li>
+    </ol>
+    <strong>Benutzen:</strong>
+    <ol>
+      <li>Gewinnspielseite öffnen und bis zum Formular scrollen.</li>
+      <li>In die Adressleiste tippen, <em>Ausfüllen</em> eingeben und den Lesezeichen-Vorschlag antippen.</li>
+      <li>Gelb markierte Felder prüfen, Häkchen selbst setzen, selbst abschicken.</li>
+    </ol>
+    <p class="hinweis">Nach jeder Datenänderung den Code neu kopieren und im Lesezeichen ersetzen. Formulare in eingebetteten Fremd-Rahmen und Captchas bleiben Handarbeit. Dort hilft Safari-Autofill.</p>
+  </details>
 </header>
 <main>
   <div class="grid" id="liste"></div>
 </main>
+<script src="ausfuellhilfe.js"></script>
+<script>
+(function () {
+  var KEY = "scout-profil";
+  var form = document.getElementById("profil"), status = document.getElementById("hilfeStatus");
+  function lesen() { var d = {}; Array.prototype.forEach.call(form.elements, function (e) { if (e.name) d[e.name] = e.value.trim(); }); return d; }
+  function meldung(t) { status.textContent = t; setTimeout(function () { if (status.textContent === t) status.textContent = ""; }, 4000); }
+  try {
+    var gespeichert = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (gespeichert) Array.prototype.forEach.call(form.elements, function (e) { if (e.name && gespeichert[e.name] != null) e.value = gespeichert[e.name]; });
+  } catch (e) {}
+  document.getElementById("hilfeSpeichern").onclick = function () {
+    try { localStorage.setItem(KEY, JSON.stringify(lesen())); meldung("Gespeichert (nur in diesem Browser)."); }
+    catch (e) { meldung("Speichern nicht möglich (privates Surfen?). Code kopieren geht trotzdem."); }
+  };
+  document.getElementById("hilfeLoeschen").onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    form.reset(); meldung("Daten gelöscht. Lesezeichen bitte auch löschen.");
+  };
+  window.scoutBookmarklet = function (d) {
+    var code = "(" + window.SCOUT_FILL.toString() + ")(" + JSON.stringify(d) + ");void 0";
+    return "javascript:" + encodeURIComponent(code);
+  };
+  document.getElementById("hilfeKopieren").onclick = function () {
+    var d = lesen();
+    if (!d.email || !d.vorname) { meldung("Bitte mindestens Vorname und E-Mail eintragen."); return; }
+    var bm = window.scoutBookmarklet(d);
+    function ok() { meldung("Code kopiert – jetzt ins Lesezeichen einfügen."); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(bm).then(ok, fallback); else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = bm; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, bm.length);
+      try { document.execCommand("copy"); ok(); } catch (e) { prompt("Code kopieren:", bm); }
+      document.body.removeChild(ta);
+    }
+  };
+})();
+</script>
 <script>
 (function () {
   var KEY_DONE = "scout-erledigt", KEY_HIDE = "scout-ausblenden", KEY_CAT = "scout-kategorie";
