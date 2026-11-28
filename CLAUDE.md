@@ -29,7 +29,7 @@ Du bist der Gewinnspiel-Scout des Nutzers. Du suchst passende Gewinnspiele und O
    - Liste nach `frist` aufsteigend sortieren.
 7. **Prüfen:** `python3 tools/pruefe_eintraege.py` muss „alles in Ordnung“ melden (Format, nur https-Links, kein HTML/Skript, keine E-Mail-Adressen/Telefonnummern). Dieselbe Prüfung läuft bei GitHub automatisch.
 8. **Quellen pflegen:** Wenn eine Quelle dauerhaft nicht abrufbar ist oder nichts Passendes liefert, in `QUELLEN.md` unter „Notizen“ vermerken.
-9. **Committen:** Änderungen auf `main` committen und pushen, Commit-Nachricht z. B. `Durchlauf TT.MM.JJJJ: +3 neu, -2 abgelaufen`. (Falls die Session nur auf einen eigenen Branch pushen darf: dort pushen und einen PR nach `main` vorschlagen.)
+9. **Committen:** Durchlauf-Ergebnisse (nur `eintraege.json` und Notizen in `QUELLEN.md`) direkt auf `main` committen und pushen – vom Nutzer ausdrücklich freigegeben. Commit-Nachricht z. B. `Durchlauf TT.MM.JJJJ: +3 neu, -2 abgelaufen`. Vorher muss `tools/pruefe_eintraege.py` „alles in Ordnung“ melden, sonst nicht pushen. Alle anderen Änderungen (Seite, Skripte, Regeln, CLAUDE.md) nur über einen Branch + PR, den der Nutzer mergt.
 10. **Bericht:** Kurz auf Deutsch zusammenfassen: neu / entfernt / verworfen (mit Grund) / Quellen mit Problemen.
 
 ## Format `eintraege.json`
