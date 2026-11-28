@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gewinnspiel-Scout</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e3e1dc;
+    --accent: #1f6feb; --accent-soft: #e7f0ff; --warn: #b54708; --warn-soft: #fff1e0;
+    --urgent: #c4320a; --ok: #1a7f37; --ok-soft: #e6f4ea; --chip: #eceae5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --card: #1f1f23; --text: #ececf0; --muted: #a0a0a8; --line: #33333a;
+      --accent: #6ea8ff; --accent-soft: #1d2a40; --warn: #f0a35e; --warn-soft: #3a2a1a;
+      --urgent: #ff7a59; --ok: #5fd07a; --ok-soft: #1a3322; --chip: #2a2a30;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  header, main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 20px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    border: 0; background: var(--chip); color: var(--text); padding: 8px 14px;
+    border-radius: 999px; font-size: .95rem; cursor: pointer; min-height: 40px;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .toggle { display: flex; align-items: center; gap: 10px; margin: 4px 0 16px; font-size: .95rem; }
+  .toggle input { width: 22px; height: 22px; accent-color: var(--accent); }
+  .grid { display: grid; gap: 12px; grid-template-columns: 1fr; padding-bottom: 40px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .card.done { opacity: .5; }
+  .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .card h2 { font-size: 1.05rem; margin: 0; }
+  .frist { font-weight: 600; white-space: nowrap; font-size: .95rem; }
+  .frist.soon { color: var(--urgent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: .78rem; padding: 2px 8px; border-radius: 6px; background: var(--chip); color: var(--muted); }
+  .tag.konto, .tag.unchecked { background: var(--warn-soft); color: var(--warn); }
+  .gewinn { margin: 0; }
+  .meta { margin: 0; font-size: .88rem; color: var(--muted); }
+  .loesung {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--accent-soft); border-radius: 10px; padding: 8px 10px;
+  }
+  .loesung code { font-size: 1rem; font-weight: 600; font-family: ui-monospace, Menlo, monospace; word-break: break-word; }
+  .sich { font-size: .78rem; color: var(--muted); }
+  .actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 4px; }
+  .btn {
+    border: 0; border-radius: 10px; padding: 10px 14px; font-size: .95rem; cursor: pointer;
+    background: var(--accent); color: #fff; text-decoration: none; min-height: 44px;
+    display: inline-flex; align-items: center;
+  }
+  .btn.small { padding: 6px 10px; min-height: 34px; font-size: .85rem; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: .95rem; cursor: pointer; }
+  .check input { width: 24px; height: 24px; accent-color: var(--ok); }
+  .empty, .error { color: var(--muted); text-align: center; padding: 40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gewinnspiel-Scout</h1>
+  <p class="sub" id="stand">Lade Einträge …</p>
+  <div class="chips" id="filter" role="group" aria-label="Kategorie"></div>
+  <label class="toggle"><input type="checkbox" id="hideDone"> Erledigte ausblenden</label>
+</header>
+<main>
+  <div class="grid" id="liste"></div>
+</main>
+<script>
+(function () {
+  var KEY_DONE = "scout-erledigt", KEY_HIDE = "scout-ausblenden", KEY_CAT = "scout-kategorie";
+  var KATEGORIEN = ["Alle", "Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport"];
+  var daten = [], aktiv = "Alle";
+
+  function lade(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function speichere(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  var erledigt = lade(KEY_DONE, {});
+  aktiv = lade(KEY_CAT, "Alle");
+  var hide = document.getElementById("hideDone");
+  hide.checked = !!lade(KEY_HIDE, false);
+
+  function zuDatum(s) {
+    var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s || "");
+    return m ? new Date(+m[3], +m[2] - 1, +m[1], 23, 59) : null;
+  }
+  function tageBis(d) {
+    var heute = new Date(); heute.setHours(0, 0, 0, 0);
+    var ziel = new Date(d); ziel.setHours(0, 0, 0, 0);
+    return Math.round((ziel - heute) / 86400000);
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function filterZeichnen() {
+    var box = document.getElementById("filter");
+    box.innerHTML = "";
+    KATEGORIEN.forEach(function (k) {
+      var anzahl = k === "Alle" ? daten.length : daten.filter(function (x) { return x.kategorie === k; }).length;
+      var b = el("button", "chip", k + " (" + anzahl + ")");
+      b.type = "button";
+      b.setAttribute("aria-pressed", k === aktiv ? "true" : "false");
+      b.onclick = function () { aktiv = k; speichere(KEY_CAT, k); filterZeichnen(); listeZeichnen(); };
+      box.appendChild(b);
+    });
+  }
+
+  function karte(x) {
+    var istFertig = !!erledigt[x.url];
+    var c = el("article", "card" + (istFertig ? " done" : ""));
+
+    var top = el("div", "top");
+    top.appendChild(el("h2", "", x.titel));
+    var d = zuDatum(x.frist), t = d ? tageBis(d) : null;
+    var fr = el("span", "frist" + (t !== null && t <= 3 ? " soon" : ""),
+      t === 0 ? "heute!" : t === 1 ? "morgen" : "bis " + x.frist);
+    top.appendChild(fr);
+    c.appendChild(top);
+
+    var tags = el("div", "tags");
+    tags.appendChild(el("span", "tag", x.kategorie));
+    tags.appendChild(el("span", "tag", x.typ === "raetsel" ? "Rätsel" : "Gewinnspiel"));
+    if (x.konto_noetig) tags.appendChild(el("span", "tag konto", "Konto nötig"));
+    if (x.newsletter_noetig) tags.appendChild(el("span", "tag konto", "Newsletter nötig"));
+    if (x.geprueft === false) tags.appendChild(el("span", "tag unchecked", "Bedingungen ungeprüft"));
+    c.appendChild(tags);
+
+    c.appendChild(el("p", "gewinn", x.gewinn));
+    if (x.benoetigte_angaben) c.appendChild(el("p", "meta", "Angaben: " + x.benoetigte_angaben));
+    if (x.hinweis) c.appendChild(el("p", "meta", "Hinweis: " + x.hinweis));
+
+    if (x.loesung || x.typ === "raetsel") {
+      var l = el("div", "loesung");
+      if (x.loesung) {
+        l.appendChild(el("code", "", x.loesung));
+        var kb = el("button", "btn small", "Kopieren");
+        kb.type = "button";
+        kb.onclick = function () { kopiere(x.loesung, kb); };
+        l.appendChild(kb);
+      } else {
+        l.appendChild(el("span", "", "Lösung noch offen"));
+      }
+      if (x.sicherheit) l.appendChild(el("span", "sich", "Sicherheit: " + x.sicherheit));
+      c.appendChild(l);
+    }
+
+    var act = el("div", "actions");
+    var a = el("a", "btn", "Zum Gewinnspiel ↗");
+    a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    act.appendChild(a);
+    var lab = el("label", "check");
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = istFertig;
+    cb.onchange = function () {
+      if (cb.checked) erledigt[x.url] = new Date().toISOString().slice(0, 10); else delete erledigt[x.url];
+      speichere(KEY_DONE, erledigt);
+      listeZeichnen();
+    };
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode("erledigt"));
+    act.appendChild(lab);
+    c.appendChild(act);
+    return c;
+  }
+
+  function kopiere(text, knopf) {
+    function ok() { var alt = knopf.textContent; knopf.textContent = "Kopiert ✓"; setTimeout(function () { knopf.textContent = alt; }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); ok(); } catch (e) { prompt("Zum Kopieren:", text); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function listeZeichnen() {
+    var box = document.getElementById("liste");
+    box.innerHTML = "";
+    var heute = new Date(); heute.setHours(0, 0, 0, 0);
+    var sicht = daten.filter(function (x) {
+      if (aktiv !== "Alle" && x.kategorie !== aktiv) return false;
+      if (hide.checked && erledigt[x.url]) return false;
+      var d = zuDatum(x.frist);
+      return !d || d >= heute;
+    });
+    if (!sicht.length) { box.appendChild(el("p", "empty", "Keine Einträge für diese Auswahl.")); return; }
+    sicht.forEach(function (x) { box.appendChild(karte(x)); });
+  }
+
+  hide.onchange = function () { speichere(KEY_HIDE, hide.checked); listeZeichnen(); };
+
+  fetch("eintraege.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (json) {
+      daten = json.slice().sort(function (a, b) {
+        var da = zuDatum(a.frist), db = zuDatum(b.frist);
+        return (da ? da.getTime() : Infinity) - (db ? db.getTime() : Infinity);
+      });
+      var letzte = daten.map(function (x) { return zuDatum(x.gefunden_am); }).filter(Boolean)
+        .sort(function (a, b) { return b - a; })[0];
+      document.getElementById("stand").textContent = daten.length + " Einträge" +
+        (letzte ? " · letzter Durchlauf " + letzte.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "");
+      if (KATEGORIEN.indexOf(aktiv) < 0) aktiv = "Alle";
+      filterZeichnen();
+      listeZeichnen();
+    })
+    .catch(function () {
+      document.getElementById("stand").textContent = "";
+      document.getElementById("liste").innerHTML =
+        '<p class="error">eintraege.json konnte nicht geladen werden. Die Seite muss über einen Webserver laufen (z. B. GitHub Pages), nicht als lokale Datei.</p>';
+    });
+})();
+</script>
+</body>
+</html>

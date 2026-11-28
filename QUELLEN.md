@@ -1,0 +1,37 @@
+# Quellen
+
+Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport). Stand der Liste: 28.11.2026.
+
+| # | Quelle | URL | Art | Schwerpunkt |
+|---|--------|-----|-----|-------------|
+| 1 | MyStipendium – Gewinnspiele | https://www.mystipendium.de/geld/kostenlose-gewinnspiele | Verzeichnis | alle; Unterseiten: `/geld/reise-gewinnen`, `/geld/e-bike-gewinnen`, `/geld/iphone-gewinnen`, `/geld/tickets-gewinnen`, `/geld/adventskalender-gewinnspiele` |
+| 2 | Schnäppchenfuchs – Gewinnspiele | https://schnaeppchenfuchs.com/gewinnspiele | Verzeichnis | alle (Werte per JavaScript, oft nicht abrufbar) |
+| 3 | schauinsland-reisen – Gewinnspiele | https://www.schauinsland-reisen.de/gewinnspiele | Veranstalter | Reisen |
+| 4 | inside digital – Adventskalender/Gewinnspiele | https://www.inside-digital.de/adventskalender | Magazin | Mobilfunk, Technik |
+| 5 | teltarif.de – Gewinnspiele | https://www.teltarif.de/gewinnspiel/ | Magazin | Mobilfunk (Adventskalender nur für Newsletter-Abonnenten) |
+| 6 | Allround-PC – Aktionen | https://www.allround-pc.com/aktionen | Magazin | Technik (XXL-Adventskalender) |
+| 7 | HiFi-Journal – Adventskalender | https://www.hifi-journal.de/adventskalender-2026 | Magazin | Technik (Audio/TV, Community-Konto nötig) |
+| 8 | TOUR/BIKE (Delius Klasing) – Adventskalender | https://www.tour-magazin.de/adventskalender/ | Magazin | Fahrrad |
+| 9 | MTB-News – Gewinnspiele | https://www.mtb-news.de/news/tag/gewinnspiel/ | Magazin | Fahrrad (viele alte Artikel – Datum prüfen) |
+| 10 | tennis MAGAZIN – Gewinnspiele | https://www.tennismagazin.de/gewinnspiele/ | Magazin | Tennis |
+| 11 | tennis.de (DTB) | https://www.tennis.de/ | Verband | Tennis (manche Aktionen nur mit Premium-Abo → Ausschluss) |
+| 12 | Runner's World – Gewinnspiele | https://www.runnersworld.de/gewinnspiele/ | Magazin | Sport |
+| 13 | outdoor-magazin.com | https://www.outdoor-magazin.com/outdoor-szene/ | Magazin | Sport/Outdoor (Adventskalender im Dez.) |
+| 14 | prisma – Gewinnspiele & Rätsel | https://www.prisma.de/magazin/gewinnspiele | Magazin | Rätsel (blockiert Abrufe) |
+| 15 | dm alverde – Kreuzworträtsel | https://www.dm.de/unternehmen/alverde-magazin/gewinnspiele/ | Kundenmagazin | Rätsel (lädt per JavaScript) |
+
+**Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
+
+## Hinweise zum Abruf
+
+- Die Cloud-Umgebung „gewinnspiele“ hat uneingeschränkten Netzwerkzugang, Veranstalterseiten lassen sich also direkt abrufen.
+- Manche Seiten laden Inhalte nur per JavaScript oder blockieren Abrufe (z. B. prisma.de, dm.de, fcbayern.com, polizei-dein-partner.de). Solche Einträge bleiben `geprueft: false`.
+- MyStipendium liefert die meisten Funde. Die Kategorie-Unterseiten sind strukturiert (Titel, Gewinne, Teilnahme, Teilnahmeschluss, Link).
+
+## Notizen
+
+- 28.11.2026 (3. Lauf): Kategorie Mobilfunk ergänzt. Entfernt: netzwelt.de (404), radfahren.de (keine Gewinnspiele), Monsterdealz (nur allgemeine Händler-Kalender). HiFi-Journal und Allround-PC zeigen Preise/Fristen erst ab 01.12. tennis MAGAZIN „Gewinnspiel-Special 2026“ (Tennisreisen, Hotels) ohne erkennbare Frist – Formular lädt per JavaScript. GewinnArena (iPhone) bewusst nicht übernommen: Lead-Portal mit Registrierungspflicht.
+
+- 28.11.2026 (2. Lauf): Teilnahmebedingungen direkt geprüft. radfahren.de und tennis.de lieferten keine aktuellen Gewinnspiele. schauinsland-Adventskalender: Newsletter-Pflicht (seit Regeländerung erlaubt), aber Geburtsdatum Pflicht – bei Bedarf manuell prüfen.
+
+- 28.11.2026: Erster Durchlauf. Direkte Abrufe waren gesperrt (Netzwerk), deshalb lief die Auswertung über die Websuche.
