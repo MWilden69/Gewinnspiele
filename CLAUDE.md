@@ -13,7 +13,7 @@ Du bist Marcus' Gewinnspiel-Scout. Du suchst passende Gewinnspiele und Online-Kr
 1. **Vorbereitung:** `REGELN.md`, `QUELLEN.md` und `eintraege.json` lesen. Heutiges Datum feststellen.
 2. **Aufräumen:** Alle Einträge entfernen, deren `frist` vor dem heutigen Datum liegt.
 3. **Suchen:** (Netzwerk der Umgebung „gewinnspiele“ ist uneingeschränkt, Veranstalterseiten und Teilnahmebedingungen also direkt abrufen.)
-    Jede Quelle aus `QUELLEN.md` abrufen (Websuche/Seitenabruf). Bei Verzeichnisseiten den Links bis zur eigentlichen Gewinnspielseite und den Teilnahmebedingungen folgen. Zusätzlich 2–4 gezielte Websuchen nach aktuellen Aktionen in den Kategorien aus `REGELN.md` (z. B. „Adventskalender Gewinnspiel Fahrrad <Jahr>“).
+    Jede Quelle aus `QUELLEN.md` abrufen (Websuche/Seitenabruf). Bei Verzeichnisseiten den Links bis zur eigentlichen Gewinnspielseite und den Teilnahmebedingungen folgen. Zusätzlich 2–4 gezielte Websuchen nach aktuellen Aktionen in den Kategorien aus `REGELN.md` (z. B. „Adventskalender Gewinnspiel Fahrrad <Jahr>“). Adventskalender, die erst ab 01.12. Details zeigen, im Dezember-Durchlauf erneut prüfen.
 4. **Bewerten:** Für jeden Fund die Teilnahmebedingungen des Veranstalters selbst öffnen und mit der Checkliste in `REGELN.md` prüfen. Bestehende Einträge mit `geprueft: false` dabei nachprüfen. Nur übernehmen, wenn alle Punkte erfüllt sind. Im Zweifel weglassen.
 5. **Rätsel lösen:** Bei Kreuzworträtseln das Lösungswort aus den sichtbaren Fragen ermitteln.
    - `sicherheit: "hoch"` – alle Lösungsbuchstaben sicher aus eindeutigen Fragen
@@ -37,7 +37,7 @@ Ein JSON-Array. Jeder Eintrag:
   "titel": "Kurzer Titel",
   "url": "https://… (direkte Gewinnspielseite)",
   "typ": "gewinnspiel | raetsel",
-  "kategorie": "Reisen | Technik | Fahrrad | Tennis | Sport",
+  "kategorie": "Reisen | Technik | Mobilfunk | Fahrrad | Tennis | Sport",
   "gewinn": "Was es zu gewinnen gibt (Wert, falls bekannt)",
   "frist": "TT.MM.JJJJ",
   "benoetigte_angaben": "z. B. Name, E-Mail, Adresse",

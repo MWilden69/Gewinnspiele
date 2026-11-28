@@ -82,7 +82,7 @@
 <script>
 (function () {
   var KEY_DONE = "scout-erledigt", KEY_HIDE = "scout-ausblenden", KEY_CAT = "scout-kategorie";
-  var KATEGORIEN = ["Alle", "Reisen", "Technik", "Fahrrad", "Tennis", "Sport"];
+  var KATEGORIEN = ["Alle", "Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport"];
   var daten = [], aktiv = "Alle";
 
   function lade(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
