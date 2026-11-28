@@ -1,21 +1,74 @@
 /* Gewinnspiel-Scout – Seitenlogik (ausgelagert für eine strenge Content Security Policy) */
 (function () {
-  var KEY = "scout-profil";
+  var KEY_ALT = "scout-profil";      // früher: Klartext – wird nur noch gelesen und dann gelöscht
+  var KEY = "scout-profil-v2";       // jetzt: nur verschlüsselt (AES-GCM, Schlüssel per PBKDF2 aus der PIN)
+  var ITER = 600000;
   var form = document.getElementById("profil"), status = document.getElementById("hilfeStatus");
+  var pinFeld = document.getElementById("pin"), knopfEntsperren = document.getElementById("hilfeEntsperren");
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   function lesen() { var d = {}; Array.prototype.forEach.call(form.elements, function (e) { if (e.name) d[e.name] = e.value.trim(); }); return d; }
-  function meldung(t) { status.textContent = t; setTimeout(function () { if (status.textContent === t) status.textContent = ""; }, 4000); }
-  try {
-    var gespeichert = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (gespeichert) Array.prototype.forEach.call(form.elements, function (e) { if (e.name && gespeichert[e.name] != null) e.value = gespeichert[e.name]; });
-  } catch (e) {}
+  function eintragen(d) { Array.prototype.forEach.call(form.elements, function (e) { if (e.name && d[e.name] != null) e.value = d[e.name]; }); }
+  function meldung(t, bleibt) { status.textContent = t; if (!bleibt) setTimeout(function () { if (status.textContent === t) status.textContent = ""; }, 5000); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  var b64 = { an: function (u8) { var s = ""; u8.forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); },
+              von: function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); } };
+  function schluessel(pin, salt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" }, k,
+        { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function verschluesseln(daten, pin) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    return schluessel(pin, salt).then(function (k) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(JSON.stringify(daten)));
+    }).then(function (ct) { return JSON.stringify({ v: 2, salt: b64.an(salt), iv: b64.an(iv), ct: b64.an(new Uint8Array(ct)) }); });
+  }
+  function entschluesseln(blob, pin) {
+    var o = JSON.parse(blob);
+    return schluessel(pin, b64.von(o.salt)).then(function (k) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64.von(o.iv) }, k, b64.von(o.ct));
+    }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  var kryptoOk = !!(window.crypto && crypto.subtle && window.isSecureContext);
+
+  // Einmaliger Umzug: alte Klartext-Daten ins Formular holen und sofort aus dem Speicher löschen.
+  var alt = ls(KEY_ALT);
+  if (alt) {
+    try { eintragen(JSON.parse(alt)); } catch (e) {}
+    ls(KEY_ALT, null);
+    meldung("Deine bisher unverschlüsselt gespeicherten Daten wurden aus dem Speicher entfernt. Bitte PIN wählen und verschlüsselt speichern.", true);
+  } else if (ls(KEY)) {
+    knopfEntsperren.hidden = false;
+    meldung("Gespeichertes Profil vorhanden – PIN eingeben und Entsperren.", true);
+  }
+
+  knopfEntsperren.onclick = function () {
+    var blob = ls(KEY);
+    if (!blob) { meldung("Kein gespeichertes Profil gefunden."); return; }
+    if (!kryptoOk) { meldung("Entschlüsseln geht nur über https (z. B. GitHub Pages)."); return; }
+    meldung("Entsperre …", true);
+    entschluesseln(blob, pinFeld.value).then(function (d) {
+      eintragen(d); knopfEntsperren.hidden = true; meldung("Entsperrt.");
+    }, function () { meldung("PIN falsch."); });
+  };
   document.getElementById("hilfeSpeichern").onclick = function () {
-    try { localStorage.setItem(KEY, JSON.stringify(lesen())); meldung("Gespeichert (nur in diesem Browser)."); }
-    catch (e) { meldung("Speichern nicht möglich (privates Surfen?). Code kopieren geht trotzdem."); }
+    var pin = pinFeld.value;
+    if (!kryptoOk) { meldung("Verschlüsseln geht nur über https (z. B. GitHub Pages). Code kopieren geht trotzdem."); return; }
+    if (pin.length < 6) { meldung("Bitte eine PIN mit mindestens 6 Zeichen eingeben – ohne PIN wird nichts gespeichert."); return; }
+    meldung("Verschlüssele …", true);
+    verschluesseln(lesen(), pin).then(function (blob) {
+      ls(KEY, blob);
+      if (ls(KEY) !== blob) { meldung("Speichern nicht möglich (privates Surfen?). Code kopieren geht trotzdem."); return; }
+      knopfEntsperren.hidden = true; meldung("Verschlüsselt gespeichert (nur auf diesem Gerät).");
+    }, function () { meldung("Verschlüsseln fehlgeschlagen."); });
   };
   document.getElementById("hilfeLoeschen").onclick = function () {
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    form.reset(); meldung("Daten gelöscht. Lesezeichen bitte auch löschen.");
+    ls(KEY, null); ls(KEY_ALT, null);
+    form.reset(); pinFeld.value = ""; knopfEntsperren.hidden = true;
+    meldung("Daten gelöscht. Lesezeichen „Ausfüllen“ bitte auch löschen.");
   };
   window.scoutBookmarklet = function (d) {
     var code = "(" + window.SCOUT_FILL.toString() + ")(" + JSON.stringify(d) + ");void 0";
