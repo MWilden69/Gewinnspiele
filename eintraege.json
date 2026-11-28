@@ -34,6 +34,22 @@
     "hinweis": "Ab 18, kostenlos, kein Kauf."
   },
   {
+    "titel": "alverde-Kreuzworträtsel: Villa Heine, Harz",
+    "url": "https://www.dm.de/unternehmen/alverde-magazin/gewinnspiele/kreuzwortraetsel-175330",
+    "typ": "raetsel",
+    "kategorie": "Reisen",
+    "gewinn": "4 Nächte für 2 im 4-Sterne-Superior-Hotel Villa Heine (Halberstadt) inkl. Halbpension",
+    "frist": "30.11.2026",
+    "benoetigte_angaben": "dm-Konto + Lösungswort",
+    "konto_noetig": true,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "SENIOREN",
+    "sicherheit": "hoch",
+    "gefunden_am": "28.11.2026",
+    "hinweis": "Wohnsitz Deutschland, ab 18. Alle 8 Lösungsbuchstaben über je ein bis zwei Kreuzwörter bestätigt. Teilnahme online nur mit dm-Konto."
+  },
+  {
     "titel": "Wellnessurlaub Almgut Mountain Wellness Hotel",
     "url": "https://www.wellness-heaven.de/wellness/wellness-gewinnspiel/",
     "typ": "gewinnspiel",
@@ -236,6 +252,22 @@
     "gefunden_am": "28.11.2026",
     "score": 4,
     "hinweis": "Ab 18, kostenlos."
+  },
+  {
+    "titel": "Wellness-Wochenende Salzburger Hof (dm / acáo)",
+    "url": "https://www.dm.de/neu/gewinnspiele/acao-3663468",
+    "typ": "gewinnspiel",
+    "kategorie": "Reisen",
+    "gewinn": "Wellness-Wochenende für 2 im Hotel Salzburger Hof (Österreich) + 3 acáo-Jahresabos",
+    "frist": "20.12.2026",
+    "benoetigte_angaben": "dm-Konto + Gewinnfrage",
+    "konto_noetig": true,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "eiskalt",
+    "sicherheit": "hoch",
+    "gefunden_am": "28.11.2026",
+    "hinweis": "Wohnsitz Deutschland, ab 18. Antwort steht im Aktionstext."
   },
   {
     "titel": "inside digital Adventskalender",

@@ -45,6 +45,8 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 
 ## Notizen
 
+- 28.11.2026: dm-Gewinnspiele (https://www.dm.de/neu/gewinnspiele) mit echtem Browser lesbar – inkl. alverde-Kreuzworträtsel (PDF). Rhein-Zeitung/Westerwälder Zeitung Weihnachtsgewinnspiel (27.11.–24.12., u. a. E-Bike, Kreuzfahrt) ausgeschlossen: nur 0,50-€-Hotline/Premium-SMS.
+
 - 28.11.2026 (Testlauf): Ungeprüfte Einträge mit echtem Browser (Playwright) gerendert – JavaScript-Seiten werden so lesbar. Marriott Super Bowl entfernt (nur Wohnsitz USA). Urlaubsguru-Adventskalender 2026 angekündigt (https://www.urlaubsguru.de/adventskalender), Bedingungen noch nicht online → im Dezember prüfen. Tennis: weiterhin kaum aktuelle Aktionen.
 
 - 28.11.2026: Durchläufe schreiben ihre Ergebnisse (eintraege.json, Notizen hier) ab jetzt direkt auf `main` – vom Nutzer freigegeben. Code-Änderungen weiterhin per PR.
