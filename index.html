@@ -114,6 +114,9 @@
   h3.abschnitt { grid-column: 1 / -1; font-size: 1.05rem; margin: 10px 0 0; }
   .empty.klein { grid-column: 1 / -1; padding: 4px 0 8px; text-align: left; font-size: .9rem; }
   #bmCode { width: 100%; font: 12px/1.3 ui-monospace, Menlo, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+  #syncCode { width: 100%; font: 13px/1.3 ui-monospace, Menlo, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-top: 4px; }
+  .syncstatus { font-size: .9rem; color: var(--ok); min-height: 1.2em; margin: 6px 0; }
+  .syncstatus.fehler { color: var(--urgent); }
 </style>
 </head>
 <body>
@@ -180,6 +183,28 @@
       <li>Gelb markierte Felder prüfen, Häkchen selbst setzen, selbst abschicken.</li>
     </ol>
     <p class="hinweis">Nach jeder Datenänderung den Code neu kopieren und im Lesezeichen ersetzen. Formulare in eingebetteten Fremd-Rahmen und Captchas bleiben Handarbeit. Dort hilft Safari-Autofill.</p>
+  </details>
+  <details class="hilfe" id="syncbox">
+    <summary>Geräte abgleichen (Sync-Code)</summary>
+    <p class="hinweis">Für Geräte ohne automatischen Sync, z. B. ein älteres iPad. Der Code enthält deine Häkchen und den Tresor und ist mit deiner PIN verschlüsselt – ohne PIN ist er wertlos.</p>
+    <div class="formgrid">
+      <label class="weit">PIN (wie beim Tresor, mind. 6 Zeichen)
+        <input type="password" id="syncPin" autocomplete="off" minlength="6">
+      </label>
+    </div>
+    <div class="knoepfe">
+      <button type="button" class="btn" id="syncErzeugen">Sync-Code erzeugen &amp; kopieren</button>
+      <button type="button" class="btn grau" id="syncUebernehmen">Sync-Code übernehmen</button>
+    </div>
+    <textarea id="syncCode" rows="3" aria-label="Sync-Code" placeholder="Hier den Sync-Code vom anderen Gerät einfügen"></textarea>
+    <p id="syncStatus" class="syncstatus"></p>
+    <strong>So geht's:</strong>
+    <ol>
+      <li>Auf dem Gerät mit dem neuesten Stand: PIN eingeben → <em>Sync-Code erzeugen &amp; kopieren</em>.</li>
+      <li>Den Code per AirDrop, Notizen oder Nachricht an dich selbst aufs andere Gerät bringen.</li>
+      <li>Dort: Code ins Feld einfügen, PIN eingeben → <em>Sync-Code übernehmen</em>.</li>
+    </ol>
+    <p class="hinweis">Häkchen werden zusammengeführt, nichts geht verloren. Beim Tresor gilt der zuletzt gespeicherte. Für einen Abgleich in beide Richtungen einmal hin und einmal zurück.</p>
   </details>
 </header>
 <main>

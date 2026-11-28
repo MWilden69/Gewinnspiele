@@ -220,6 +220,61 @@
   };
 })();
 
+/* Sync-Code: Häkchen + Tresor PIN-verschlüsselt als Text zwischen Geräten übertragen (ohne Server). */
+(function () {
+  var SP = window.ScoutSpeicher, PRAEFIX = "SCOUT-SYNC1.", ITER = 600000;
+  var pin = document.getElementById("syncPin"), feld = document.getElementById("syncCode"), status = document.getElementById("syncStatus");
+  function zeige(t, fehler) { status.textContent = t; status.className = "syncstatus" + (fehler ? " fehler" : ""); }
+  function b64(u8) { var s = ""; u8.forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); }
+  function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function schluessel(p, salt) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(p), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function kryptoOk() { return !!(window.crypto && crypto.subtle && window.isSecureContext); }
+
+  document.getElementById("syncErzeugen").onclick = function () {
+    var p = pin.value;
+    if (!kryptoOk()) { zeige("Verschlüsseln geht nur über https.", true); return; }
+    if (p.length < 6) { zeige("Bitte die PIN eingeben (mind. 6 Zeichen).", true); return; }
+    zeige("Erzeuge Code …");
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    var inhalt = JSON.stringify({ v: 1, zeit: new Date().toISOString(), paket: SP.paket() });
+    schluessel(p, salt).then(function (k) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(inhalt));
+    }).then(function (ct) {
+      var code = PRAEFIX + b64(new TextEncoder().encode(JSON.stringify({ s: b64(salt), i: b64(iv), c: b64(new Uint8Array(ct)) })));
+      feld.value = code;
+      var p2 = SP.paket();
+      var info = Object.keys(p2.erledigt).length + " erledigt, " + Object.keys(p2.nicht).length + " nicht interessant" + (p2.tresor ? ", Tresor" : ", kein Tresor");
+      function ok() { zeige("Code kopiert (" + info + "). Jetzt aufs andere Gerät bringen."); }
+      function manuell() { feld.focus(); feld.select(); zeige("Code erzeugt (" + info + ") – er ist im Feld markiert: lange tippen → Kopieren."); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code).then(ok, manuell); else manuell();
+    }, function () { zeige("Code konnte nicht erzeugt werden.", true); });
+  };
+
+  document.getElementById("syncUebernehmen").onclick = function () {
+    var p = pin.value, code = (feld.value || "").replace(/\s+/g, "");
+    if (!kryptoOk()) { zeige("Entschlüsseln geht nur über https.", true); return; }
+    if (code.indexOf(PRAEFIX) !== 0) { zeige("Das ist kein Sync-Code vom Gewinnspiel-Scout.", true); return; }
+    if (p.length < 6) { zeige("Bitte die PIN eingeben, mit der der Code erzeugt wurde.", true); return; }
+    var o;
+    try { o = JSON.parse(new TextDecoder().decode(unb64(code.slice(PRAEFIX.length)))); } catch (e) { zeige("Der Code ist unvollständig – bitte komplett kopieren.", true); return; }
+    zeige("Entschlüssele …");
+    schluessel(p, unb64(o.s)).then(function (k) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.i) }, k, unb64(o.c));
+    }).then(function (pt) {
+      var daten = JSON.parse(new TextDecoder().decode(pt));
+      if (!daten || daten.v !== 1 || !daten.paket) throw new Error("Format");
+      var r = SP.importiere(daten.paket);
+      feld.value = "";
+      zeige("Übernommen: jetzt " + r.erledigt + " erledigt, " + r.nicht + " nicht interessant." +
+        (r.tresorNeu ? " Tresor aktualisiert – oben in der Ausfüllhilfe mit der PIN entsperren." : r.tresorBehalten ? " Der Tresor auf diesem Gerät ist neuer und bleibt." : ""));
+    }, function () { zeige("PIN falsch oder Code beschädigt.", true); });
+  };
+})();
+
 (function () {
   var KEY_ZEIGE = "scout-zeige-ausgeblendete", KEY_CAT = "scout-kategorie", KEY_SORT = "scout-sortierung", KEY_ANSICHT = "scout-ansicht";
   var KATEGORIEN = ["Alle", "Reisen", "Technik", "Mobilfunk", "Fahrrad", "Radsport-Events", "Tennis", "Sport", "Tickets & Events",
@@ -242,7 +297,18 @@
   });
   var syncEl = document.getElementById("sync");
   SP.beiStatus(function (s) {
-    var t = { lokal: "", verbinde: "☁︎ verbinde …", sync: "☁︎ mit deinen Geräten abgeglichen", offline: "☁︎ Sync gerade nicht erreichbar", fehler: "☁︎ Sync-Fehler – Änderungen bleiben auf diesem Gerät" }[s];
+    var t = {
+      lokal: "",
+      "kein-claude": "Nur auf diesem Gerät gespeichert (kein Sync: Seite läuft außerhalb von Claude)",
+      verbinde: "☁︎ verbinde …",
+      sync: "☁︎ mit deinen Geräten abgeglichen",
+      offline: "☁︎ Sync gerade nicht erreichbar",
+      "kein-db": "Kein Sync: Claude stellt hier keinen Speicher bereit (Code D1) – bitte in der Claude-App oder auf claude.ai öffnen",
+      "kein-user": "Kein Sync: Anmeldung nicht erkannt (Code D2)",
+      "keine-id": "Kein Sync: Nutzer-ID fehlt (Code D3) – bei Claude angemeldet?",
+      fehler: "☁︎ Sync-Fehler – Änderungen bleiben auf diesem Gerät"
+    }[s];
+    if (s === "fehler" && SP.diagnose()) t += " (" + SP.diagnose() + ")";
     syncEl.textContent = t || ""; syncEl.hidden = !t;
   });
   var zeige = document.getElementById("zeigeAusgeblendete");
