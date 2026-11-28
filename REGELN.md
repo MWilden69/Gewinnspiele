@@ -13,7 +13,7 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
   - **Werkzeug** (Heimwerker- und Gartengeräte: Akkuschrauber, Bohrmaschinen, Werkzeug-Sets, Rasenmäher)
   - **Radsport-Events** (Startplätze für Jedermann-Rennen und Radmarathons, Trainingslager, Radreisen, Rad-Events, Teamtrikots/Event-Pakete)
   - **Tickets & Events** (Sport-Events wie Bundesliga, Tennisturniere, Radrennen; Konzerte, Festivals, Freizeitparks)
-  - **Gutscheine** (frei verwendbare Gutscheine oder für Sport-, Bike-, Outdoor- und Reiseshops; Wert mindestens 50 €)
+  - **Gutscheine** (frei verwendbare Gutscheine oder für Sport-, Bike-, Outdoor- und Reiseshops; Wert mindestens 50 €; **Restaurant- und Gastronomie-Gutscheine nur in der Region**: Westerwald und Umgebung, Lokal höchstens ca. 50 km entfernt, z. B. Montabaur, Westerburg, Hachenburg, Bad Marienberg, Koblenz, Limburg, Siegen)
   - **Vegane Ernährung** (vegane Lebensmittelpakete, Kochbücher, Kochkurse, Küchengeräte für die vegane Küche)
   - **Fahrrad** (Räder, E-Bikes, Komponenten, Bekleidung, Zubehör)
   - **Tennis** (Ausrüstung, Turniertickets)

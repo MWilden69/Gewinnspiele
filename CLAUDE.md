@@ -17,7 +17,7 @@ Du bist der Gewinnspiel-Scout des Nutzers. Du suchst passende Gewinnspiele und O
 1. **Vorbereitung:** `REGELN.md`, `QUELLEN.md` und `eintraege.json` lesen. Heutiges Datum feststellen.
 2. **Aufräumen:** Alle Einträge entfernen, deren `frist` vor dem heutigen Datum liegt.
 3. **Suchen:** (Netzwerk der Umgebung „gewinnspiele“ ist uneingeschränkt, Veranstalterseiten und Teilnahmebedingungen also direkt abrufen.)
-    Jede Quelle aus `QUELLEN.md` abrufen (Websuche/Seitenabruf). Bei Verzeichnisseiten den Links bis zur eigentlichen Gewinnspielseite und den Teilnahmebedingungen folgen. Zusätzlich 3–5 gezielte Websuchen nach aktuellen Aktionen in den Kategorien aus `REGELN.md`, davon mindestens eine regional (Westerwald/Rheinland-Pfalz) (z. B. „Adventskalender Gewinnspiel Fahrrad <Jahr>“). Adventskalender, die erst ab 01.12. Details zeigen, im Dezember-Durchlauf erneut prüfen. Seiten, die per JavaScript laden, mit echtem Browser (Playwright) lesen, statt sie als ungeprüft abzuhaken.
+    Jede Quelle aus `QUELLEN.md` abrufen (Websuche/Seitenabruf). Bei Verzeichnisseiten den Links bis zur eigentlichen Gewinnspielseite und den Teilnahmebedingungen folgen. Zusätzlich 3–5 gezielte Websuchen nach aktuellen Aktionen in den Kategorien aus `REGELN.md`, davon mindestens eine regional (Westerwald/Rheinland-Pfalz, u. a. Restaurant-Gutscheine) (z. B. „Adventskalender Gewinnspiel Fahrrad <Jahr>“). Adventskalender, die erst ab 01.12. Details zeigen, im Dezember-Durchlauf erneut prüfen. Seiten, die per JavaScript laden, mit echtem Browser (Playwright) lesen, statt sie als ungeprüft abzuhaken.
 4. **Bewerten:** Für jeden Fund die Teilnahmebedingungen des Veranstalters selbst öffnen und mit der Checkliste in `REGELN.md` prüfen. Bestehende Einträge mit `geprueft: false` dabei nachprüfen. Nur übernehmen, wenn alle Punkte erfüllt sind. Im Zweifel weglassen.
 5. **Rätsel lösen:** Bei Kreuzworträtseln das Lösungswort aus den sichtbaren Fragen ermitteln.
    - `sicherheit: "hoch"` – alle Lösungsbuchstaben sicher aus eindeutigen Fragen
@@ -65,7 +65,7 @@ Ein JSON-Array. Jeder Eintrag:
   - Start bei **3**.
   - **+1** viele Gewinne (≥ 20) **oder** `taeglich: true`.
   - **+1** wenig Konkurrenz: regional (Westerwald/Rheinland-Pfalz), Fachmagazin, Verband, Mitglieder-Aktion, nicht in großen Verzeichnissen (MyStipendium, Supergewinne, Schnäppchenfuchs) gelistet, **oder** Aufwand als Hürde (Rätsel, Recherche-Frage).
-  - **+1** Gewinn passt sehr gut: Fahrrad/Radsport-Events, Tennis, Reisen ab ca. 1.000 € Wert, vegane Ernährung.
+  - **+1** Gewinn passt sehr gut: Fahrrad/Radsport-Events, Tennis, Reisen ab ca. 1.000 € Wert, vegane Ernährung, Restaurant-Gutscheine in der Region.
   - **−1** Newsletter- oder Kontopflicht.
   - **−1** Bedingungen ungeprüft (`geprueft: false`).
   - Auf 1–5 begrenzen. Im Zweifel konservativ schätzen.
