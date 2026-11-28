@@ -138,6 +138,7 @@
     tags.appendChild(el("span", "tag", x.kategorie));
     tags.appendChild(el("span", "tag", x.typ === "raetsel" ? "Rätsel" : "Gewinnspiel"));
     if (x.konto_noetig) tags.appendChild(el("span", "tag konto", "Konto nötig"));
+    if (x.newsletter_noetig) tags.appendChild(el("span", "tag konto", "Newsletter nötig"));
     if (x.geprueft === false) tags.appendChild(el("span", "tag unchecked", "Bedingungen ungeprüft"));
     c.appendChild(tags);
 

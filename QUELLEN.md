@@ -19,9 +19,12 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 
 ## Hinweise zum Abruf
 
-- Die Cloud-Umgebung braucht eine Netzwerkfreigabe für diese Domains (www.mystipendium.de, schnaeppchenfuchs.com, www.schnaeppchenfuchs.com, www.monsterdealz.de, www.schauinsland-reisen.de, www.netzwelt.de, www.radfahren.de, www.outdoor-magazin.com, www.tennis.de, tennis.de, www.prisma.de, www.dm.de, www.vzhh.de).
-- Verzeichnisse verlinken oft auf Seiten externer Veranstalter. Ist deren Domain nicht freigegeben, nur übernehmen, wenn Frist und Bedingungen aus der Websuche eindeutig hervorgehen. Sonst weglassen.
+- Die Cloud-Umgebung „gewinnspiele“ hat uneingeschränkten Netzwerkzugang, Veranstalterseiten lassen sich also direkt abrufen.
+- Manche Seiten laden Inhalte nur per JavaScript oder blockieren Abrufe (z. B. prisma.de, dm.de, fcbayern.com, polizei-dein-partner.de). Solche Einträge bleiben `geprueft: false`.
+- MyStipendium liefert die meisten Funde. Die Kategorie-Unterseiten sind strukturiert (Titel, Gewinne, Teilnahme, Teilnahmeschluss, Link).
 
 ## Notizen
+
+- 28.11.2026 (2. Lauf): Teilnahmebedingungen direkt geprüft. radfahren.de und tennis.de lieferten keine aktuellen Gewinnspiele. schauinsland-Adventskalender: Newsletter-Pflicht (seit Regeländerung erlaubt), aber Geburtsdatum Pflicht – bei Bedarf manuell prüfen.
 
 - 28.11.2026: Erster Durchlauf. Direkte Abrufe waren gesperrt (Netzwerk), deshalb lief die Auswertung über die Websuche.
