@@ -242,7 +242,18 @@
   });
   var syncEl = document.getElementById("sync");
   SP.beiStatus(function (s) {
-    var t = { lokal: "", verbinde: "☁︎ verbinde …", sync: "☁︎ mit deinen Geräten abgeglichen", offline: "☁︎ Sync gerade nicht erreichbar", fehler: "☁︎ Sync-Fehler – Änderungen bleiben auf diesem Gerät" }[s];
+    var t = {
+      lokal: "",
+      "kein-claude": "Nur auf diesem Gerät gespeichert (kein Sync: Seite läuft außerhalb von Claude)",
+      verbinde: "☁︎ verbinde …",
+      sync: "☁︎ mit deinen Geräten abgeglichen",
+      offline: "☁︎ Sync gerade nicht erreichbar",
+      "kein-db": "Kein Sync: Claude stellt hier keinen Speicher bereit (Code D1) – bitte in der Claude-App oder auf claude.ai öffnen",
+      "kein-user": "Kein Sync: Anmeldung nicht erkannt (Code D2)",
+      "keine-id": "Kein Sync: Nutzer-ID fehlt (Code D3) – bei Claude angemeldet?",
+      fehler: "☁︎ Sync-Fehler – Änderungen bleiben auf diesem Gerät"
+    }[s];
+    if (s === "fehler" && SP.diagnose()) t += " (" + SP.diagnose() + ")";
     syncEl.textContent = t || ""; syncEl.hidden = !t;
   });
   var zeige = document.getElementById("zeigeAusgeblendete");

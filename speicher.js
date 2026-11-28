@@ -35,16 +35,18 @@ window.ScoutSpeicher = (function () {
     var body = { erledigt: state.erledigt, nicht: state.nicht, tresor: state.tresor || "", geaendert: new Date().toISOString() };
     body = JSON.parse(JSON.stringify(body));
     kette = kette.then(function () { return ref.set(body); })
-      .then(function () { setzeStatus("sync"); }, function () { setzeStatus("fehler"); });
+      .then(function () { setzeStatus("sync"); }, function (e) { diagnose = (e && (e.code || e.message)) || ""; setzeStatus("fehler"); });
   }
 
   function verbinden() {
-    if (!window.claude || typeof window.claude.use !== "function") return;
+    if (!window.claude || typeof window.claude.use !== "function") { setzeStatus("kein-claude"); return; }
+    setzeStatus("verbinde");
     Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
       var db = r[0], user = r[1];
-      if (!db || !user) return;
+      if (!db) { setzeStatus("kein-db"); return; }
+      if (!user) { setzeStatus("kein-user"); return; }
       return user.id().then(function (uid) {
-        if (!uid) return;
+        if (!uid) { setzeStatus("keine-id"); return; }
         ref = db.doc("data/users/" + uid + "/scout");
         setzeStatus("verbinde");
         var erste = true;
@@ -70,10 +72,11 @@ window.ScoutSpeicher = (function () {
             else setzeStatus("sync");
           }
           if (!meta.fromCache) erste = false;
-        }, function () { clearTimeout(timer); setzeStatus("fehler"); });
+        }, function (e) { clearTimeout(timer); diagnose = (e && (e.code || e.message)) || ""; setzeStatus("fehler"); });
       });
-    }).catch(function () {});
+    }).catch(function (e) { setzeStatus("fehler"); diagnose = (e && (e.code || e.message)) || "unbekannt"; });
   }
+  var diagnose = "";
 
   var api = {
     get: function (k) { return state[k]; },
@@ -84,7 +87,8 @@ window.ScoutSpeicher = (function () {
     setzeTresor: function (blob) { state.tresor = blob || null; lokalSichern(); fernSchreiben(); },
     beiAenderung: function (f) { hoerer.push(f); },
     beiStatus: function (f) { statusHoerer.push(f); f(status); },
-    synchron: function () { return !!ref; }
+    synchron: function () { return !!ref; },
+    diagnose: function () { return diagnose; }
   };
   verbinden();
   return api;
