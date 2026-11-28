@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Gewinnspiel-Scout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
   :root {
     --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e3e1dc;
@@ -13,19 +14,27 @@
     --urgent: #c4320a; --ok: #1a7f37; --ok-soft: #e6f4ea; --chip: #eceae5;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #141416; --card: #1f1f23; --text: #ececf0; --muted: #a0a0a8; --line: #33333a;
       --accent: #6ea8ff; --accent-soft: #1d2a40; --warn: #f0a35e; --warn-soft: #3a2a1a;
       --urgent: #ff7a59; --ok: #5fd07a; --ok-soft: #1a3322; --chip: #2a2a30;
+      color-scheme: dark;
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #141416; --card: #1f1f23; --text: #ececf0; --muted: #a0a0a8; --line: #33333a;
+      --accent: #6ea8ff; --accent-soft: #1d2a40; --warn: #f0a35e; --warn-soft: #3a2a1a;
+      --urgent: #ff7a59; --ok: #5fd07a; --ok-soft: #1a3322; --chip: #2a2a30;
+    color-scheme: dark;
+  }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-text-size-adjust: 100%;
   }
-  header, main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  header, main { max-width: 900px; margin: 0 auto; padding-block: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   header { padding-top: 20px; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; }
   .sub { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
@@ -94,13 +103,32 @@
   .tzeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .tzeile label { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--muted); flex: 1 1 220px; }
   .tzeile input { font: inherit; font-size: 16px; flex: 1; min-width: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .sync { margin-top: -10px; }
+  .ansicht { display: inline-flex; background: var(--chip); border-radius: 12px; padding: 3px; margin: 0 0 12px; }
+  .ansicht button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: .95rem; padding: 8px 18px; border-radius: 9px; min-height: 40px; cursor: pointer; }
+  .ansicht button[aria-pressed="true"] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.15); font-weight: 600; }
+  .sortbox { display: flex; align-items: center; gap: 8px; font-size: .95rem; margin: 0 0 6px; }
+  .sortbox select { font: inherit; font-size: 16px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-height: 38px; }
+  .sterne { color: #d4a017; letter-spacing: 1px; font-size: .95rem; align-self: center; }
+  .tag.taeglich { background: var(--ok-soft); color: var(--ok); }
+  h3.abschnitt { grid-column: 1 / -1; font-size: 1.05rem; margin: 10px 0 0; }
+  .empty.klein { grid-column: 1 / -1; padding: 4px 0 8px; text-align: left; font-size: .9rem; }
+  #bmCode { width: 100%; font: 12px/1.3 ui-monospace, Menlo, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 </style>
 </head>
 <body>
 <header>
   <h1>Gewinnspiel-Scout</h1>
   <p class="sub" id="stand">Lade Einträge …</p>
+  <p class="sub sync" id="sync" hidden></p>
+  <div class="ansicht" id="ansicht" role="group" aria-label="Ansicht">
+    <button type="button" data-ansicht="alle">Übersicht</button>
+    <button type="button" data-ansicht="heute">Heute</button>
+  </div>
   <div class="chips" id="filter" role="group" aria-label="Kategorie"></div>
+  <label class="sortbox" id="sortBox">Sortieren nach
+    <select id="sortierung"><option value="chance">Gewinnchance</option><option value="frist">Frist</option></select>
+  </label>
   <label class="toggle"><input type="checkbox" id="zeigeAusgeblendete"> Erledigte &amp; nicht interessante anzeigen</label>
   <details class="hilfe" id="hilfe">
     <summary>Ausfüllhilfe &amp; meine Teilnahmen</summary>
@@ -132,6 +160,7 @@
       <button type="button" class="btn grau" id="hilfeLoeschen">Daten löschen</button>
     </div>
     <p id="hilfeStatus"></p>
+    <textarea id="bmCode" readonly hidden rows="3" aria-label="Lesezeichen-Code"></textarea>
     <section id="teilnahmen" hidden>
       <h3>Meine Teilnahmen</h3>
       <p class="hinweis">Verschlüsselt gespeichert. Jedes „erledigt“-Häkchen landet hier automatisch, solange der Tresor entsperrt ist. Kommt eine Gewinnmail: Veranstalter oder Absender-Domain suchen – steht er nicht in der Liste, ist die Mail sehr wahrscheinlich Betrug.</p>
@@ -157,6 +186,7 @@
   <div class="grid" id="liste"></div>
 </main>
 <script src="ausfuellhilfe.js"></script>
+<script src="speicher.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
