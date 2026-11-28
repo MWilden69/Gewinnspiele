@@ -63,9 +63,10 @@
   .btn {
     border: 0; border-radius: 10px; padding: 10px 14px; font-size: .95rem; cursor: pointer;
     background: var(--accent); color: #fff; text-decoration: none; min-height: 44px;
-    display: inline-flex; align-items: center;
+    display: inline-flex; align-items: center; white-space: nowrap;
   }
   .btn.small { padding: 6px 10px; min-height: 34px; font-size: .85rem; }
+  .rechts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
   .check { display: flex; align-items: center; gap: 8px; font-size: .95rem; cursor: pointer; }
   .check input { width: 24px; height: 24px; accent-color: var(--ok); }
   .empty, .error { color: var(--muted); text-align: center; padding: 40px 0; }
@@ -100,7 +101,7 @@
   <h1>Gewinnspiel-Scout</h1>
   <p class="sub" id="stand">Lade Einträge …</p>
   <div class="chips" id="filter" role="group" aria-label="Kategorie"></div>
-  <label class="toggle"><input type="checkbox" id="hideDone"> Erledigte ausblenden</label>
+  <label class="toggle"><input type="checkbox" id="zeigeAusgeblendete"> Erledigte &amp; nicht interessante anzeigen</label>
   <details class="hilfe" id="hilfe">
     <summary>Ausfüllhilfe &amp; meine Teilnahmen</summary>
     <p class="hinweis">Deine Daten bleiben nur auf diesem Gerät: verschlüsselt im Browser und im Lesezeichen. Sie werden nirgends hochgeladen und stehen nicht im Repo. Ohne PIN wird nichts gespeichert. Telefonnummern füllt die Hilfe nie aus, sie setzt keine Häkchen und schickt nichts ab.</p>

@@ -184,7 +184,7 @@
 })();
 
 (function () {
-  var KEY_DONE = "scout-erledigt", KEY_HIDE = "scout-ausblenden", KEY_CAT = "scout-kategorie";
+  var KEY_DONE = "scout-erledigt", KEY_NICHT = "scout-nicht-interessant", KEY_ZEIGE = "scout-zeige-ausgeblendete", KEY_CAT = "scout-kategorie";
   var KATEGORIEN = ["Alle", "Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport", "Fahrzeuge", "Haushalt", "Werkzeug"];
   var daten = [], aktiv = "Alle";
 
@@ -193,8 +193,23 @@
 
   var erledigt = lade(KEY_DONE, {});
   aktiv = lade(KEY_CAT, "Alle");
-  var hide = document.getElementById("hideDone");
-  hide.checked = !!lade(KEY_HIDE, false);
+  var nichtInteressant = lade(KEY_NICHT, {});
+  var zeige = document.getElementById("zeigeAusgeblendete");
+  zeige.checked = !!lade(KEY_ZEIGE, false);
+  try { localStorage.removeItem("scout-ausblenden"); } catch (e) {} // alter Schalter, nicht mehr gebraucht
+
+  function ausgeblendet(x) { return !!(erledigt[x.url] || nichtInteressant[x.url]); }
+  function aktuell(x) { var d = zuDatum(x.frist), h = new Date(); h.setHours(0, 0, 0, 0); return !d || d >= h; }
+  function sichtbar(x) { return aktuell(x) && (zeige.checked || !ausgeblendet(x)); }
+  function standZeichnen() {
+    var akt = daten.filter(aktuell);
+    var nErl = akt.filter(function (x) { return erledigt[x.url]; }).length;
+    var nNicht = akt.filter(function (x) { return nichtInteressant[x.url] && !erledigt[x.url]; }).length;
+    var offen = akt.length - nErl - nNicht;
+    var letzte = daten.map(function (x) { return zuDatum(x.gefunden_am); }).filter(Boolean).sort(function (a, b) { return b - a; })[0];
+    document.getElementById("stand").textContent = offen + " offen · " + nErl + " erledigt · " + nNicht + " nicht interessant" +
+      (letzte ? " · Stand " + letzte.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "");
+  }
 
   function zuDatum(s) {
     var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s || "");
@@ -224,7 +239,7 @@
     var box = document.getElementById("filter");
     box.innerHTML = "";
     KATEGORIEN.forEach(function (k) {
-      var anzahl = k === "Alle" ? daten.length : daten.filter(function (x) { return x.kategorie === k; }).length;
+      var anzahl = daten.filter(function (x) { return sichtbar(x) && (k === "Alle" || x.kategorie === k); }).length;
       var b = el("button", "chip", k + " (" + anzahl + ")");
       b.type = "button";
       b.setAttribute("aria-pressed", k === aktiv ? "true" : "false");
@@ -234,8 +249,8 @@
   }
 
   function karte(x) {
-    var istFertig = !!erledigt[x.url];
-    var c = el("article", "card" + (istFertig ? " done" : ""));
+    var istFertig = !!erledigt[x.url], istNicht = !!nichtInteressant[x.url];
+    var c = el("article", "card" + (istFertig || istNicht ? " done" : ""));
 
     var top = el("div", "top");
     top.appendChild(el("h2", "", x.titel));
@@ -288,11 +303,22 @@
       if (cb.checked) erledigt[x.url] = new Date().toISOString().slice(0, 10); else delete erledigt[x.url];
       document.dispatchEvent(new CustomEvent("scout-erledigt", { detail: { url: x.url, titel: x.titel, an: cb.checked } }));
       speichere(KEY_DONE, erledigt);
-      listeZeichnen();
+      allesNeu();
     };
     lab.appendChild(cb);
     lab.appendChild(document.createTextNode("erledigt"));
-    act.appendChild(lab);
+    var rechts = el("div", "rechts");
+    var nb = el("button", "btn small grau", istNicht ? "Wieder einblenden" : "Nicht interessant");
+    nb.type = "button";
+    nb.onclick = function () {
+      if (nichtInteressant[x.url]) delete nichtInteressant[x.url];
+      else nichtInteressant[x.url] = new Date().toISOString().slice(0, 10);
+      speichere(KEY_NICHT, nichtInteressant);
+      allesNeu();
+    };
+    rechts.appendChild(nb);
+    rechts.appendChild(lab);
+    act.appendChild(rechts);
     c.appendChild(act);
     return c;
   }
@@ -315,17 +341,13 @@
     var box = document.getElementById("liste");
     box.innerHTML = "";
     var heute = new Date(); heute.setHours(0, 0, 0, 0);
-    var sicht = daten.filter(function (x) {
-      if (aktiv !== "Alle" && x.kategorie !== aktiv) return false;
-      if (hide.checked && erledigt[x.url]) return false;
-      var d = zuDatum(x.frist);
-      return !d || d >= heute;
-    });
-    if (!sicht.length) { box.appendChild(el("p", "empty", "Keine Einträge für diese Auswahl.")); return; }
+    var sicht = daten.filter(function (x) { return sichtbar(x) && (aktiv === "Alle" || x.kategorie === aktiv); });
+    if (!sicht.length) { box.appendChild(el("p", "empty", zeige.checked ? "Keine Einträge für diese Auswahl." : "Alles erledigt oder aussortiert – neue Gewinnspiele kommen mit dem nächsten Durchlauf.")); return; }
     sicht.forEach(function (x) { box.appendChild(karte(x)); });
   }
 
-  hide.onchange = function () { speichere(KEY_HIDE, hide.checked); listeZeichnen(); };
+  function allesNeu() { standZeichnen(); filterZeichnen(); listeZeichnen(); }
+  zeige.onchange = function () { speichere(KEY_ZEIGE, zeige.checked); allesNeu(); };
 
   fetch("eintraege.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -336,10 +358,7 @@
       });
       window.scoutDaten = daten;
       document.dispatchEvent(new CustomEvent("scout-daten"));
-      var letzte = daten.map(function (x) { return zuDatum(x.gefunden_am); }).filter(Boolean)
-        .sort(function (a, b) { return b - a; })[0];
-      document.getElementById("stand").textContent = daten.length + " Einträge" +
-        (letzte ? " · letzter Durchlauf " + letzte.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "");
+      standZeichnen();
       if (KATEGORIEN.indexOf(aktiv) < 0) aktiv = "Alle";
       filterZeichnen();
       listeZeichnen();
