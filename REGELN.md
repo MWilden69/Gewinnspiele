@@ -23,8 +23,11 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
 - Teilnahme nur per Postkarte, Telefon-Hotline oder (Premium-)SMS
 - Reine Social-Media-Gewinnspiele (Teilnahme nur per Kommentar/Like/Follow auf Instagram, Facebook, TikTok …)
 - Frist abgelaufen
-- Teilnahmebedingungen verbieten automatisierte Teilnahme (z. B. „automatisierte Verfahren“, „Gewinnspielroboter“, „Bots/Skripte“, „automatisch auslesen oder einspielen“). Ein Verbot, das sich nur an Gewinnspiel-Agenturen/-Services richtet, die *im fremden Namen* teilnehmen, ist kein Ausschlussgrund.
 - Veranstalter steht auf der Schwarzen Liste der Verbraucherzentrale Hamburg
+
+## Kein Ausschlussgrund
+
+- Verbote automatisierter Teilnahme (Bots, Gewinnspielservices, -agenturen): Marcus nimmt selbst und manuell teil, das betrifft ihn nicht.
 
 ## Erlaubt, aber markieren
 
