@@ -83,6 +83,16 @@
   .hilfe ol { padding-left: 20px; margin: 6px 0; font-size: .92rem; }
   .hilfe .hinweis { font-size: .85rem; color: var(--muted); margin: 6px 0; }
   #hilfeStatus { font-size: .9rem; color: var(--ok); min-height: 1.2em; margin: 0; }
+  #teilnahmen h3 { font-size: 1.05rem; margin: 14px 0 4px; }
+  #tSuche { font: inherit; font-size: 16px; width: 100%; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; }
+  #tListe { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+  #tListe li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; }
+  #tListe li.leer { color: var(--muted); font-size: .9rem; }
+  .tkopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+  .tmeta { color: var(--muted); font-size: .85rem; }
+  .tzeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tzeile label { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--muted); flex: 1 1 220px; }
+  .tzeile input { font: inherit; font-size: 16px; flex: 1; min-width: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
 </style>
 </head>
 <body>
@@ -92,7 +102,7 @@
   <div class="chips" id="filter" role="group" aria-label="Kategorie"></div>
   <label class="toggle"><input type="checkbox" id="hideDone"> Erledigte ausblenden</label>
   <details class="hilfe" id="hilfe">
-    <summary>Ausfüllhilfe (Lesezeichen)</summary>
+    <summary>Ausfüllhilfe &amp; meine Teilnahmen</summary>
     <p class="hinweis">Deine Daten bleiben nur auf diesem Gerät: verschlüsselt im Browser und im Lesezeichen. Sie werden nirgends hochgeladen und stehen nicht im Repo. Ohne PIN wird nichts gespeichert. Telefonnummern füllt die Hilfe nie aus, sie setzt keine Häkchen und schickt nichts ab.</p>
     <form class="formgrid" id="profil" autocomplete="off">
       <label>Anrede
@@ -121,9 +131,15 @@
       <button type="button" class="btn grau" id="hilfeLoeschen">Daten löschen</button>
     </div>
     <p id="hilfeStatus"></p>
+    <section id="teilnahmen" hidden>
+      <h3>Meine Teilnahmen</h3>
+      <p class="hinweis">Verschlüsselt gespeichert. Jedes „erledigt“-Häkchen landet hier automatisch, solange der Tresor entsperrt ist. Kommt eine Gewinnmail: Veranstalter oder Absender-Domain suchen – steht er nicht in der Liste, ist die Mail sehr wahrscheinlich Betrug.</p>
+      <input id="tSuche" type="search" placeholder="Suchen: Veranstalter, Domain, Alias …" autocomplete="off">
+      <ul id="tListe"></ul>
+    </section>
     <strong>Einrichten am iPad/iPhone (Safari), einmalig:</strong>
     <ol>
-      <li>Daten und eine PIN eintragen, <em>Verschlüsselt speichern</em>, dann <em>Lesezeichen-Code kopieren</em>. Später: PIN eingeben → <em>Entsperren</em>, um die Daten zu ändern.</li>
+      <li>Daten und eine PIN eintragen, <em>Verschlüsselt speichern</em>, dann <em>Lesezeichen-Code kopieren</em>. Später: PIN eingeben → <em>Entsperren</em> – dann kannst du Daten ändern, und deine „erledigt“-Häkchen werden im Teilnahme-Log protokolliert.</li>
       <li>Diese Seite als Lesezeichen sichern: Teilen-Symbol → <em>Lesezeichen hinzufügen</em> → Name <em>Ausfüllen</em>.</li>
       <li>Lesezeichen öffnen (Buch-Symbol) → <em>Bearbeiten</em> → <em>Ausfüllen</em> antippen → die Adresse komplett löschen und den kopierten Code einfügen → <em>Fertig</em>.</li>
     </ol>
