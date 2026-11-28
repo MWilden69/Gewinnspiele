@@ -35,6 +35,8 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 
 ## Notizen
 
+- 28.11.2026: Durchläufe schreiben ihre Ergebnisse (eintraege.json, Notizen hier) ab jetzt direkt auf `main` – vom Nutzer freigegeben. Code-Änderungen weiterhin per PR.
+
 - 28.11.2026 (4. Lauf): Kategorien Fahrzeuge, Haushalt, Werkzeug ergänzt. Crabstone- und Burda-Direct-Aktionen bei Supergewinne führen zu gewinnspiel-gratis-Lead-Portalen → ausgeschlossen. Viele Auto-Gewinnspiele haben Kaufpflicht (Haribo, Ferrero-Packung, Landskron, Trixie, Valdo) → ausgeschlossen. SZ-Adventskalender lädt nur per JavaScript.
 
 - 28.11.2026 (3. Lauf): Kategorie Mobilfunk ergänzt. Entfernt: netzwelt.de (404), radfahren.de (keine Gewinnspiele), Monsterdealz (nur allgemeine Händler-Kalender). HiFi-Journal und Allround-PC zeigen Preise/Fristen erst ab 01.12. tennis MAGAZIN „Gewinnspiel-Special 2026“ (Tennisreisen, Hotels) ohne erkennbare Frist – Formular lädt per JavaScript. GewinnArena (iPhone) bewusst nicht übernommen: Lead-Portal mit Registrierungspflicht.
