@@ -6,13 +6,14 @@
     "kategorie": "Fahrrad",
     "gewinn": "1x Bulls E-Trailbike Copperhead EVO AM 2 (4.999 €), 3x Bulls Gravelbike Machete RX 1 (je 1.999 €)",
     "frist": "30.11.2026",
-    "benoetigte_angaben": "Formular (Details lt. Teilnahmebedingungen prüfen)",
+    "benoetigte_angaben": "Formular (Name, E-Mail, Adresse)",
     "konto_noetig": false,
     "newsletter_noetig": false,
-    "geprueft": false,
+    "geprueft": true,
     "loesung": "",
     "sicherheit": "",
-    "gefunden_am": "28.11.2026"
+    "gefunden_am": "28.11.2026",
+    "hinweis": "Wohnsitz Deutschland. Zusatzgewinnspiel – unabhängig vom Reifenkauf der Hauptkampagne."
   },
   {
     "titel": "Wochenende Bad Saarow + Boxtraining mit Axel Schulz",
@@ -60,7 +61,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "hinweis": "Endet am 01.12.2026 um 10:00 Uhr (laut Websuche). Seite lädt per JavaScript, Bedingungen nicht gelesen."
+    "hinweis": "Endet am 01.12.2026 um 10:00 Uhr. Gewinnfrage auf der Seite; Newsletter freiwillig (nicht anhaken)."
   },
   {
     "titel": "Wellnessauszeit für Zwei in Laufen",
@@ -205,21 +206,6 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "hinweis": "Verlosung unter Newsletter-Abonnenten laut MyStipendium; Bedingungen auf der Seite nicht auffindbar."
-  },
-  {
-    "titel": "Super-Bowl-Suite (Marriott Bonvoy)",
-    "url": "https://www.joinmarriottbonvoy.com/superbowlsleepoversuite/DE/",
-    "typ": "gewinnspiel",
-    "kategorie": "Sport",
-    "gewinn": "Super Bowl LXI-Erlebnis für 2 Personen",
-    "frist": "15.12.2026",
-    "benoetigte_angaben": "Marriott-Bonvoy-Konto (kostenlos)",
-    "konto_noetig": true,
-    "newsletter_noetig": false,
-    "geprueft": false,
-    "loesung": "",
-    "sicherheit": "",
-    "gefunden_am": "28.11.2026"
   },
   {
     "titel": "Mondi Hotel-Gutscheine",
@@ -391,11 +377,11 @@
     "benoetigte_angaben": "Formular (Details lt. Teilnahmebedingungen prüfen)",
     "konto_noetig": false,
     "newsletter_noetig": false,
-    "geprueft": false,
+    "geprueft": true,
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "hinweis": "Monatliches Puzzle lösen, dann Formular; Verlosung jeden Monat."
+    "hinweis": "Nur aus Deutschland. Monatliches Puzzle lösen, dann Formular; unabhängig vom Newsletter-Abo."
   },
   {
     "titel": "Zehn Clayton E-Bikes (tesa)",
@@ -709,11 +695,11 @@
     "benoetigte_angaben": "Formular",
     "konto_noetig": false,
     "newsletter_noetig": false,
-    "geprueft": false,
+    "geprueft": true,
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "hinweis": "Bedingungen nicht gelesen – vermutlich wie beim M3: Führerschein B, Angaben zu Kaufplänen."
+    "hinweis": "Volljährig, Wohnsitz Deutschland, Führerschein Klasse B."
   },
   {
     "titel": "Leserwahl „Best Cars 2027“",
@@ -1091,11 +1077,11 @@
     "benoetigte_angaben": "Registrierung im Tippspiel",
     "konto_noetig": true,
     "newsletter_noetig": false,
-    "geprueft": false,
+    "geprueft": true,
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "hinweis": "Tippspiel über die Saison. Seite lädt per JavaScript."
+    "hinweis": "Nur Wohnsitz Deutschland, Registrierung im Tippspiel. Läuft über die Saison."
   },
   {
     "titel": "Suzuki e Vitara (SV Darmstadt 98)",
@@ -1122,12 +1108,12 @@
     "frist": "31.05.2027",
     "benoetigte_angaben": "Formular (Details lt. Teilnahmebedingungen prüfen)",
     "konto_noetig": false,
-    "newsletter_noetig": false,
-    "geprueft": false,
+    "newsletter_noetig": true,
+    "geprueft": true,
     "loesung": "Radwegbenutzungspflicht nur, wenn durch Verkehrszeichen angezeigt",
     "sicherheit": "hoch",
     "gefunden_am": "28.11.2026",
-    "hinweis": "Gewinnfrage zur StVO; Antwort entspricht § 2 Abs. 4 StVO."
+    "hinweis": "Gewinnfrage zur StVO; Antwort entspricht § 2 Abs. 4 StVO. Teilnahme zählt erst nach Bestätigung der Newsletter-Anmeldung."
   },
   {
     "titel": "Grand Train Tour of Switzerland",
