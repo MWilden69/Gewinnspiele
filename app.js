@@ -1,21 +1,168 @@
 /* Gewinnspiel-Scout – Seitenlogik (ausgelagert für eine strenge Content Security Policy) */
 (function () {
-  var KEY = "scout-profil";
+  /* Tresor: Profil der Ausfüllhilfe + Teilnahme-Log, gemeinsam verschlüsselt (AES-GCM, Schlüssel per PBKDF2 aus der PIN).
+     Ohne PIN wird nichts gespeichert. Die PIN selbst wird nie gespeichert. */
+  var KEY_ALT = "scout-profil";      // früher Klartext – wird nur noch gelesen und dann gelöscht
+  var KEY = "scout-profil-v2";       // verschlüsselter Tresor
+  var KEY_DONE = "scout-erledigt";   // Klartext-Liste url -> Datum (nur für das Ausblenden, keine persönlichen Daten)
+  var ITER = 600000;
   var form = document.getElementById("profil"), status = document.getElementById("hilfeStatus");
+  var pinFeld = document.getElementById("pin"), knopfEntsperren = document.getElementById("hilfeEntsperren");
+  var bereichLog = document.getElementById("teilnahmen"), liste = document.getElementById("tListe"), suche = document.getElementById("tSuche");
+  var tresor = { offen: false, key: null, salt: null, log: [] };
+
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   function lesen() { var d = {}; Array.prototype.forEach.call(form.elements, function (e) { if (e.name) d[e.name] = e.value.trim(); }); return d; }
-  function meldung(t) { status.textContent = t; setTimeout(function () { if (status.textContent === t) status.textContent = ""; }, 4000); }
-  try {
-    var gespeichert = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (gespeichert) Array.prototype.forEach.call(form.elements, function (e) { if (e.name && gespeichert[e.name] != null) e.value = gespeichert[e.name]; });
-  } catch (e) {}
+  function eintragen(d) { Array.prototype.forEach.call(form.elements, function (e) { if (e.name && d[e.name] != null) e.value = d[e.name]; }); }
+  function meldung(t, bleibt) { status.textContent = t; if (!bleibt) setTimeout(function () { if (status.textContent === t) status.textContent = ""; }, 5000); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function heute() { var d = new Date(); return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear(); }
+  function isoZuDe(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "." + m[2] + "." + m[1] : (s || heute()); }
+  function sortKey(s) { var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s || ""); return m ? m[3] + m[2] + m[1] : ""; }
+  function domain(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+
+  var b64 = { an: function (u8) { var s = ""; u8.forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); },
+              von: function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); } };
+  function ableiten(pin, salt) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" }, k,
+        { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function verschluesseln(key, salt, inhalt) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(JSON.stringify(inhalt)))
+      .then(function (ct) { return JSON.stringify({ v: 3, salt: b64.an(salt), iv: b64.an(iv), ct: b64.an(new Uint8Array(ct)) }); });
+  }
+  function entschluesseln(blob, pin) {
+    var o = JSON.parse(blob), salt = b64.von(o.salt), key;
+    return ableiten(pin, salt).then(function (k) {
+      key = k; return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64.von(o.iv) }, k, b64.von(o.ct));
+    }).then(function (pt) {
+      var inhalt = JSON.parse(new TextDecoder().decode(pt));
+      if (!inhalt.profil) inhalt = { profil: inhalt, log: [] }; // Format v2 (nur Profil) übernehmen
+      return { key: key, salt: salt, inhalt: inhalt };
+    });
+  }
+  var kryptoOk = !!(window.crypto && crypto.subtle && window.isSecureContext);
+
+  function tresorSpeichern() {
+    if (!tresor.key) return Promise.reject(new Error("gesperrt"));
+    return verschluesseln(tresor.key, tresor.salt, { profil: lesen(), log: tresor.log }).then(function (blob) {
+      ls(KEY, blob);
+      if (ls(KEY) !== blob) throw new Error("Speicher voll oder gesperrt");
+    });
+  }
+
+  // Teilnahme-Log
+  function erledigtListe() { try { return JSON.parse(ls(KEY_DONE) || "{}") || {}; } catch (e) { return {}; } }
+  function titelVon(url) {
+    var d = (window.scoutDaten || []).filter(function (x) { return x.url === url; })[0];
+    return d ? d.titel : domain(url);
+  }
+  function abgleichen() {
+    if (!tresor.offen) return;
+    var done = erledigtListe(), neu = 0, alias = lesen().email || "";
+    Object.keys(done).forEach(function (url) {
+      if (tresor.log.some(function (t) { return t.url === url; })) return;
+      tresor.log.push({ url: url, titel: titelVon(url), domain: domain(url), datum: isoZuDe(done[url]), alias: alias });
+      neu++;
+    });
+    if (neu) tresorSpeichern().then(function () { meldung(neu + " Teilnahme(n) ins Log übernommen."); }, function () {});
+    zeichneLog();
+  }
+  function zeichneLog() {
+    bereichLog.hidden = !tresor.offen;
+    if (!tresor.offen) return;
+    var q = (suche.value || "").toLowerCase().trim();
+    liste.innerHTML = "";
+    var sichtbar = tresor.log.slice().sort(function (a, b) { return sortKey(b.datum).localeCompare(sortKey(a.datum)); })
+      .filter(function (t) { return !q || (t.titel + " " + t.domain + " " + t.alias).toLowerCase().indexOf(q) >= 0; });
+    if (!sichtbar.length) {
+      var leer = document.createElement("li"); leer.className = "leer";
+      leer.textContent = q ? "Kein Treffer – eine Gewinnmail dazu ist sehr wahrscheinlich Betrug." : "Noch keine Teilnahmen. Hake bei einer Karte „erledigt“ an.";
+      liste.appendChild(leer); return;
+    }
+    sichtbar.forEach(function (t) {
+      var li = document.createElement("li");
+      var kopf = document.createElement("div"); kopf.className = "tkopf";
+      var b = document.createElement("strong"); b.textContent = t.titel; kopf.appendChild(b);
+      var m = document.createElement("span"); m.className = "tmeta"; m.textContent = t.datum + " · " + t.domain; kopf.appendChild(m);
+      li.appendChild(kopf);
+      var zeile = document.createElement("div"); zeile.className = "tzeile";
+      var lab = document.createElement("label"); lab.textContent = "Mail-Alias ";
+      var inp = document.createElement("input"); inp.type = "email"; inp.value = t.alias || ""; inp.autocomplete = "off";
+      inp.onchange = function () { t.alias = inp.value.trim(); tresorSpeichern().then(function () { meldung("Alias gespeichert."); }, function () { meldung("Speichern fehlgeschlagen."); }); };
+      lab.appendChild(inp); zeile.appendChild(lab);
+      var x = document.createElement("button"); x.type = "button"; x.className = "btn small grau"; x.textContent = "Entfernen";
+      x.onclick = function () {
+        if (!confirm("Teilnahme „" + t.titel + "“ aus dem Log entfernen?")) return;
+        tresor.log = tresor.log.filter(function (y) { return y !== t; });
+        tresorSpeichern().then(zeichneLog, function () {});
+      };
+      zeile.appendChild(x); li.appendChild(zeile); liste.appendChild(li);
+    });
+  }
+  suche.addEventListener("input", zeichneLog);
+  document.addEventListener("scout-daten", abgleichen);
+  document.addEventListener("scout-erledigt", function (e) {
+    if (!tresor.offen) return;
+    var url = e.detail.url;
+    if (e.detail.an) {
+      if (!tresor.log.some(function (t) { return t.url === url; }))
+        tresor.log.push({ url: url, titel: e.detail.titel || domain(url), domain: domain(url), datum: heute(), alias: lesen().email || "" });
+    } else {
+      tresor.log = tresor.log.filter(function (t) { return t.url !== url; });
+    }
+    tresorSpeichern().then(zeichneLog, function () {});
+  });
+
+  // Start: alte Klartext-Daten einmalig übernehmen und löschen
+  var alt = ls(KEY_ALT);
+  if (alt) {
+    try { eintragen(JSON.parse(alt)); } catch (e) {}
+    ls(KEY_ALT, null);
+    meldung("Deine bisher unverschlüsselt gespeicherten Daten wurden aus dem Speicher entfernt. Bitte PIN wählen und verschlüsselt speichern.", true);
+  } else if (ls(KEY)) {
+    knopfEntsperren.hidden = false;
+    meldung("Tresor vorhanden – PIN eingeben und Entsperren.", true);
+  }
+
+  knopfEntsperren.onclick = function () {
+    var blob = ls(KEY);
+    if (!blob) { meldung("Kein gespeicherter Tresor gefunden."); return; }
+    if (!kryptoOk) { meldung("Entschlüsseln geht nur über https (z. B. GitHub Pages)."); return; }
+    meldung("Entsperre …", true);
+    entschluesseln(blob, pinFeld.value).then(function (r) {
+      tresor = { offen: true, key: r.key, salt: r.salt, log: r.inhalt.log || [] };
+      eintragen(r.inhalt.profil || {}); pinFeld.value = ""; knopfEntsperren.hidden = true;
+      meldung("Entsperrt. Teilnahmen werden jetzt automatisch protokolliert.");
+      abgleichen();
+    }, function () { meldung("PIN falsch."); });
+  };
   document.getElementById("hilfeSpeichern").onclick = function () {
-    try { localStorage.setItem(KEY, JSON.stringify(lesen())); meldung("Gespeichert (nur in diesem Browser)."); }
-    catch (e) { meldung("Speichern nicht möglich (privates Surfen?). Code kopieren geht trotzdem."); }
+    if (!kryptoOk) { meldung("Verschlüsseln geht nur über https (z. B. GitHub Pages). Code kopieren geht trotzdem."); return; }
+    var pin = pinFeld.value;
+    if (!pin && tresor.offen) { tresorSpeichern().then(function () { meldung("Verschlüsselt gespeichert."); }, function () { meldung("Speichern nicht möglich (privates Surfen?)."); }); return; }
+    if (ls(KEY) && !tresor.offen) { meldung("Es gibt schon einen Tresor – bitte erst mit der PIN entsperren (sonst würde das Log überschrieben)."); knopfEntsperren.hidden = false; return; }
+    if (pin.length < 6) { meldung("Bitte eine PIN mit mindestens 6 Zeichen eingeben – ohne PIN wird nichts gespeichert."); return; }
+    meldung("Verschlüssele …", true);
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    ableiten(pin, salt).then(function (k) {
+      tresor.key = k; tresor.salt = salt; tresor.offen = true;
+      return tresorSpeichern();
+    }).then(function () {
+      pinFeld.value = ""; knopfEntsperren.hidden = true;
+      meldung("Verschlüsselt gespeichert (nur auf diesem Gerät). Teilnahmen werden jetzt protokolliert.");
+      abgleichen();
+    }, function () { meldung("Speichern nicht möglich (privates Surfen?). Code kopieren geht trotzdem."); });
   };
   document.getElementById("hilfeLoeschen").onclick = function () {
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    form.reset(); meldung("Daten gelöscht. Lesezeichen bitte auch löschen.");
+    if (!confirm("Profil UND Teilnahme-Log auf diesem Gerät löschen?")) return;
+    ls(KEY, null); ls(KEY_ALT, null);
+    tresor = { offen: false, key: null, salt: null, log: [] };
+    form.reset(); pinFeld.value = ""; knopfEntsperren.hidden = true; zeichneLog();
+    meldung("Gelöscht. Lesezeichen „Ausfüllen“ bitte auch löschen.");
   };
   window.scoutBookmarklet = function (d) {
     var code = "(" + window.SCOUT_FILL.toString() + ")(" + JSON.stringify(d) + ");void 0";
@@ -38,7 +185,7 @@
 
 (function () {
   var KEY_DONE = "scout-erledigt", KEY_HIDE = "scout-ausblenden", KEY_CAT = "scout-kategorie";
-  var KATEGORIEN = ["Alle", "Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport"];
+  var KATEGORIEN = ["Alle", "Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport", "Fahrzeuge", "Haushalt", "Werkzeug"];
   var daten = [], aktiv = "Alle";
 
   function lade(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -139,6 +286,7 @@
     cb.type = "checkbox"; cb.checked = istFertig;
     cb.onchange = function () {
       if (cb.checked) erledigt[x.url] = new Date().toISOString().slice(0, 10); else delete erledigt[x.url];
+      document.dispatchEvent(new CustomEvent("scout-erledigt", { detail: { url: x.url, titel: x.titel, an: cb.checked } }));
       speichere(KEY_DONE, erledigt);
       listeZeichnen();
     };
@@ -186,6 +334,8 @@
         var da = zuDatum(a.frist), db = zuDatum(b.frist);
         return (da ? da.getTime() : Infinity) - (db ? db.getTime() : Infinity);
       });
+      window.scoutDaten = daten;
+      document.dispatchEvent(new CustomEvent("scout-daten"));
       var letzte = daten.map(function (x) { return zuDatum(x.gefunden_am); }).filter(Boolean)
         .sort(function (a, b) { return b - a; })[0];
       document.getElementById("stand").textContent = daten.length + " Einträge" +
