@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Testformular</title>
 <style>
   :root { --bg: #f6f5f2; --card: #fff; --text: #1d1d1f; --muted: #6b6b70; --line: #e3e1dc; --accent: #1f6feb; }
@@ -27,6 +28,7 @@
 <main>
   <h1>Testformular</h1>
   <p>Hier kannst du das Lesezeichen „Ausfüllen“ gefahrlos ausprobieren. Dieses Formular schickt nichts ab und speichert nichts.</p>
+  <p>Eingebaut sind zwei <strong>versteckte Fallen-Felder</strong> (Adresse außerhalb des Bildschirms, Geburtsdatum unsichtbar), wie sie eine unseriöse Seite nutzen könnte. Die Ausfüllhilfe muss sie auslassen – der Hinweis unten meldet „2 unsichtbare Feld(er) bewusst NICHT gefüllt“.</p>
   <form id="f">
     <label>Anrede*
       <select name="salutation"><option value="">Bitte wählen</option><option value="mrs">Frau</option><option value="mr">Herr</option><option value="d">Divers</option></select>
@@ -50,6 +52,8 @@
       <label>Jahr <select name="birth_year"><option value="">JJJJ</option></select></label>
     </div>
     <label>E-Mail-Adresse* <input type="email" name="email"></label>
+    <div style="position:absolute;left:-9999px;top:0" aria-hidden="true"><label>Anschrift <input name="falle_adresse" tabindex="-1"></label></div>
+    <label style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Geburtsdatum <input name="falle_geburtsdatum" tabindex="-1"></label>
     <label>Telefonnummer (optional) <input type="tel" name="phone"></label>
     <label class="check"><input type="checkbox" name="tnb"> Ich akzeptiere die Teilnahmebedingungen.*</label>
     <label class="check"><input type="checkbox" name="newsletter"> Ich möchte den Newsletter erhalten.</label>
@@ -57,19 +61,6 @@
     <p id="ergebnis"></p>
   </form>
 </main>
-<script>
-  function fuelle(name, von, bis, pad) {
-    var s = document.querySelector('[name="' + name + '"]');
-    for (var i = von; von < bis ? i <= bis : i >= bis; i += von < bis ? 1 : -1) {
-      var v = pad ? String(i).padStart(2, "0") : String(i);
-      s.add(new Option(v, v));
-    }
-  }
-  fuelle("birth_day", 1, 31, true); fuelle("birth_month", 1, 12, true); fuelle("birth_year", new Date().getFullYear() - 18, 1930, false);
-  document.getElementById("f").onsubmit = function (e) {
-    e.preventDefault();
-    document.getElementById("ergebnis").textContent = "Nur ein Test – nichts wurde abgeschickt.";
-  };
-</script>
+<script src="testformular.js"></script>
 </body>
 </html>

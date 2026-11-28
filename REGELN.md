@@ -28,12 +28,12 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
 
 ## Kein Ausschlussgrund
 
-- Verbote automatisierter Teilnahme (Bots, Gewinnspielservices, -agenturen): Marcus nimmt selbst und manuell teil, das betrifft ihn nicht.
+- Verbote automatisierter Teilnahme (Bots, Gewinnspielservices, -agenturen): Der Nutzer nimmt selbst und manuell teil, das betrifft ihn nicht.
 
 ## Erlaubt, aber markieren
 
 - **Registrierung/Kundenkonto Pflicht** → übernehmen mit `"konto_noetig": true`
-- **Newsletter-Anmeldung Pflicht** → übernehmen mit `"newsletter_noetig": true` (Marcus nutzt dafür eine eigene Wegwerf-Adresse; diese Adresse wird nirgends im Repo gespeichert). Ausnahme: WhatsApp-/SMS-Newsletter → ausschließen (Telefonnummer).
+- **Newsletter-Anmeldung Pflicht** → übernehmen mit `"newsletter_noetig": true` (der Nutzer verwendet dafür eine eigene Wegwerf-Adresse; diese Adresse wird nirgends im Repo gespeichert). Ausnahme: WhatsApp-/SMS-Newsletter → ausschließen (Telefonnummer).
 
 ## Rätsel
 

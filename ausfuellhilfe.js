@@ -104,6 +104,31 @@ window.SCOUT_FILL = function (d) {
     ["input", "change", "blur"].forEach(function (e) { el.dispatchEvent(new Event(e, { bubbles: true })); });
   }
 
+  // Nur Felder füllen, die ein Mensch wirklich sehen kann. Versteckte Felder (außerhalb des
+  // Bildschirms, unsichtbar, winzig, "nur für Screenreader") könnten Daten unbemerkt abgreifen.
+  function sichtbar(el, doc) {
+    var win = doc.defaultView || window;
+    var ziel = el;
+    if (norm(el.type) === "radio") {
+      // Eigene Radio-Designs verstecken das echte Feld oft – dann zählt das sichtbare Label.
+      ziel = el.closest("label") || (el.id && doc.querySelector('label[for="' + el.id.replace(/"/g, '\\"') + '"]')) || el;
+    }
+    for (var n = ziel; n && n.nodeType === 1; n = n.parentElement) {
+      if (n.hidden) return false;
+      var cs = win.getComputedStyle(n);
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse") return false;
+      if (parseFloat(cs.opacity) < 0.1 && n !== el) return false;
+      if (n === ziel && parseFloat(cs.opacity) < 0.1) return false;
+      if (/rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(cs.clip) || /inset\((50|100)%/.test(cs.clipPath || "")) return false;
+    }
+    var r = ziel.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return false;
+    var sx = win.scrollX || 0, sy = win.scrollY || 0;
+    var breite = Math.max(doc.documentElement.scrollWidth, win.innerWidth);
+    if (r.right + sx <= 0 || r.bottom + sy <= 0 || r.left + sx >= breite) return false;
+    return true;
+  }
+
   function markiere(el) { el.style.outline = RAND; el.style.backgroundColor = GELB; }
 
   function optionWaehlen(sel, kandidaten) {
@@ -138,7 +163,11 @@ window.SCOUT_FILL = function (d) {
     return [d.land];
   }
 
-  var gefuellt = 0, telefon = 0, docs = [document];
+  var gefuellt = 0, telefon = 0, versteckt = 0, arten = {}, docs = [document];
+  var ARTNAME = { vorname: "Name", nachname: "Name", name: "Name", anrede: "Anrede", email: "E-Mail",
+    strasse: "Adresse", hausnr: "Adresse", plz: "Adresse", ort: "Adresse", plzort: "Adresse", land: "Land",
+    geburtsdatum: "Geburtsdatum", geb_tag: "Geburtsdatum", geb_monat: "Geburtsdatum", geb_jahr: "Geburtsdatum" };
+  function zaehle(t) { gefuellt++; arten[ARTNAME[t] || t] = 1; }
   Array.prototype.forEach.call(document.querySelectorAll("iframe"), function (f) {
     try { if (f.contentDocument && f.contentDocument.body) docs.push(f.contentDocument); } catch (e) { /* fremde Domain */ }
   });
@@ -149,25 +178,26 @@ window.SCOUT_FILL = function (d) {
       if (el.disabled || el.readOnly) return false;
       if (/^(hidden|submit|button|image|reset|file|password|checkbox|search|range|color)$/.test(t)) return false;
       if (/(^|[^a-z])(s|q|suche|search|query|login|username|benutzername)([^a-z]|$)/.test(norm(el.name + " " + el.id + " " + el.getAttribute("placeholder")))) return false;
-      var r = el.getBoundingClientRect();
-      return r.width > 0 || r.height > 0 || t === "radio";
+      return true;
     });
-    var info = felder.map(function (el) { return { el: el, b: beschreibung(el, doc) }; });
-    var hatVorname = info.some(function (x) { return /vorname|first.?name|given/.test(x.b) || norm(x.el.getAttribute("autocomplete")) === "given-name"; });
+    var info = felder.map(function (el) { return { el: el, b: beschreibung(el, doc), vis: sichtbar(el, doc) }; });
+    var sichtbareInfo = info.filter(function (x) { return x.vis; });
+    var hatVorname = sichtbareInfo.some(function (x) { return /vorname|first.?name|given/.test(x.b) || norm(x.el.getAttribute("autocomplete")) === "given-name"; });
     info.forEach(function (x) { x.t = feldTyp(x.el, x.b, hatVorname); });
-    var hatHausnr = info.some(function (x) { return x.t === "hausnr"; });
+    var hatHausnr = sichtbareInfo.some(function (x) { return x.t === "hausnr"; });
 
     info.forEach(function (x) {
       var el = x.el, t = x.t, tag = el.tagName, typ = norm(el.type);
       if (!t) return;
-      if (t === "TELEFON") { telefon++; return; }
+      if (t === "TELEFON") { if (x.vis) telefon++; return; }
+      if (!x.vis) { versteckt++; return; }
 
       if (typ === "radio") {
         if (t !== "anrede" || el.checked) return;
         var kand = anredeKandidaten().map(norm);
         var txt = norm(el.value + " " + labelText(el, doc));
         if (kand.some(function (k) { return k.length > 1 ? txt.indexOf(k) >= 0 : norm(el.value) === k; })) {
-          el.click(); markiere(el.closest("label") || el); gefuellt++;
+          el.click(); markiere(el.closest("label") || el); zaehle(t);
         }
         return;
       }
@@ -185,7 +215,7 @@ window.SCOUT_FILL = function (d) {
             ok = optionWaehlen(el, [mon]);
           }
         } else ok = optionWaehlen(el, [wert(t, hatHausnr)]);
-        if (ok) { markiere(el); gefuellt++; }
+        if (ok) { markiere(el); zaehle(t); }
         return;
       }
 
@@ -201,7 +231,7 @@ window.SCOUT_FILL = function (d) {
         v = wert(t, hatHausnr);
       }
       if (!v) return;
-      setze(el, v); markiere(el); gefuellt++;
+      setze(el, v); markiere(el); zaehle(t);
     });
   });
 
@@ -209,11 +239,13 @@ window.SCOUT_FILL = function (d) {
   box.setAttribute("style", "position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;" +
     "background:#1d1d1f;color:#fff;font:15px/1.4 -apple-system,sans-serif;padding:12px 14px;" +
     "border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.3)");
-  box.textContent = "Gewinnspiel-Scout: " + gefuellt + " Feld(er) ausgefüllt (gelb markiert)." +
-    (telefon ? " Telefonfeld(er) bewusst leer gelassen." : "") +
+  box.textContent = "Gewinnspiel-Scout: " + gefuellt + " Feld(er) ausgefüllt (gelb markiert)" +
+    (gefuellt ? " – eingetragen: " + Object.keys(arten).join(", ") + "." : ".") +
+    (versteckt ? " " + versteckt + " unsichtbare(s) Feld(er) bewusst NICHT gefüllt." : "") +
+    (telefon ? " Telefon bewusst leer gelassen." : "") +
     " Bitte prüfen, Häkchen selbst setzen und selbst abschicken. (Tippen zum Schließen)";
   box.onclick = function () { box.remove(); };
   document.body.appendChild(box);
-  setTimeout(function () { if (box.parentNode) box.remove(); }, 9000);
+  setTimeout(function () { if (box.parentNode) box.remove(); }, 12000);
   return gefuellt;
 };
