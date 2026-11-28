@@ -11,7 +11,7 @@
  */
 window.ScoutSpeicher = (function () {
   "use strict";
-  var LOKAL = { erledigt: "scout-erledigt", nicht: "scout-nicht-interessant", tresor: "scout-profil-v2" };
+  var LOKAL = { erledigt: "scout-erledigt", nicht: "scout-nicht-interessant", tresor: "scout-profil-v2", tresorZeit: "scout-tresor-zeit" };
   var hoerer = [], statusHoerer = [], ref = null, kette = Promise.resolve(), status = "lokal";
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -19,12 +19,13 @@ window.ScoutSpeicher = (function () {
   function objekt(s) { try { var v = JSON.parse(s); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
   function nurStrings(o) { var r = {}; Object.keys(o || {}).forEach(function (k) { if (typeof o[k] === "string") r[k] = o[k]; }); return r; }
 
-  var state = { erledigt: objekt(lsGet(LOKAL.erledigt)), nicht: objekt(lsGet(LOKAL.nicht)), tresor: lsGet(LOKAL.tresor) || null };
+  var state = { erledigt: objekt(lsGet(LOKAL.erledigt)), nicht: objekt(lsGet(LOKAL.nicht)), tresor: lsGet(LOKAL.tresor) || null, tresorZeit: lsGet(LOKAL.tresorZeit) || "" };
 
   function lokalSichern() {
     lsSet(LOKAL.erledigt, JSON.stringify(state.erledigt));
     lsSet(LOKAL.nicht, JSON.stringify(state.nicht));
     lsSet(LOKAL.tresor, state.tresor);
+    lsSet(LOKAL.tresorZeit, state.tresorZeit);
   }
   function melden(quelle) { hoerer.forEach(function (f) { try { f(quelle); } catch (e) {} }); }
   function setzeStatus(s) { status = s; statusHoerer.forEach(function (f) { try { f(s); } catch (e) {} }); }
@@ -32,7 +33,7 @@ window.ScoutSpeicher = (function () {
 
   function fernSchreiben() {
     if (!ref) return;
-    var body = { erledigt: state.erledigt, nicht: state.nicht, tresor: state.tresor || "", geaendert: new Date().toISOString() };
+    var body = { erledigt: state.erledigt, nicht: state.nicht, tresor: state.tresor || "", tresorZeit: state.tresorZeit || "", geaendert: new Date().toISOString() };
     body = JSON.parse(JSON.stringify(body));
     kette = kette.then(function () { return ref.set(body); })
       .then(function () { setzeStatus("sync"); }, function (e) { diagnose = (e && (e.code || e.message)) || ""; setzeStatus("fehler"); });
@@ -57,11 +58,13 @@ window.ScoutSpeicher = (function () {
           if (!meta.fromCache) clearTimeout(timer);
           if (snap.exists) {
             var d = snap.data() || {};
-            var fern = { erledigt: nurStrings(d.erledigt), nicht: nurStrings(d.nicht), tresor: typeof d.tresor === "string" && d.tresor ? d.tresor : null };
+            var fern = { erledigt: nurStrings(d.erledigt), nicht: nurStrings(d.nicht), tresor: typeof d.tresor === "string" && d.tresor ? d.tresor : null, tresorZeit: typeof d.tresorZeit === "string" ? d.tresorZeit : "" };
             var neu = fern;
             if (erste && !meta.fromCache) {
               // Beim ersten Kontakt lokale und gespeicherte Häkchen vereinen; der gespeicherte Tresor gewinnt.
-              neu = { erledigt: Object.assign({}, state.erledigt, fern.erledigt), nicht: Object.assign({}, state.nicht, fern.nicht), tresor: fern.tresor || state.tresor };
+              var fernNeuer = !!fern.tresor && (!state.tresor || (fern.tresorZeit || "") >= (state.tresorZeit || ""));
+              neu = { erledigt: Object.assign({}, state.erledigt, fern.erledigt), nicht: Object.assign({}, state.nicht, fern.nicht),
+                      tresor: fernNeuer ? fern.tresor : state.tresor, tresorZeit: fernNeuer ? fern.tresorZeit : state.tresorZeit };
             }
             var geaendert = !gleich(neu, state);
             state = neu; lokalSichern();
@@ -84,7 +87,23 @@ window.ScoutSpeicher = (function () {
       if (wert) state[liste][url] = wert; else delete state[liste][url];
       lokalSichern(); fernSchreiben();
     },
-    setzeTresor: function (blob) { state.tresor = blob || null; lokalSichern(); fernSchreiben(); },
+    setzeTresor: function (blob) { state.tresor = blob || null; state.tresorZeit = blob ? new Date().toISOString() : ""; lokalSichern(); fernSchreiben(); },
+    // Für den Sync-Code: alles als ein Paket (Tresor ist bereits verschlüsselt).
+    paket: function () { return JSON.parse(JSON.stringify(state)); },
+    // Ein Paket von einem anderen Gerät übernehmen: Häkchen vereinen, beim Tresor gewinnt der neuere.
+    importiere: function (p) {
+      var vorher = JSON.stringify(state);
+      var erl = Object.assign({}, state.erledigt, nurStrings(p.erledigt));
+      var nicht = Object.assign({}, state.nicht, nurStrings(p.nicht));
+      var tr = state.tresor, tz = state.tresorZeit, tresorNeu = false;
+      if (typeof p.tresor === "string" && p.tresor && p.tresor !== state.tresor &&
+          (!state.tresor || (p.tresorZeit || "") > (state.tresorZeit || ""))) { tr = p.tresor; tz = p.tresorZeit || new Date().toISOString(); tresorNeu = true; }
+      state = { erledigt: erl, nicht: nicht, tresor: tr, tresorZeit: tz };
+      lokalSichern(); fernSchreiben();
+      if (JSON.stringify(state) !== vorher) melden("import");
+      return { erledigt: Object.keys(erl).length, nicht: Object.keys(nicht).length, tresorNeu: tresorNeu,
+               tresorBehalten: !tresorNeu && !!p.tresor && p.tresor !== state.tresor };
+    },
     beiAenderung: function (f) { hoerer.push(f); },
     beiStatus: function (f) { statusHoerer.push(f); f(status); },
     synchron: function () { return !!ref; },
