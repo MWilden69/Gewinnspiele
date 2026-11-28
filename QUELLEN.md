@@ -28,6 +28,7 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 22 | Rhein-Zeitung / Westerwälder Zeitung | https://www.rhein-zeitung.de/gewinnspiele | Regional | Westerwald; viele Aktionen nur per Hotline/SMS → prüfen |
 | 23 | WW-Kurier | https://www.ww-kurier.de/ | Regional | Westerwald (Suche nach „Gewinnspiel“, „Verlosung“) |
 | 24 | Westerwald Touristik | https://www.westerwald.info/ | Regional | Reisen/Events im Westerwald |
+| 29 | Lokalmedien Westerwald (Websuche) | Suchbegriffe: „Restaurant Gutschein gewinnen Westerwald“, „Verlosung Gutschein Montabaur / Westerburg / Hachenburg / Koblenz / Limburg“ | Regional | Gutscheine (Restaurants) – Lokalradios, Stadtmagazine, Gastro-Jubiläen; reine Social-Media-Verlosungen ausschließen |
 | 25 | radsport-events.de | https://radsport-events.de/news | Fachportal | Radsport-Events (Startplätze, Jedermann-Rennen) |
 | 26 | Rennrad-News / MTB-News | https://www.rennrad-news.de/news/tag/gewinnspiel/ | Fachmagazin | Radsport-Events, Fahrrad |
 | 27 | MyStipendium – Tickets | https://www.mystipendium.de/geld/tickets-gewinnen | Verzeichnis | Tickets & Events |
