@@ -11,6 +11,10 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
   - **Fahrzeuge** (Autos, Auto-Abos, Wohnmobile/Camper, Motorräder, Roller, E-Scooter)
   - **Haushalt** (Haushaltsgeräte: Kaffeevollautomaten, Küchenmaschinen, Staubsauger/Saugroboter, Waschmaschinen, Grills)
   - **Werkzeug** (Heimwerker- und Gartengeräte: Akkuschrauber, Bohrmaschinen, Werkzeug-Sets, Rasenmäher)
+  - **Radsport-Events** (Startplätze für Jedermann-Rennen und Radmarathons, Trainingslager, Radreisen, Rad-Events, Teamtrikots/Event-Pakete)
+  - **Tickets & Events** (Sport-Events wie Bundesliga, Tennisturniere, Radrennen; Konzerte, Festivals, Freizeitparks)
+  - **Gutscheine** (frei verwendbare Gutscheine oder für Sport-, Bike-, Outdoor- und Reiseshops; Wert mindestens 50 €)
+  - **Vegane Ernährung** (vegane Lebensmittelpakete, Kochbücher, Kochkurse, Küchengeräte für die vegane Küche)
   - **Fahrrad** (Räder, E-Bikes, Komponenten, Bekleidung, Zubehör)
   - **Tennis** (Ausrüstung, Turniertickets)
   - **Sport** (Sportausrüstung, Outdoor, Event-Tickets, Sportreisen)
@@ -28,6 +32,10 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
 - Reine Social-Media-Gewinnspiele (Teilnahme nur per Kommentar/Like/Follow auf Instagram, Facebook, TikTok …)
 - Frist abgelaufen
 - Veranstalter steht auf der Schwarzen Liste der Verbraucherzentrale Hamburg
+
+## Regional
+
+- Region des Nutzers: **Westerwald** (Rheinland-Pfalz). Gewinnspiele, die nur für diese Region oder Rheinland-Pfalz gelten, sind erwünscht – sie haben meist wenige Teilnehmer. Gewinnspiele nur für andere Regionen ausschließen.
 
 ## Kein Ausschlussgrund
 

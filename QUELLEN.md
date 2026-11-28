@@ -1,6 +1,6 @@
 # Quellen
 
-Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug). Stand der Liste: 28.11.2026.
+Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung). Stand der Liste: 28.11.2026.
 
 | # | Quelle | URL | Art | Schwerpunkt |
 |---|--------|-----|-----|-------------|
@@ -24,10 +24,20 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 18 | KÖMPF24 – Adventskalender | https://www.koempf24.de/adventskalender | Händler | Werkzeug (Dezember, Newsletter nötig) |
 | 19 | connect – Adventskalender | https://spiele.connect.de/adventskalender/ | Magazin | Technik, Haushalt (Dezember) |
 | 20 | auto motor und sport / AUTO BILD | https://www.auto-motor-und-sport.de/ | Magazin | Fahrzeuge (Leserwahlen mit Auto-Gewinnen) |
+| 21 | dm – Gewinnspiele & alverde-Rätsel | https://www.dm.de/neu/gewinnspiele | Händler | Reisen, Vegane Ernährung, Rätsel (Kreuzworträtsel als PDF); dm-Konto nötig; nur mit echtem Browser lesbar |
+| 22 | Rhein-Zeitung / Westerwälder Zeitung | https://www.rhein-zeitung.de/gewinnspiele | Regional | Westerwald; viele Aktionen nur per Hotline/SMS → prüfen |
+| 23 | WW-Kurier | https://www.ww-kurier.de/ | Regional | Westerwald (Suche nach „Gewinnspiel“, „Verlosung“) |
+| 24 | Westerwald Touristik | https://www.westerwald.info/ | Regional | Reisen/Events im Westerwald |
+| 25 | radsport-events.de | https://radsport-events.de/news | Fachportal | Radsport-Events (Startplätze, Jedermann-Rennen) |
+| 26 | Rennrad-News / MTB-News | https://www.rennrad-news.de/news/tag/gewinnspiel/ | Fachmagazin | Radsport-Events, Fahrrad |
+| 27 | MyStipendium – Tickets | https://www.mystipendium.de/geld/tickets-gewinnen | Verzeichnis | Tickets & Events |
+| 28 | Supergewinne – Gutscheine | https://www.supergewinne.de/gewinnspiele/gutscheine | Verzeichnis | Gutscheine (Achtung: viele mit Kassenbon/Code → Kaufpflicht) |
 
 **Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
 
 ## Hinweise zum Abruf
+
+- Seiten, die per JavaScript laden, mit echtem Browser lesen: Playwright (`require('playwright')`, Chromium ist vorinstalliert), Text per `document.body.innerText`.
 
 - Die Cloud-Umgebung „gewinnspiele“ hat uneingeschränkten Netzwerkzugang, Veranstalterseiten lassen sich also direkt abrufen.
 - Manche Seiten laden Inhalte nur per JavaScript oder blockieren Abrufe (z. B. prisma.de, dm.de, fcbayern.com, polizei-dein-partner.de). Solche Einträge bleiben `geprueft: false`.

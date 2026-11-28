@@ -13,11 +13,12 @@ from urllib.parse import urlsplit
 PFLICHT = {
     "titel": str, "url": str, "typ": str, "kategorie": str, "gewinn": str, "frist": str,
     "benoetigte_angaben": str, "konto_noetig": bool, "newsletter_noetig": bool, "geprueft": bool,
-    "loesung": str, "sicherheit": str, "gefunden_am": str,
+    "loesung": str, "sicherheit": str, "gefunden_am": str, "score": int,
 }
-OPTIONAL = {"hinweis": str}
+OPTIONAL = {"hinweis": str, "taeglich": bool}
 TYPEN = {"gewinnspiel", "raetsel"}
-KATEGORIEN = {"Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport", "Fahrzeuge", "Haushalt", "Werkzeug"}
+KATEGORIEN = {"Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport", "Fahrzeuge", "Haushalt", "Werkzeug",
+              "Radsport-Events", "Tickets & Events", "Gutscheine", "Vegane Ernährung"}
 SICHERHEIT = {"", "hoch", "mittel", "niedrig"}
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -76,6 +77,9 @@ def pruefe(pfad):
             fehler.append(f"{wo}: typ muss einer von {sorted(TYPEN)} sein")
         if x.get("kategorie") not in KATEGORIEN:
             fehler.append(f"{wo}: kategorie muss einer von {sorted(KATEGORIEN)} sein")
+        sc = x.get("score")
+        if not isinstance(sc, int) or isinstance(sc, bool) or not 1 <= sc <= 5:
+            fehler.append(f"{wo}: score muss eine ganze Zahl von 1 bis 5 sein")
         if x.get("sicherheit") not in SICHERHEIT:
             fehler.append(f"{wo}: sicherheit muss einer von {sorted(SICHERHEIT)} sein")
 

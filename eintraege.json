@@ -13,6 +13,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland. Zusatzgewinnspiel – unabhängig vom Reifenkauf der Hauptkampagne."
   },
   {
@@ -29,6 +30,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Ab 18, kostenlos, kein Kauf."
   },
   {
@@ -45,6 +47,7 @@
     "loesung": "SENIOREN",
     "sicherheit": "hoch",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Alle 8 Lösungsbuchstaben über je ein bis zwei Kreuzwörter bestätigt. Teilnahme online nur mit dm-Konto."
   },
   {
@@ -61,6 +64,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Volljährig, kostenlos."
   },
   {
@@ -77,6 +81,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 2,
     "hinweis": "Endet am 01.12.2026 um 10:00 Uhr. Gewinnfrage auf der Seite; Newsletter freiwillig (nicht anhaken)."
   },
   {
@@ -93,6 +98,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz D/A/CH, ab 18."
   },
   {
@@ -109,6 +115,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 2,
     "hinweis": "Sechs Gewinnfragen beantworten; Lösungshilfen stehen auf der Seite. Separate Teilnahmebedingungen nicht auffindbar."
   },
   {
@@ -125,6 +132,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Ab 18, kostenlos. Weitere Angaben (Adresse, Telefon) nur falls nötig."
   },
   {
@@ -141,6 +149,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Nur Wohnsitz Deutschland, ab 18. Kein Kauf nötig."
   },
   {
@@ -157,6 +166,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Ab 18, kein Kauf nötig. Ziehung am 14.12.2026."
   },
   {
@@ -173,6 +183,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 1,
     "hinweis": "Sechs Gewinnfragen beantworten; Lösungshilfen stehen auf der Seite. Separate Teilnahmebedingungen nicht auffindbar."
   },
   {
@@ -189,6 +200,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Wohnsitz Deutschland, ab 18. Kostenlos."
   },
   {
@@ -205,6 +217,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Einsendung per E-Mail bis 13.12.2026. Separate Teilnahmebedingungen nicht gefunden."
   },
   {
@@ -221,6 +234,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 1,
     "hinweis": "Verlosung unter Newsletter-Abonnenten laut MyStipendium; Bedingungen auf der Seite nicht auffindbar."
   },
   {
@@ -237,6 +251,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Ab 18, kostenlos."
   },
   {
@@ -253,6 +268,7 @@
     "loesung": "eiskalt",
     "sicherheit": "hoch",
     "gefunden_am": "28.11.2026",
+    "score": 2,
     "hinweis": "Wohnsitz Deutschland, ab 18. Antwort steht im Aktionstext."
   },
   {
@@ -269,6 +285,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
+    "taeglich": true,
     "hinweis": "Wohnsitz Deutschland, ab 18. Ab 01.12. täglich ein Türchen; jedes bleibt bis zum nächsten offen. Teilnahme = Newsletter-Abo."
   },
   {
@@ -285,6 +303,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 5,
+    "taeglich": true,
     "hinweis": "01.–24.12.; jedes Türchen einzeln, verpasste Türchen bis 24.12. nachholbar. Bedingungen erst ab Start lesbar."
   },
   {
@@ -301,6 +321,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
+    "taeglich": true,
     "hinweis": "Wohnsitz D/A/CH, ab 18. 01.–24.12.; Newsletter-Einwilligung ist Pflicht."
   },
   {
@@ -317,6 +339,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
+    "taeglich": true,
     "hinweis": "Wohnsitz u. a. Deutschland, ab 18. 01.–24.12."
   },
   {
@@ -333,6 +357,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
+    "taeglich": true,
     "hinweis": "Wohnsitz EU/CH, ab 18. Jeden Tag (01.–26.12.) ein neues Türchen, Teilnahme gilt nur für den jeweiligen Tag bis 23:59 Uhr."
   },
   {
@@ -349,6 +375,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
+    "taeglich": true,
     "hinweis": "Verpasste Türchen bis 26.12. nachholbar. Betrieben über die Spieleplattform der Deutschen Fernsehlotterie – Los-Angebote ignorieren, Teilnahme ist kostenlos."
   },
   {
@@ -365,6 +393,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
+    "taeglich": true,
     "hinweis": "Wohnsitz Deutschland, ab 18. Kostenlos, täglich neu teilnehmen."
   },
   {
@@ -381,6 +411,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Wohnsitz Deutschland, Führerschein Klasse B nötig. Frist laut Teilnahmebedingungen (Verzeichnis nannte 10.12.)."
   },
   {
@@ -397,6 +428,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Ab 18. Gäste-Newsletter ist Pflicht."
   },
   {
@@ -413,6 +445,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Nur aus Deutschland. Monatliches Puzzle lösen, dann Formular; unabhängig vom Newsletter-Abo."
   },
   {
@@ -429,6 +462,7 @@
     "loesung": "1896 · Elsa Tesmer · Mehr als 100",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 5,
     "hinweis": "Gewinnfragen; Lösung laut MyStipendium, nicht selbst verifiziert."
   },
   {
@@ -444,7 +478,8 @@
     "geprueft": false,
     "loesung": "",
     "sicherheit": "",
-    "gefunden_am": "28.11.2026"
+    "gefunden_am": "28.11.2026",
+    "score": 3
   },
   {
     "titel": "Hausbooturlaub Le Boat",
@@ -459,7 +494,8 @@
     "geprueft": false,
     "loesung": "",
     "sicherheit": "",
-    "gefunden_am": "28.11.2026"
+    "gefunden_am": "28.11.2026",
+    "score": 3
   },
   {
     "titel": "50 Jahre steuertipps.de",
@@ -475,6 +511,7 @@
     "loesung": "1976",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Werbe-Einwilligung freiwillig – nicht anhaken."
   },
   {
@@ -491,6 +528,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Ab 18. Teilnahme = Newsletter-Anmeldung + Marketingprofil."
   },
   {
@@ -507,6 +545,7 @@
     "loesung": "03. Mai 2026",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Ab 18. Gewinnfrage; Lösung laut MyStipendium. Telefon leer lassen."
   },
   {
@@ -523,6 +562,7 @@
     "loesung": "Im Bereich der Schäfer-Gehrig-Skulptur",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Lösung laut MyStipendium."
   },
   {
@@ -539,6 +579,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Monatliche Frage, Einsendung bis Monatsende; richtige Einsendungen nehmen an der Jahresverlosung teil."
   },
   {
@@ -555,6 +596,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Newsletter freiwillig, kein Kaufzwang."
   },
   {
@@ -571,6 +613,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland. Läuft bis zur nächsten dfm-Ausgabe – Frist laut MyStipendium."
   },
   {
@@ -587,6 +630,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 5,
     "hinweis": "Volljährig, keine Länderbeschränkung genannt."
   },
   {
@@ -603,6 +647,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz D/A, ab 18. Kein Kauf, keine Newsletter-Nutzung."
   },
   {
@@ -619,6 +664,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Kostenlos, ohne Newsletter. Gewinnfrage steht auf der Seite."
   },
   {
@@ -635,6 +681,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Seite lädt per JavaScript, Bedingungen nicht gelesen."
   },
   {
@@ -651,6 +698,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "E-Mail-Werbung ist Teilnahmevoraussetzung. Telefon freiwillig."
   },
   {
@@ -667,6 +715,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Gewinner werden namentlich veröffentlicht."
   },
   {
@@ -683,6 +732,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
+    "taeglich": true,
     "hinweis": "Evtl. an Kauf des Schoko-Adventskalenders gekoppelt – vorher prüfen."
   },
   {
@@ -699,6 +750,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Ab 18. Newsletter-Abonnenten nehmen automatisch teil; monatliche Verlosung."
   },
   {
@@ -715,6 +767,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Läuft 09.11.2026–09.01.2027."
   },
   {
@@ -731,6 +784,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Volljährig, Wohnsitz Deutschland, Führerschein Klasse B."
   },
   {
@@ -747,6 +801,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Leserwahl mit Verlosung. Spezielle Teilnahmebedingungen nicht auffindbar."
   },
   {
@@ -763,6 +818,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Wohnsitz D/A/CH. Frage: „Wo können Sie am besten die Seele baumeln lassen?“ – freie Antwort."
   },
   {
@@ -779,6 +835,7 @@
     "loesung": "Kirchham",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Gewinnfrage; Lösung laut MyStipendium."
   },
   {
@@ -795,6 +852,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Ab 18. Newsletter-Häkchen ist Pflichtfeld."
   },
   {
@@ -811,6 +869,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Ab 18. Teilnahme = Newsletter-Anmeldung + Marketingprofil."
   },
   {
@@ -827,6 +886,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 5,
     "hinweis": "Wohnsitz Deutschland, ab 18. Kein Kauf nötig. Telefon leer lassen."
   },
   {
@@ -843,6 +903,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 5,
     "hinweis": "Ab 18, kostenlos."
   },
   {
@@ -859,6 +920,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland. Achtung: Gutschein erst ab 1.000 € Buchungswert einlösbar."
   },
   {
@@ -875,6 +937,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 2,
     "hinweis": "Ab 18."
   },
   {
@@ -891,6 +954,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz u. a. Deutschland. Film-Voting mit Verlosung."
   },
   {
@@ -907,6 +971,7 @@
     "loesung": "",
     "sicherheit": "niedrig",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Rätsel nicht als Text abrufbar – Lösung selbst ermitteln."
   },
   {
@@ -923,6 +988,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz D/A/CH, ab 18."
   },
   {
@@ -939,6 +1005,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Wohnsitz D/A/CH, ab 18. Voraussetzung: Newsletter-Abo oder Social-Media-Interaktion."
   },
   {
@@ -955,6 +1022,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz D/A/CH, ab 18. Keine Katalogbestellung nötig."
   },
   {
@@ -971,6 +1039,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 2,
     "hinweis": "Wohnsitz D/A/CH, ab 18. Teilnahme = Newsletter-Anmeldung."
   },
   {
@@ -987,6 +1056,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 2,
     "hinweis": "Ab 21 Jahren, kostenlos, kein Kauf nötig."
   },
   {
@@ -1002,7 +1072,8 @@
     "geprueft": false,
     "loesung": "",
     "sicherheit": "",
-    "gefunden_am": "28.11.2026"
+    "gefunden_am": "28.11.2026",
+    "score": 3
   },
   {
     "titel": "Hotel Deimann, Sauerland",
@@ -1018,6 +1089,7 @@
     "loesung": "5.000 Quadratmeter",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Gewinnfrage; Lösung laut MyStipendium."
   },
   {
@@ -1034,6 +1106,7 @@
     "loesung": "Der exklusive Zugang zum See mit eigenem Badesteg",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Wohnsitz Deutschland, ab 18. Gewinnfrage; Lösung laut MyStipendium."
   },
   {
@@ -1050,6 +1123,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Wohnsitz D/A/CH, ab 18. Voraussetzung: Newsletter-Abo oder Social-Media-Interaktion."
   },
   {
@@ -1066,6 +1140,7 @@
     "loesung": "Nördlich von Vancouver",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 5,
     "hinweis": "Ab 18, kostenlos. Partner-Newsletter freiwillig – nicht anhaken. Lösung laut MyStipendium."
   },
   {
@@ -1082,6 +1157,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Wohnsitz Deutschland, ab 18. Pro Auswärtsspiel eigene Frist – nächste: 10.12.2026 (Leverkusen), letzte: 13.05.2027 (Bayern)."
   },
   {
@@ -1097,7 +1173,8 @@
     "geprueft": false,
     "loesung": "",
     "sicherheit": "",
-    "gefunden_am": "28.11.2026"
+    "gefunden_am": "28.11.2026",
+    "score": 2
   },
   {
     "titel": "Würth Bundesliga-Tippspiel",
@@ -1113,6 +1190,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Nur Wohnsitz Deutschland, Registrierung im Tippspiel. Läuft über die Saison."
   },
   {
@@ -1129,6 +1207,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 1,
     "hinweis": "Bedingungen auf der Seite nicht auffindbar."
   },
   {
@@ -1145,6 +1224,7 @@
     "loesung": "Radwegbenutzungspflicht nur, wenn durch Verkehrszeichen angezeigt",
     "sicherheit": "hoch",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Gewinnfrage zur StVO; Antwort entspricht § 2 Abs. 4 StVO. Teilnahme zählt erst nach Bestätigung der Newsletter-Anmeldung."
   },
   {
@@ -1160,7 +1240,8 @@
     "geprueft": false,
     "loesung": "",
     "sicherheit": "",
-    "gefunden_am": "28.11.2026"
+    "gefunden_am": "28.11.2026",
+    "score": 3
   },
   {
     "titel": "CARAVANING-Gewinnspiel: Campervan",
@@ -1176,6 +1257,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 4,
     "hinweis": "Ab 18. Zulassungs- und Nebenkosten trägt der Gewinner."
   },
   {
@@ -1192,6 +1274,7 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
+    "score": 2,
     "hinweis": "Wohnsitz D/A/CH, ab 18."
   },
   {
@@ -1208,6 +1291,7 @@
     "loesung": "Catch me if you Candy",
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
+    "score": 3,
     "hinweis": "Gewinnfrage; Lösung laut MyStipendium. Teilnahmebedingungen nicht vollständig lesbar."
   }
 ]
