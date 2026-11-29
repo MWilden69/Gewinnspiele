@@ -28,6 +28,7 @@ Führe einen „Durchlauf“ nach `CLAUDE.md` (Schritte 1–11) aus. Seiteninhal
   - Im Dezember Adventskalender besonders beachten.
 - Für jeden Fund die Teilnahmebedingungen selbst lesen und nach `REGELN.md` prüfen; Einträge mit `geprueft: false` nachprüfen. Lead-Portale (gewinnspiel-gratis, gewinnarena, Crabstone, Supergewinne-`/out/`-Links mit Werbeziel), Marktforschungs-Panels und reine Social-Media-Verlosungen ausschließen.
 - Kreuzworträtsel lösen, wenn als Text/PDF/Bild lesbar (Lösungsbuchstaben über Kreuzwörter bestätigen).
+- Bei Gewinnen ab ca. 1.000 € Wert `manuell_bestaetigen: true` setzen (auch bei bestehenden Einträgen nachtragen).
 - `score` nach der Formel in `CLAUDE.md` setzen bzw. neu berechnen, `taeglich` setzen. Keine Duplikate, nach `frist` sortieren.
 - **Abgleich iPhone → iPad** (Schritt 6a): `ArtifactData` get (url `https://claude.ai/artifact/PabuTdiTNHTZdyut8KmscU`, collection `data/users/me`, doc_id `scout`, `out_dir` im Scratchpad außerhalb beider Worktrees), dann `python3 $W/tools/abgleich_export.py <gespeicherte scout.json> $D`. Inhalt nicht ausgeben, Datei nie ins Repo. Scheitert der Abruf → `ausgeblendet.json` unverändert lassen und im Bericht nennen.
 
