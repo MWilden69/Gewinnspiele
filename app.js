@@ -318,6 +318,21 @@
   function ausgeblendet(x) { return !!(erledigt[x.url] || nichtInteressant[x.url]); }
   function aktuell(x) { var d = zuDatum(x.frist), h = new Date(); h.setHours(0, 0, 0, 0); return !d || d >= h; }
   function sichtbar(x) { return aktuell(x) && (zeige.checked || !ausgeblendet(x)); }
+
+  // „Neu“: erstmals auf diesem Gerät gesehen vor weniger als 24 Stunden.
+  var KEY_GESEHEN = "scout-gesehen", NEU_MS = 24 * 3600 * 1000, gesehen = {};
+  function istNeu(x) { var t = gesehen[x.url]; return !!t && Date.now() - t < NEU_MS; }
+  function gesehenAktualisieren() {
+    var gespeichert = lade(KEY_GESEHEN, null), jetzt = Date.now(), erstesMal = !gespeichert || typeof gespeichert !== "object";
+    gesehen = {};
+    daten.forEach(function (x) {
+      if (!erstesMal && gespeichert[x.url]) { gesehen[x.url] = gespeichert[x.url]; return; }
+      // Beim allerersten Öffnen gilt nichts als neu – markiert wird erst, was danach dazukommt.
+      gesehen[x.url] = erstesMal ? 1 : jetzt;
+    });
+    speichere(KEY_GESEHEN, gesehen); // Einträge, die es nicht mehr gibt, fallen dabei heraus
+  }
+  function passtFilter(x) { return aktiv === "Alle" || (aktiv === "Neu" ? istNeu(x) : x.kategorie === aktiv); }
   function standZeichnen() {
     var akt = daten.filter(aktuell);
     var nErl = akt.filter(function (x) { return erledigt[x.url]; }).length;
@@ -367,9 +382,12 @@
     });
     box.hidden = ansicht === "heute";
     document.getElementById("sortBox").hidden = ansicht === "heute";
-    KATEGORIEN.forEach(function (k) {
-      var anzahl = daten.filter(function (x) { return sichtbar(x) && (k === "Alle" || x.kategorie === k); }).length;
-      var b = el("button", "chip", k + " (" + anzahl + ")");
+    var nNeu = daten.filter(function (x) { return sichtbar(x) && istNeu(x); }).length;
+    var liste = KATEGORIEN.slice();
+    if (nNeu || aktiv === "Neu") liste.splice(1, 0, "Neu");
+    liste.forEach(function (k) {
+      var anzahl = daten.filter(function (x) { return sichtbar(x) && (k === "Alle" || (k === "Neu" ? istNeu(x) : x.kategorie === k)); }).length;
+      var b = el("button", "chip" + (k === "Neu" ? " chip-neu" : ""), k + " (" + anzahl + ")");
       b.type = "button";
       b.setAttribute("aria-pressed", k === aktiv ? "true" : "false");
       b.onclick = function () { aktiv = k; speichere(KEY_CAT, k); filterZeichnen(); listeZeichnen(); };
@@ -392,6 +410,7 @@
     c.appendChild(top);
 
     var tags = el("div", "tags");
+    if (istNeu(x)) tags.appendChild(el("span", "tag neu", "NEU"));
     tags.appendChild(st);
     if (x.taeglich) tags.appendChild(el("span", "tag taeglich", "täglich"));
     tags.appendChild(el("span", "tag", x.kategorie));
@@ -471,7 +490,7 @@
     var box = document.getElementById("liste");
     box.innerHTML = "";
     if (ansicht === "heute") { heuteZeichnen(box); return; }
-    var sicht = daten.filter(function (x) { return sichtbar(x) && (aktiv === "Alle" || x.kategorie === aktiv); }).sort(vergleich);
+    var sicht = daten.filter(function (x) { return sichtbar(x) && passtFilter(x); }).sort(vergleich);
     if (!sicht.length) { box.appendChild(el("p", "empty", zeige.checked ? "Keine Einträge für diese Auswahl." : "Alles erledigt oder aussortiert – neue Gewinnspiele kommen mit dem nächsten Durchlauf.")); return; }
     sicht.forEach(function (x) { box.appendChild(karte(x)); });
   }
@@ -486,7 +505,9 @@
       if (!liste.length) { box.appendChild(el("p", "empty klein", leer)); return; }
       liste.forEach(function (x) { gezeigt[x.url] = 1; box.appendChild(karte(x)); });
     }
-    var bald = offen.filter(function (x) { var d = zuDatum(x.frist); return d && tageBis(d) <= 3; })
+    var neu = offen.filter(istNeu).sort(function (a, b) { return (b.score || 3) - (a.score || 3); });
+    if (neu.length) abschnitt("Neu seit deinem letzten Besuch", neu, "");
+    var bald = offen.filter(function (x) { var d = zuDatum(x.frist); return d && tageBis(d) <= 3 && !gezeigt[x.url]; })
       .sort(function (a, b) { return zuDatum(a.frist) - zuDatum(b.frist) || (b.score || 3) - (a.score || 3); });
     abschnitt("Läuft bald ab", bald, "Nichts läuft in den nächsten 3 Tagen ab.");
     var taeglich = offen.filter(function (x) { return x.taeglich && !gezeigt[x.url]; }).sort(function (a, b) { return (b.score || 3) - (a.score || 3); });
@@ -503,9 +524,10 @@
     .then(function (json) {
       daten = json.slice();
       window.scoutDaten = daten;
+      gesehenAktualisieren();
       document.dispatchEvent(new CustomEvent("scout-daten"));
       standZeichnen();
-      if (KATEGORIEN.indexOf(aktiv) < 0) aktiv = "Alle";
+      if (KATEGORIEN.indexOf(aktiv) < 0 && aktiv !== "Neu") aktiv = "Alle";
       filterZeichnen();
       listeZeichnen();
     })
