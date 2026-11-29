@@ -13,6 +13,8 @@ window.ScoutSpeicher = (function () {
   "use strict";
   var LOKAL = { erledigt: "scout-erledigt", nicht: "scout-nicht-interessant", tresor: "scout-profil-v2", tresorZeit: "scout-tresor-zeit" };
   var hoerer = [], statusHoerer = [], ref = null, kette = Promise.resolve(), status = "lokal";
+  // Zeitpunkt der letzten Änderung auf DIESEM Gerät. Ältere Serverstände dürfen sie nie überschreiben.
+  var letzteLokal = "", offeneSchreib = 0;
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null || v === "") localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
@@ -33,10 +35,12 @@ window.ScoutSpeicher = (function () {
 
   function fernSchreiben() {
     if (!ref) return;
-    var body = { erledigt: state.erledigt, nicht: state.nicht, tresor: state.tresor || "", tresorZeit: state.tresorZeit || "", geaendert: new Date().toISOString() };
+    letzteLokal = new Date().toISOString();
+    var body = { erledigt: state.erledigt, nicht: state.nicht, tresor: state.tresor || "", tresorZeit: state.tresorZeit || "", geaendert: letzteLokal };
     body = JSON.parse(JSON.stringify(body));
+    offeneSchreib++;
     kette = kette.then(function () { return ref.set(body); })
-      .then(function () { setzeStatus("sync"); }, function (e) { diagnose = (e && (e.code || e.message)) || ""; setzeStatus("fehler"); });
+      .then(function () { offeneSchreib--; setzeStatus("sync"); }, function (e) { offeneSchreib--; diagnose = (e && (e.code || e.message)) || ""; setzeStatus("fehler"); });
   }
 
   function verbinden() {
@@ -58,6 +62,9 @@ window.ScoutSpeicher = (function () {
           if (!meta.fromCache) clearTimeout(timer);
           if (snap.exists) {
             var d = snap.data() || {};
+            // Veraltete Stände ignorieren: solange eigene Schreibvorgänge laufen oder der Serverstand älter ist als die letzte Änderung hier.
+            if (!erste && (offeneSchreib > 0 || (letzteLokal && String(d.geaendert || "") < letzteLokal))) return;
+            if (erste && meta.fromCache) return;
             var fern = { erledigt: nurStrings(d.erledigt), nicht: nurStrings(d.nicht), tresor: typeof d.tresor === "string" && d.tresor ? d.tresor : null, tresorZeit: typeof d.tresorZeit === "string" ? d.tresorZeit : "" };
             var neu = fern;
             if (erste && !meta.fromCache) {
@@ -67,7 +74,7 @@ window.ScoutSpeicher = (function () {
                       tresor: fernNeuer ? fern.tresor : state.tresor, tresorZeit: fernNeuer ? fern.tresorZeit : state.tresorZeit };
             }
             var geaendert = !gleich(neu, state);
-            state = neu; lokalSichern();
+            if (geaendert) { state = neu; lokalSichern(); } // unveränderten Stand nicht ersetzen – die Seite hält Verweise darauf
             if (erste && !meta.fromCache && !gleich(neu, fern)) fernSchreiben(); else setzeStatus("sync");
             if (geaendert) melden("fern");
           } else if (erste && !meta.fromCache) {
@@ -98,9 +105,8 @@ window.ScoutSpeicher = (function () {
       var tr = state.tresor, tz = state.tresorZeit, tresorNeu = false;
       if (typeof p.tresor === "string" && p.tresor && p.tresor !== state.tresor &&
           (!state.tresor || (p.tresorZeit || "") > (state.tresorZeit || ""))) { tr = p.tresor; tz = p.tresorZeit || new Date().toISOString(); tresorNeu = true; }
-      state = { erledigt: erl, nicht: nicht, tresor: tr, tresorZeit: tz };
-      lokalSichern(); fernSchreiben();
-      if (JSON.stringify(state) !== vorher) melden("import");
+      var neu = { erledigt: erl, nicht: nicht, tresor: tr, tresorZeit: tz };
+      if (JSON.stringify(neu) !== vorher) { state = neu; lokalSichern(); fernSchreiben(); melden("import"); }
       return { erledigt: Object.keys(erl).length, nicht: Object.keys(nicht).length, tresorNeu: tresorNeu,
                tresorBehalten: !tresorNeu && !!p.tresor && p.tresor !== state.tresor };
     },
