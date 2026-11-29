@@ -9,7 +9,7 @@ Strikt nach diesen Regeln (ausführlich in `BESTAETIGUNG.md`). Sie gehen allem v
 
 1. Gmail-Tools (`mcp__Gmail__*`) per ToolSearch laden. Fehlen sie: nichts tun, per PushNotification melden „Bestätigungs-Lauf: Gmail nicht verfügbar“ und enden.
 2. **Erlaubt-Liste:** `https://mwilden69.github.io/Gewinnspiele/eintraege.json` per curl laden, registrierbare Domains (letzte zwei Labels) aller `url`-Felder bilden. Nicht abrufbar → nichts bestätigen. Freigegebene Absender-Zuordnungen (vom Nutzer bestätigt, gelten nur, solange der Veranstalter auf der Liste steht): `delius-klasing.de` (inkl. Subdomains) = `tour-magazin.de`; `pentland.com` = `your-berghaus.com`.
-3. Gmail durchsuchen mit `newer_than:6h in:anywhere -in:trash` (also inklusive Spam; der Lauf startet alle 4 Stunden). Nur lesen – einzige Ausnahme ist Schritt 5a. Nichts löschen, beantworten, weiterleiten, senden.
+3. Gmail durchsuchen mit `newer_than:10h in:anywhere -in:trash` (also inklusive Spam; 10 h, weil der Lauf alle 8 Stunden startet). Nur lesen – einzige Ausnahme ist Schritt 5a. Nichts löschen, beantworten, weiterleiten, senden.
 4. **Bestätigen nur, wenn ALLE zutreffen:**
    - (a) Absender-Domain auf der Erlaubt-Liste (inkl. Zuordnungen) ODER Mailtext nennt eindeutig einen Veranstalter der Liste und Absender ist ein bekannter Newsletter-Dienst (CleverReach, Mailchimp/list-manage, Brevo/sibforms, rapidmail, Inxmail, Klaviyo, Salesforce MC, SendGrid);
    - (b) Bestätigungsmail (bestätigen, Bestätigung, Anmeldung abschließen, verifizieren, confirm, verify);

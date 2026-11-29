@@ -1,11 +1,11 @@
 # Bestätigungs-Assistent
 
-Ein geplanter Lauf (alle 4 Stunden in der Scout-Hauptsitzung, Skill `/bestaetigen`) liest das Gewinnspiel-Postfach (Gmail-Connector) und bestätigt Double-Opt-in-Mails von Gewinnspielen, an denen der Nutzer selbst teilgenommen hat. Formulare schickt weiterhin nur der Nutzer ab.
+Ein geplanter Lauf (alle 8 Stunden in einer frischen Sitzung, Skill `/bestaetigen`) liest das Gewinnspiel-Postfach (Gmail-Connector) und bestätigt Double-Opt-in-Mails von Gewinnspielen, an denen der Nutzer selbst teilgenommen hat. Formulare schickt weiterhin nur der Nutzer ab.
 
 ## Ablauf
 
 1. **Liste laden:** `https://mwilden69.github.io/Gewinnspiele/eintraege.json` abrufen. Aus allen `url`-Feldern die Veranstalter-Domains bilden (registrierbare Domain, z. B. `meinschiff.com`, `penninger.de`). Das ist die **Erlaubt-Liste**.
-2. **Mails suchen:** Gmail nach Mails der letzten 6 Stunden durchsuchen, **einschließlich Spam** (`newer_than:6h in:anywhere -in:trash`). Nur lesen – nichts löschen, beantworten oder weiterleiten. Einzige Ausnahme: das Ablegen in Schritt 4a.
+2. **Mails suchen:** Gmail nach Mails der letzten 10 Stunden durchsuchen, **einschließlich Spam** (`newer_than:10h in:anywhere -in:trash`). Nur lesen – nichts löschen, beantworten oder weiterleiten. Einzige Ausnahme: das Ablegen in Schritt 4a.
 3. **Für jede Mail prüfen** – nur wenn *alle* Punkte zutreffen, wird der Link aufgerufen:
    - Die Absender-Domain gehört zur Erlaubt-Liste, **oder** der Mailtext nennt eindeutig einen Veranstalter von der Erlaubt-Liste und die Mail kommt von einem bekannten Newsletter-Dienst (z. B. CleverReach, Mailchimp/list-manage, Brevo/Sendinblue, rapidmail, Inxmail, Klaviyo, Salesforce Marketing Cloud, SendGrid).
    - **Freigegebene Absender-Zuordnungen** (vom Nutzer bestätigt): Mails von `delius-klasing.de` (inkl. Subdomains) gelten als Veranstalter `tour-magazin.de`, Mails von `pentland.com` als Veranstalter `your-berghaus.com`. Das gilt nur, solange der jeweilige Veranstalter auf der Erlaubt-Liste steht.
