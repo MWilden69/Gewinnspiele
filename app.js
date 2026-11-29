@@ -278,7 +278,8 @@
 (function () {
   var KEY_ZEIGE = "scout-zeige-ausgeblendete", KEY_CAT = "scout-kategorie", KEY_SORT = "scout-sortierung", KEY_ANSICHT = "scout-ansicht";
   var KATEGORIEN = ["Alle", "Reisen", "Technik", "Mobilfunk", "Fahrrad", "Radsport-Events", "Tennis", "Sport", "Tickets & Events",
-    "Fahrzeuge", "Haushalt", "Werkzeug", "Gutscheine", "Vegane Ernährung"];
+    "Fahrzeuge", "Haushalt", "Werkzeug", "Gutscheine", "Vegane Ernährung",
+    "Sporternährung", "Erlebnisse & Kurse"];
   var SP = window.ScoutSpeicher;
   var daten = [], aktiv = "Alle";
 

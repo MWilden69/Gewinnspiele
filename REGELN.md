@@ -15,6 +15,8 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
   - **Tickets & Events** (Sport-Events wie Bundesliga, Tennisturniere, Radrennen; Konzerte, Festivals, Freizeitparks)
   - **Gutscheine** (frei verwendbare Gutscheine oder für Sport-, Bike-, Outdoor- und Reiseshops; Wert mindestens 50 €; **Restaurant- und Gastronomie-Gutscheine nur in der Region**: Westerwald und Umgebung, Lokal höchstens ca. 50 km entfernt, z. B. Montabaur, Westerburg, Hachenburg, Bad Marienberg, Koblenz, Limburg, Siegen)
   - **Vegane Ernährung** (vegane Lebensmittelpakete, Kochbücher, Kochkurse, Küchengeräte für die vegane Küche)
+  - **Sporternährung** (Riegel, Gels, Getränkepulver, Protein- und Recovery-Pakete, gern vegan; Wert egal, wenn es viele Gewinne gibt)
+  - **Erlebnisse & Kurse** (Fahrtechnik- und Fahrsicherheitstraining, Bikefitting, Leistungsdiagnostik, Trainingscamps, Kochkurse, Wellness- und Erlebnistage; erreichbar in Deutschland)
   - **Fahrrad** (Räder, E-Bikes, Komponenten, Bekleidung, Zubehör)
   - **Tennis** (Ausrüstung, Turniertickets)
   - **Sport** (Sportausrüstung, Outdoor, Event-Tickets, Sportreisen)
@@ -32,6 +34,11 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
 - Reine Social-Media-Gewinnspiele (Teilnahme nur per Kommentar/Like/Follow auf Instagram, Facebook, TikTok …)
 - Frist abgelaufen
 - Veranstalter steht auf der Schwarzen Liste der Verbraucherzentrale Hamburg
+
+## Leserwahlen und Umfragen
+
+- Leserwahlen, Leserbefragungen und Umfragen mit Verlosung unter den Teilnehmern sind erwünscht (wenig Konkurrenz, weil Aufwand).
+- Ausschluss, wenn die Umfrage Telefonnummer, Gesundheitsdaten oder Einkommen verlangt, wenn sie zu einem Marktforschungs-Panel mit Registrierung führt oder die Daten an Dritte gehen.
 
 ## Regional
 

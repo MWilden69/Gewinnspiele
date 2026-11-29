@@ -1,6 +1,6 @@
 # Quellen
 
-Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung). Stand der Liste: 28.11.2026.
+Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse). Stand der Liste: 29.11.2026.
 
 | # | Quelle | URL | Art | Schwerpunkt |
 |---|--------|-----|-----|-------------|
@@ -33,6 +33,10 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 26 | Rennrad-News / MTB-News | https://www.rennrad-news.de/news/tag/gewinnspiel/ | Fachmagazin | Radsport-Events, Fahrrad |
 | 27 | MyStipendium – Tickets | https://www.mystipendium.de/geld/tickets-gewinnen | Verzeichnis | Tickets & Events |
 | 28 | Supergewinne – Gutscheine | https://www.supergewinne.de/gewinnspiele/gutscheine | Verzeichnis | Gutscheine (Achtung: viele mit Kassenbon/Code → Kaufpflicht) |
+| 30 | Regionale Firmen (Websuche) | Suchbegriffe: „Gewinnspiel evm“, „Gewinnspiel Sparkasse Westerwald-Sieg“, „Gewinnspiel Westerwald Bank“, „Gewinnspiel Stadtwerke Montabaur / Koblenz / Limburg“, „Verlosung Stadtmarketing Hachenburg / Westerburg / Bad Marienberg“, Energieversorger evm: https://www.evm.de | Regional | alle Kategorien; Kunden-/Mitglieder-Aktionen ohne Kundenpflicht übernehmen |
+| 31 | Leserwahlen & Umfragen (Websuche) | Suchbegriffe: „Leserwahl 2026 Gewinnspiel Fahrrad“, „Leserwahl Rennrad / MTB / E-Bike“, „Leserbefragung Verlosung Fahrrad“, „Umfrage Gewinnspiel Radfahrer“, „ADFC Fahrradklima-Test“ | Fachmagazin | Fahrrad, Radsport-Events, Sport, Technik (Aufwand = wenig Konkurrenz) |
+| 32 | Sporternährung (Websuche + Magazine) | Suchbegriffe: „Gewinnspiel Sporternährung“, „Verlosung Energieriegel / Gels Radsport“, „Gewinnspiel vegane Sportnahrung“; Magazine wie TOUR, Rennrad-News, Runner's World | Fachmagazin/Händler | Sporternährung |
+| 33 | Erlebnisse & Kurse (Websuche) | Suchbegriffe: „Gewinnspiel Fahrtechnikkurs“, „Verlosung Bikefitting“, „Gewinnspiel Leistungsdiagnostik“, „Gewinnspiel Trainingslager Rennrad“, „Gewinnspiel Kochkurs vegan“ | Fachmagazin/Anbieter | Erlebnisse & Kurse |
 
 **Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
 

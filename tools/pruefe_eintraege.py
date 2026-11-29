@@ -18,7 +18,8 @@ PFLICHT = {
 OPTIONAL = {"hinweis": str, "taeglich": bool}
 TYPEN = {"gewinnspiel", "raetsel"}
 KATEGORIEN = {"Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport", "Fahrzeuge", "Haushalt", "Werkzeug",
-              "Radsport-Events", "Tickets & Events", "Gutscheine", "Vegane Ernährung"}
+              "Radsport-Events", "Tickets & Events", "Gutscheine", "Vegane Ernährung",
+              "Sporternährung", "Erlebnisse & Kurse"}
 SICHERHEIT = {"", "hoch", "mittel", "niedrig"}
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
