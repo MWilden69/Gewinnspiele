@@ -1,1 +1,5 @@
 .artifact/
+
+# Daten liegen auf dem Branch "daten"
+/eintraege.json
+/ausgeblendet.json
