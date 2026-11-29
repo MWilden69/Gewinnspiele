@@ -5,7 +5,7 @@ Ein geplanter Lauf (alle 4 Stunden) liest das Gewinnspiel-Postfach (Gmail-Connec
 ## Ablauf
 
 1. **Liste laden:** `https://mwilden69.github.io/Gewinnspiele/eintraege.json` abrufen. Aus allen `url`-Feldern die Veranstalter-Domains bilden (registrierbare Domain, z. B. `meinschiff.com`, `penninger.de`). Das ist die **Erlaubt-Liste**.
-2. **Mails suchen:** Gmail nach Mails der letzten 6 Stunden durchsuchen, **einschließlich Spam** (`newer_than:6h in:anywhere -in:trash`). Nur lesen – nichts löschen, verschieben, beantworten oder weiterleiten.
+2. **Mails suchen:** Gmail nach Mails der letzten 6 Stunden durchsuchen, **einschließlich Spam** (`newer_than:6h in:anywhere -in:trash`). Nur lesen – nichts löschen, beantworten oder weiterleiten. Einzige Ausnahme: das Ablegen in Schritt 4a.
 3. **Für jede Mail prüfen** – nur wenn *alle* Punkte zutreffen, wird der Link aufgerufen:
    - Die Absender-Domain gehört zur Erlaubt-Liste, **oder** der Mailtext nennt eindeutig einen Veranstalter von der Erlaubt-Liste und die Mail kommt von einem bekannten Newsletter-Dienst (z. B. CleverReach, Mailchimp/list-manage, Brevo/Sendinblue, rapidmail, Inxmail, Klaviyo, Salesforce Marketing Cloud).
    - Es ist eine Bestätigungsmail: Betreff oder Text enthält „bestätigen“, „Bestätigung“, „Anmeldung abschließen“, „E-Mail-Adresse verifizieren“, „confirm“ oder „verify“.
@@ -16,6 +16,7 @@ Ein geplanter Lauf (alle 4 Stunden) liest das Gewinnspiel-Postfach (Gmail-Connec
    - Steht dort eine Erfolgsmeldung („bestätigt“, „erfolgreich“, „vielen Dank“) → **bestätigt**. Eingabefelder der normalen Seitennavigation (Suche, Newsletter-Kasten) spielen dabei keine Rolle – nie etwas eingeben.
    - Keine Erfolgsmeldung (z. B. Seite blockiert, 403): 2 Minuten später nach einer Erfolgsmail desselben Absenders suchen. Ist sie da → **bestätigt**, sonst → „bitte selbst bestätigen“.
    - Verlangt die Seite weitere Eingaben, einen weiteren Klick oder JavaScript → **nichts eingeben**, als „bitte selbst bestätigen“ melden.
+4a. **Ablegen:** Nur **erfolgreich bestätigte** Mails (und eine dazugehörige Erfolgsmail desselben Absenders) in den Gmail-Ordner „Gewinnspielanmeldungen“ verschieben: Label setzen, aus dem Posteingang nehmen. Mails im Spam bekommen nur das Label. Nicht bestätigte Mails, „bitte selbst bestätigen“ und mögliche Gewinnmails bleiben, wo sie sind.
 5. **Bericht** (nur in der Sitzung bzw. Benachrichtigung, **nie ins Repo**): bestätigt / bitte selbst bestätigen / ignoriert mit Grund. Bei Gewinnbenachrichtigungen nur den Hinweis „Mögliche Gewinnmail von <Domain> – selbst prüfen“ und **sofort** eine Push-Benachrichtigung senden (Rückmeldefristen sind oft nur 7–14 Tage). Keine Links mit Tokens, keine Namen oder Adressen in den Bericht übernehmen.
 
 ## Verboten
