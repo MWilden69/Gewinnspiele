@@ -105,9 +105,40 @@ def pruefe(pfad):
     return fehler
 
 
+def pruefe_ausgeblendet(pfad, urls):
+    """ausgeblendet.json (Abgleich iPhone → iPad): nur https-Links aus eintraege.json."""
+    import os
+    if not os.path.exists(pfad):
+        return []
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        return [f"{pfad}: nicht lesbar ({e})"]
+    if not isinstance(d, dict) or set(d) - {"stand", "erledigt", "nicht"}:
+        return [f"{pfad}: nur die Felder stand, erledigt, nicht erlaubt"]
+    fehler = []
+    if not isinstance(d.get("stand", ""), str) or GEFAEHRLICH.search(d.get("stand", "")):
+        fehler.append(f"{pfad}: Feld 'stand' ungültig")
+    for k in ("erledigt", "nicht"):
+        v = d.get(k, [])
+        if not isinstance(v, list):
+            fehler.append(f"{pfad}: '{k}' muss eine Liste sein")
+            continue
+        for u in v:
+            if not isinstance(u, str) or not u.startswith("https://") or GEFAEHRLICH.search(u) or EMAIL.search(u):
+                fehler.append(f"{pfad}: ungültiger Link in '{k}'")
+            elif u not in urls:
+                fehler.append(f"{pfad}: Link in '{k}' steht nicht in eintraege.json")
+    return fehler
+
+
 if __name__ == "__main__":
     pfad = sys.argv[1] if len(sys.argv) > 1 else "eintraege.json"
     fehler = pruefe(pfad)
+    if len(sys.argv) <= 1 and not fehler:
+        with open(pfad, encoding="utf-8") as f:
+            fehler = pruefe_ausgeblendet("ausgeblendet.json", {x.get("url") for x in json.load(f)})
     if fehler:
         print(f"{len(fehler)} Problem(e) in {pfad}:")
         for f in fehler:

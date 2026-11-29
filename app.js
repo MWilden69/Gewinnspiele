@@ -516,6 +516,36 @@
     abschnitt("Top-Chancen", top, "Alles erledigt – neue Gewinnspiele kommen mit dem nächsten Durchlauf.");
   }
 
+  // Abgleich iPhone → iPad: Häkchen aus dem Claude-Artifact, die ein Durchlauf nach ausgeblendet.json kopiert.
+  // Nur ohne Claude-Speicher (z. B. Safari auf dem iPad). Jeder Link wird pro Gerät nur einmal übernommen,
+  // damit man ihn hier wieder einblenden kann.
+  var KEY_ABGLEICH = "scout-abgleich";
+  function abgleichHolen() {
+    if (window.claude) return;
+    fetch("ausgeblendet.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (a) {
+        if (!a || typeof a !== "object") return;
+        var schon = lade(KEY_ABGLEICH, {}), bekannt = {}, neu = 0;
+        daten.forEach(function (x) { bekannt[x.url] = true; });
+        [["erledigt", erledigt], ["nicht", nichtInteressant]].forEach(function (p) {
+          (Array.isArray(a[p[0]]) ? a[p[0]] : []).forEach(function (u) {
+            var k = p[0] + " " + u;
+            if (typeof u !== "string" || !bekannt[u] || schon[k]) return;
+            schon[k] = 1;
+            if (!SP.get(p[0])[u]) { SP.setzeMarke(p[0], u, new Date().toISOString().slice(0, 10)); neu++; }
+          });
+        });
+        speichere(KEY_ABGLEICH, schon);
+        if (neu) {
+          erledigt = SP.get("erledigt"); nichtInteressant = SP.get("nicht"); allesNeu();
+          var st = document.getElementById("stand");
+          st.textContent += " · " + neu + " vom iPhone übernommen" + (a.stand ? " (Stand " + a.stand + ")" : "");
+        }
+      })
+      .catch(function () {});
+  }
+
   function allesNeu() { standZeichnen(); filterZeichnen(); listeZeichnen(); }
   zeige.onchange = function () { speichere(KEY_ZEIGE, zeige.checked); allesNeu(); };
 
@@ -525,6 +555,7 @@
       daten = json.slice();
       window.scoutDaten = daten;
       gesehenAktualisieren();
+      abgleichHolen();
       document.dispatchEvent(new CustomEvent("scout-daten"));
       standZeichnen();
       if (KATEGORIEN.indexOf(aktiv) < 0 && aktiv !== "Neu") aktiv = "Alle";
