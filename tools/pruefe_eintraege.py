@@ -15,7 +15,7 @@ PFLICHT = {
     "benoetigte_angaben": str, "konto_noetig": bool, "newsletter_noetig": bool, "geprueft": bool,
     "loesung": str, "sicherheit": str, "gefunden_am": str, "score": int,
 }
-OPTIONAL = {"hinweis": str, "taeglich": bool}
+OPTIONAL = {"hinweis": str, "taeglich": bool, "manuell_bestaetigen": bool}
 TYPEN = {"gewinnspiel", "raetsel"}
 KATEGORIEN = {"Reisen", "Technik", "Mobilfunk", "Fahrrad", "Tennis", "Sport", "Fahrzeuge", "Haushalt", "Werkzeug",
               "Radsport-Events", "Tickets & Events", "Gutscheine", "Vegane Ernährung",

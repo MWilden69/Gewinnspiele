@@ -3,3 +3,4 @@
 # Daten liegen auf dem Branch "daten"
 /eintraege.json
 /ausgeblendet.json
+__pycache__/
