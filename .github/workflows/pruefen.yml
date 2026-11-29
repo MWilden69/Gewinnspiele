@@ -2,9 +2,9 @@ name: Einträge prüfen
 
 on:
   push:
-    paths: ["eintraege.json", "tools/pruefe_eintraege.py", ".github/workflows/pruefen.yml"]
+    paths: ["eintraege.json", "ausgeblendet.json", "tools/pruefe_eintraege.py", ".github/workflows/pruefen.yml"]
   pull_request:
-    paths: ["eintraege.json", "tools/pruefe_eintraege.py", ".github/workflows/pruefen.yml"]
+    paths: ["eintraege.json", "ausgeblendet.json", "tools/pruefe_eintraege.py", ".github/workflows/pruefen.yml"]
 
 permissions:
   contents: read
@@ -18,4 +18,4 @@ jobs:
         with:
           persist-credentials: false
       - name: eintraege.json prüfen
-        run: python3 tools/pruefe_eintraege.py eintraege.json
+        run: python3 tools/pruefe_eintraege.py
