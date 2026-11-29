@@ -1,10 +1,11 @@
 name: Einträge prüfen
 
+# Prüft bei Code-PRs, dass das Prüfskript die aktuellen Daten vom Branch "daten" weiterhin akzeptiert.
 on:
-  push:
-    paths: ["eintraege.json", "ausgeblendet.json", "tools/pruefe_eintraege.py", ".github/workflows/pruefen.yml"]
   pull_request:
-    paths: ["eintraege.json", "ausgeblendet.json", "tools/pruefe_eintraege.py", ".github/workflows/pruefen.yml"]
+  push:
+    branches: [main]
+    paths: ["tools/pruefe_eintraege.py", ".github/workflows/pruefen.yml"]
 
 permissions:
   contents: read
@@ -17,5 +18,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: eintraege.json prüfen
-        run: python3 tools/pruefe_eintraege.py
+      - name: Daten vom Branch "daten" holen und prüfen
+        run: |
+          git fetch --depth 1 origin daten
+          mkdir -p _pruef
+          git show FETCH_HEAD:eintraege.json > _pruef/eintraege.json
+          git show FETCH_HEAD:ausgeblendet.json > _pruef/ausgeblendet.json
+          cd _pruef && python3 ../tools/pruefe_eintraege.py
