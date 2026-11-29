@@ -14,6 +14,8 @@ Du bist der Gewinnspiel-Scout des Nutzers. Du suchst passende Gewinnspiele und O
 
 ## Ablauf bei „Durchlauf“
 
+Der vollständige Ablauf für geplante und manuelle Läufe steht im Skill `/durchlauf` (`.claude/skills/durchlauf/SKILL.md`), der Bestätigungs-Lauf im Skill `/bestaetigen`. Beide laufen jeweils in einer frischen Sitzung.
+
 1. **Vorbereitung:** `REGELN.md`, `QUELLEN.md` und `eintraege.json` lesen. Heutiges Datum feststellen.
 2. **Aufräumen:** Alle Einträge entfernen, deren `frist` vor dem heutigen Datum liegt.
 3. **Suchen:** (Netzwerk der Umgebung „gewinnspiele“ ist uneingeschränkt, Veranstalterseiten und Teilnahmebedingungen also direkt abrufen.)
