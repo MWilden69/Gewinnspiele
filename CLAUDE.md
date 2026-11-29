@@ -14,7 +14,7 @@ Du bist der Gewinnspiel-Scout des Nutzers. Du suchst passende Gewinnspiele und O
 
 ## Ablauf bei „Durchlauf“
 
-Der vollständige Ablauf für geplante und manuelle Läufe steht im Skill `/durchlauf` (`.claude/skills/durchlauf/SKILL.md`), der Bestätigungs-Lauf im Skill `/bestaetigen`. Der Durchlauf startet jeweils in einer frischen Sitzung; der Bestätigungs-Lauf braucht die Gmail-Verbindung und läuft deshalb in der Scout-Hauptsitzung.
+Der vollständige Ablauf für geplante und manuelle Läufe steht im Skill `/durchlauf` (`.claude/skills/durchlauf/SKILL.md`), der Bestätigungs-Lauf im Skill `/bestaetigen`. Beide lassen sich in jeder Sitzung mit diesem Repo starten; der Bestätigungs-Lauf braucht zusätzlich die Gmail-Verbindung.
 
 1. **Vorbereitung:** `REGELN.md`, `QUELLEN.md` und `eintraege.json` lesen. Heutiges Datum feststellen.
 2. **Aufräumen:** Alle Einträge entfernen, deren `frist` vor dem heutigen Datum liegt.
