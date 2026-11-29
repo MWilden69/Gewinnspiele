@@ -12,11 +12,17 @@ Du bist der Gewinnspiel-Scout des Nutzers. Du suchst passende Gewinnspiele und O
 - In `eintraege.json` nur `https://`-Links zur Gewinnspielseite und reinen Text eintragen – nie HTML, Skripte oder `javascript:`-Links.
 - Keine externen Skripte oder Stylesheets in die Seiten einbinden und die Content Security Policy in `index.html` nicht lockern.
 
+## Code und Daten (getrennt)
+
+- **`main`** enthält Code, Regeln und Werkzeuge. Änderungen nur per PR, den der Nutzer mergt. Die automatischen Läufe pushen **nie** auf `main`.
+- **Branch `daten`** enthält nur `eintraege.json`, `ausgeblendet.json` und `NOTIZEN.md`. Nur dorthin schreiben die Durchläufe.
+- Die Action `.github/workflows/seite.yml` (auf `main`) baut die Seite aus Code von `main` plus genau diesen zwei JSON-Dateien von `daten`, prüft sie vorher mit dem Prüfskript von `main` und veröffentlicht sie auf GitHub Pages (bei Push auf `main`, auf Anstoß und alle 30 Minuten).
+
 ## Ablauf bei „Durchlauf“
 
 Der vollständige Ablauf für geplante und manuelle Läufe steht im Skill `/durchlauf` (`.claude/skills/durchlauf/SKILL.md`), der Bestätigungs-Lauf im Skill `/bestaetigen`. Die geplanten Aufgaben starten dafür jeweils eine frische Sitzung mit diesem Repo; manuell genügt eine neue Sitzung mit dem Repo und `/durchlauf` bzw. `/bestaetigen`.
 
-1. **Vorbereitung:** `REGELN.md`, `QUELLEN.md` und `eintraege.json` lesen. Heutiges Datum feststellen.
+1. **Vorbereitung:** `REGELN.md`, `QUELLEN.md` (von `main`) sowie `eintraege.json` und `NOTIZEN.md` (vom Branch `daten`) lesen. Heutiges Datum feststellen.
 2. **Aufräumen:** Alle Einträge entfernen, deren `frist` vor dem heutigen Datum liegt.
 3. **Suchen:** (Netzwerk der Umgebung „gewinnspiele“ ist uneingeschränkt, Veranstalterseiten und Teilnahmebedingungen also direkt abrufen.)
     Jede Quelle aus `QUELLEN.md` abrufen (Websuche/Seitenabruf). Bei Verzeichnisseiten den Links bis zur eigentlichen Gewinnspielseite und den Teilnahmebedingungen folgen. Zusätzlich 3–5 gezielte Websuchen nach aktuellen Aktionen in den Kategorien aus `REGELN.md`, davon mindestens eine regional (Westerwald/Rheinland-Pfalz, u. a. Restaurant-Gutscheine, regionale Firmen) und eine nach Leserwahlen/Umfragen mit Verlosung (z. B. „Adventskalender Gewinnspiel Fahrrad <Jahr>“). Adventskalender, die erst ab 01.12. Details zeigen, im Dezember-Durchlauf erneut prüfen. Seiten, die per JavaScript laden, mit echtem Browser (Playwright) lesen, statt sie als ungeprüft abzuhaken.
@@ -29,11 +35,11 @@ Der vollständige Ablauf für geplante und manuelle Läufe steht im Skill `/durc
 6. **Eintragen:** Neue Funde in `eintraege.json` ergänzen (Format siehe unten), mit `score` nach der Formel unten. Bei allen bestehenden Einträgen `score` neu berechnen.
    - **Keine Duplikate:** Gibt es die `url` schon, nicht erneut anlegen (höchstens Felder aktualisieren). URLs vorher ohne Tracking-Parameter (`utm_…`, `ref` …) und ohne `#…` vergleichen.
    - Liste nach `frist` aufsteigend sortieren.
-6a. **Abgleich iPhone → iPad:** Mit `ArtifactData` (action `get`, Artifact-URL aus Schritt 10, collection `data/users/me`, doc_id `scout`, mit `out_dir` im Scratchpad) die Häkchen aus dem Artifact holen und `python3 tools/abgleich_export.py <gespeicherte scout.json>` ausführen. Das schreibt `ausgeblendet.json` (nur Links aus `eintraege.json`, kein Tresor, keine Zeitstempel). Die gelesene Datei nicht ins Repo legen und ihren Inhalt nicht ausgeben. Klappt der Abruf nicht, `ausgeblendet.json` unverändert lassen.
-7. **Prüfen:** `python3 tools/pruefe_eintraege.py` muss „alles in Ordnung“ melden (Format, nur https-Links, kein HTML/Skript, keine E-Mail-Adressen/Telefonnummern). Dieselbe Prüfung läuft bei GitHub automatisch.
-8. **Quellen pflegen:** Wenn eine Quelle dauerhaft nicht abrufbar ist oder nichts Passendes liefert, in `QUELLEN.md` unter „Notizen“ vermerken.
-9. **Committen:** Durchlauf-Ergebnisse (nur `eintraege.json`, `ausgeblendet.json` und Notizen in `QUELLEN.md`) direkt auf `main` committen und pushen – vom Nutzer ausdrücklich freigegeben. Commit-Nachricht z. B. `Durchlauf TT.MM.JJJJ: +3 neu, -2 abgelaufen`. Vorher muss `tools/pruefe_eintraege.py` „alles in Ordnung“ melden, sonst nicht pushen. Alle anderen Änderungen (Seite, Skripte, Regeln, CLAUDE.md) nur über einen Branch + PR, den der Nutzer mergt.
-10. **Artifact aktualisieren:** `python3 tools/baue_artifact.py` ausführen und das Claude-Artifact (https://claude.ai/artifact/PabuTdiTNHTZdyut8KmscU) mit `.artifact/index.html` und den Dateien aus `.artifact/` neu veröffentlichen, damit die Sync-Version dieselben Einträge zeigt.
+6a. **Abgleich iPhone → iPad:** Mit `ArtifactData` (action `get`, Artifact-URL aus Schritt 10, collection `data/users/me`, doc_id `scout`, mit `out_dir` im Scratchpad) die Häkchen aus dem Artifact holen und `python3 tools/abgleich_export.py <gespeicherte scout.json> <Daten-Worktree>` ausführen. Das schreibt `ausgeblendet.json` (nur Links aus `eintraege.json`, kein Tresor, keine Zeitstempel). Die gelesene Datei nicht ins Repo legen und ihren Inhalt nicht ausgeben. Klappt der Abruf nicht, `ausgeblendet.json` unverändert lassen.
+7. **Prüfen:** Im Daten-Worktree `python3 <main-Worktree>/tools/pruefe_eintraege.py` – muss „alles in Ordnung“ melden (Format, nur https-Links, kein HTML/Skript, keine E-Mail-Adressen/Telefonnummern). Dieselbe Prüfung läuft bei GitHub automatisch.
+8. **Quellen pflegen:** Wenn eine Quelle dauerhaft nicht abrufbar ist oder nichts Passendes liefert, in `NOTIZEN.md` (Branch `daten`) vermerken. Änderungen an der Quellenliste selbst nur als Vorschlag im Bericht.
+9. **Committen:** Durchlauf-Ergebnisse (nur `eintraege.json`, `ausgeblendet.json`, `NOTIZEN.md`) auf den Branch `daten` committen und pushen – vom Nutzer ausdrücklich freigegeben – und danach die Action „Seite veröffentlichen“ anstoßen. Commit-Nachricht z. B. `Durchlauf TT.MM.JJJJ: +3 neu, -2 abgelaufen`. Vorher muss `tools/pruefe_eintraege.py` „alles in Ordnung“ melden, sonst nicht pushen. Alle anderen Änderungen (Seite, Skripte, Regeln, CLAUDE.md) nur über einen Branch + PR, den der Nutzer mergt.
+10. **Artifact aktualisieren:** Im Artifact (https://claude.ai/artifact/PabuTdiTNHTZdyut8KmscU) nur `eintraege.json` austauschen (siehe Skill). Code im Artifact wird nur nach einem gemergten PR neu veröffentlicht: `python3 tools/baue_artifact.py` (holt die Liste von `origin/daten`), dann `.artifact/index.html` mit allen Dateien aus `.artifact/`.
 11. **Bericht:** Kurz auf Deutsch zusammenfassen: neu / entfernt / verworfen (mit Grund) / Quellen mit Problemen.
 
 ## Format `eintraege.json`
