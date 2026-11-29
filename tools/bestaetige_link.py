@@ -2,11 +2,17 @@
 """Bestätigungs-Prüfer: ruft einen Double-Opt-in-Link nur auf, wenn alles passt.
 
 Aufruf:
-  python3 tools/bestaetige_link.py --raw <datei> --url <bestätigungslink> [--trocken]
+  python3 tools/bestaetige_link.py --von <absender-adresse> --betreff "<betreff>" --url <bestätigungslink> \
+      [--spam] [--trocken]
 
-  <datei>  Rohfassung der Mail, wie Gmail sie liefert (get_message mit RAW, Feld "raw",
-           base64url) – oder bereits dekodiertes RFC-822.
+  --von      Absenderadresse aus Gmail (Feld "sender"), z. B. news@veranstalter.de
+  --betreff  Betreff der Mail
+  --spam     Mail liegt im Spam-Ordner (labelIds enthält SPAM) → nie automatisch bestätigen
   --trocken  Nur prüfen, nichts aufrufen.
+
+Gefälschte Absender sortiert Gmail (SPF/DKIM/DMARC) in aller Regel in den Spam – deshalb wird aus dem
+Spam-Ordner nie automatisch bestätigt. Eine eigene DKIM-Prüfung ist mit den verfügbaren Werkzeugen
+nicht möglich (die Rohmail lässt sich nicht verlustfrei an das Skript übergeben).
 
 Ergebnis (letzte Zeile, JSON): {"ergebnis": "bestaetigt" | "unklar" | "abgelehnt" | "selbst", "grund": "..."}
   bestaetigt – Link aufgerufen, Zielseite meldet Erfolg
@@ -18,9 +24,6 @@ Die Erlaubt-Liste lädt das Skript selbst von der veröffentlichten Seite – we
 kann sie nicht erweitern. Das Skript sendet nie Formulare, nur GET-Abrufe.
 """
 import argparse
-import base64
-import email
-import email.policy
 import html
 import json
 import re
@@ -85,57 +88,24 @@ def lade_liste():
     return json.loads(r.stdout)
 
 
-def mail_lesen(pfad):
-    roh = open(pfad, "rb").read().strip()
-    try:
-        json_roh = json.loads(roh)
-        if isinstance(json_roh, dict) and "raw" in json_roh:
-            roh = json_roh["raw"].encode()
-    except ValueError:
-        pass
-    if not re.match(rb"^[A-Za-z0-9_\-+/=\s]+$", roh[:2000]):
-        daten = roh
-    else:
-        daten = base64.urlsafe_b64decode(roh + b"=" * (-len(roh) % 4))
-    return email.message_from_bytes(daten, policy=email.policy.default)
-
-
-def texte(msg):
-    out = []
-    for teil in msg.walk():
-        if teil.get_content_maintype() == "text":
-            try:
-                out.append(teil.get_content())
-            except Exception:
-                pass
-    return "\n".join(out)
-
-
-def dkim_domains(msg):
-    """DKIM-Ergebnis aus der OBERSTEN Authentication-Results-Kopfzeile von Gmail (nicht fälschbar)."""
-    alle = msg.get_all("Authentication-Results") or []
-    if not alle:
-        return None
-    oberste = str(alle[0])
-    if not oberste.strip().lower().startswith("mx.google.com"):
-        return None
-    domains = set()
-    for m in re.finditer(r"dkim=pass[^;]*?header\.(?:i=@?|d=)([A-Za-z0-9.\-]+)", oberste, re.I):
-        domains.add(regdomain(m.group(1)))
-    return domains
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raw", required=True)
+    ap.add_argument("--von", required=True)
+    ap.add_argument("--betreff", default="")
     ap.add_argument("--url", required=True)
+    ap.add_argument("--spam", action="store_true")
     ap.add_argument("--trocken", action="store_true")
     a = ap.parse_args()
 
-    msg = mail_lesen(a.raw)
-    von = regdomain(parseaddr(str(msg.get("From", "")))[1].rpartition("@")[2])
+    if a.spam:
+        ende("abgelehnt", "Mail liegt im Spam – nie automatisch bestätigen")
+    von = regdomain(parseaddr(a.von)[1].rpartition("@")[2])
     if not von:
         ende("abgelehnt", "Absender nicht lesbar")
+
+    betreff = a.betreff
+    if THEMA_TEXT.search(betreff) or THEMA_BETREFF.search(betreff):
+        ende("abgelehnt", "Gewinn-/Zahlungs-/Login-Thema – nichts anklicken, Nutzer informieren")
 
     liste = lade_liste()
     veranstalter = {}
@@ -147,24 +117,10 @@ def main():
     if org not in veranstalter:
         ende("abgelehnt", f"Absender {von} gehört zu keinem Veranstalter der Liste")
 
-    dk = dkim_domains(msg)
-    if dk is None:
-        ende("abgelehnt", "keine Gmail-Prüfkopfzeile (Authentication-Results) gefunden")
-    if von not in dk:
-        ende("abgelehnt", f"DKIM-Signatur für {von} fehlt oder ungültig")
-
-    text = texte(msg)
-    betreff = str(msg.get("Subject", ""))
-    if THEMA_TEXT.search(betreff) or THEMA_BETREFF.search(betreff) or THEMA_TEXT.search(text):
-        ende("abgelehnt", "Gewinn-/Zahlungs-/Login-Thema – nichts anklicken, Nutzer informieren")
-
     if any(x.get("manuell_bestaetigen") for x in veranstalter[org]):
         ende("selbst", f"hoher Gewinn bei {org} – bitte selbst bestätigen")
 
     url = a.url.strip()
-    if url not in text and url not in html.unescape(text):
-        ende("abgelehnt", "Link steht nicht in der Mail")
-
     erlaubt = {von, org} | DIENSTE
     aktuell = url
     for sprung in range(MAX_SPRUENGE + 1):
