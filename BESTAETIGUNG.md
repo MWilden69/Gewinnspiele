@@ -7,7 +7,7 @@ Ein geplanter Lauf (alle 8 Stunden in einer frischen Sitzung, Skill `/bestaetige
 Die Sicherheitsprüfung macht das Skript `tools/bestaetige_link.py` (auf `main`, per Tests abgesichert). Der Agent sucht nur die Mails heraus, wählt den Bestätigungslink und ruft das Skript auf. **Links werden ausschließlich über dieses Skript aufgerufen** – nie mit curl, Browser oder anderen Werkzeugen.
 
 Was das Skript selbst prüft (der Aufrufer kann das nicht abschwächen):
-- Erlaubt-Liste lädt es selbst von der veröffentlichten Seite (`eintraege.json`). Freigegebene Absender-Zuordnungen: `delius-klasing.de` → `tour-magazin.de`, `pentland.com` → `your-berghaus.com` (gelten nur, solange der Veranstalter auf der Liste steht).
+- Erlaubt-Liste lädt es selbst von der veröffentlichten Seite (`eintraege.json`). Freigegebene Absender-Zuordnungen: `delius-klasing.de` → `tour-magazin.de`, `pentland.com` → `your-berghaus.com`, `scm-cheese.com` → `schweizerkaese.de`; zusätzliches Weiterleitungsziel nur für `elle.de`: `sso-service.de` (alles vom Nutzer freigegeben, gilt nur, solange der Veranstalter auf der Liste steht).
 - Absender-Domain gehört zu einem Veranstalter der Liste (bzw. Zuordnung).
 - **Nie aus dem Spam-Ordner:** Gefälschte Absender (ohne gültige SPF/DKIM-Signatur) sortiert Gmail in aller Regel in den Spam. Mails dort werden nie automatisch bestätigt. (Eine eigene DKIM-Prüfung ist nicht möglich: Die Rohmail lässt sich mit den verfügbaren Werkzeugen nicht verlustfrei an das Skript übergeben.)
 - Keine Gewinn-, Zahlungs- oder Login-Themen im Betreff (gewonnen, Gewinner, Gewinn abholen, Gebühr, Zoll, Versandkosten, IBAN, Kreditkarte, Passwort, Konto gesperrt, Ausweis). Den Mailtext prüft zusätzlich der Agent.
