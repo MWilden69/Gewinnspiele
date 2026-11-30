@@ -38,6 +38,8 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 32 | Sporternährung (Websuche + Magazine) | Suchbegriffe: „Gewinnspiel Sporternährung“, „Verlosung Energieriegel / Gels Radsport“, „Gewinnspiel vegane Sportnahrung“; Magazine wie TOUR, Rennrad-News, Runner's World | Fachmagazin/Händler | Sporternährung |
 | 33 | Erlebnisse & Kurse (Websuche) | Suchbegriffe: „Gewinnspiel Fahrtechnikkurs“, „Verlosung Bikefitting“, „Gewinnspiel Leistungsdiagnostik“, „Gewinnspiel Trainingslager Rennrad“, „Gewinnspiel Kochkurs vegan“ | Fachmagazin/Anbieter | Erlebnisse & Kurse |
 
+**Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 30.11.2026: 9 Gewinnspiel-Feeds von Rad-, Reise- und Technikmagazinen, 8 Gewinnspiel-Seiten). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
+
 **Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
 
 ## Hinweise zum Abruf

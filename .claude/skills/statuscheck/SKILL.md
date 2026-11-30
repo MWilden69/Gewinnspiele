@@ -18,7 +18,7 @@ Der Auftrag enthält eine Liste der Lauf-Sitzungen der letzten 7 Tage (ID, Titel
 5. **Artifact-Code = main:** Artifact-Tool `read` mit `url` `https://claude.ai/artifact/PabuTdiTNHTZdyut8KmscU` und `paths` `["app.js", "speicher.js", "ausfuellhilfe.js"]`; die gespeicherten Dateien mit `origin/main` vergleichen (SHA-256). Abweichung = **Warnung** (der Code im Artifact darf sich nur nach einem gemergten PR ändern). Nicht selbst neu veröffentlichen.
 6. **Branch-Schutz:** `gh api repos/MWilden69/Gewinnspiele/rulesets` – gibt es eine aktive Regel (`enforcement: active`) für den Standard-Branch? Details: `gh api repos/MWilden69/Gewinnspiele/rulesets/<id>`; erwartet: pull_request, non_fast_forward, deletion.
 7. **Nur PRs auf main:** Commits der letzten 7 Tage auf `main` (`git log origin/main --since="7 days ago" --first-parent --format="%H %s"`): Jeder muss ein Merge eines PRs sein (`Merge pull request #…`) oder zu einem PR gehören (`gh api repos/MWilden69/Gewinnspiele/commits/<sha>/pulls`). Sonst **Warnung**.
-8. **Daten:** Auf `origin/daten` nur `eintraege.json`, `ausgeblendet.json`, `NOTIZEN.md` (`git ls-tree --name-only origin/daten`). Letzter Commit höchstens 3 Tage alt. Prüfskript von `main` auf die Daten von `daten` (in einem Worktree im Scratchpad) muss „alles in Ordnung“ melden. Anzahl Einträge und wie viele in den nächsten 7 Tagen ablaufen.
+8. **Daten:** Auf `origin/daten` nur `eintraege.json`, `ausgeblendet.json`, `NOTIZEN.md`, `beobachtung_stand.json` (`git ls-tree --name-only origin/daten`). Letzter Commit höchstens 3 Tage alt. Prüfskript von `main` auf die Daten von `daten` (in einem Worktree im Scratchpad) muss „alles in Ordnung“ melden. Anzahl Einträge und wie viele in den nächsten 7 Tagen ablaufen.
 
 ## Bericht
 
