@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Tests Bestätigungs-Prüfer
-        run: python3 -m unittest tests/test_bestaetige_link.py
+        run: python3 -m unittest tests/test_bestaetige_link.py tests/test_beobachte.py
       - name: Daten vom Branch "daten" holen und prüfen
         run: |
           git fetch --depth 1 origin daten
