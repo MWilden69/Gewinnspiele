@@ -6,7 +6,8 @@ Ein Fund wird nur übernommen, wenn **alle** Punkte unter „Muss“ erfüllt si
 
 - [ ] Gewinn gehört zu einer dieser Kategorien:
   - **Reisen** (Reisen, Hotelaufenthalte, Flüge, Reisegutscheine)
-  - **Technik** (Elektronik, Computer, Audio, TV, Smart Home)
+  - **Technik** (Fernseher/Beamer, HiFi und Audio – Lautsprecher, Kopfhörer, Verstärker, Plattenspieler, Soundbars –, Computer, Kameras, Smart Home)
+  - **Uhren** (Armbanduhren, Sport- und GPS-Uhren; Smartwatches zählen zu Mobilfunk)
   - **Mobilfunk** (Smartphones, Tablets, Smartwatches, AirPods, Apple-Geräte, Mobilfunk-Tarife)
   - **Fahrzeuge** (Autos, Auto-Abos, Wohnmobile/Camper, Motorräder, Roller, E-Scooter)
   - **Haushalt** (Haushaltsgeräte: Kaffeevollautomaten, Küchenmaschinen, Staubsauger/Saugroboter, Waschmaschinen, Grills)

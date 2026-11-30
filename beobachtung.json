@@ -15,5 +15,13 @@
   {"name": "alpen-guide", "url": "https://www.alpen-guide.de/news/gewinnspiel", "art": "seite", "kategorie": "Reisen / Sport"},
   {"name": "Urlaubspiraten", "url": "https://www.urlaubspiraten.de/gewinnspiel", "art": "seite", "kategorie": "Reisen"},
   {"name": "schauinsland-reisen", "url": "https://www.schauinsland-reisen.de/gewinnspiele", "art": "seite", "kategorie": "Reisen"},
-  {"name": "Eschborn-Frankfurt", "url": "https://www.eschborn-frankfurt.de/gewinnspiel", "art": "seite", "kategorie": "Radsport-Events"}
+  {"name": "Eschborn-Frankfurt", "url": "https://www.eschborn-frankfurt.de/gewinnspiel", "art": "seite", "kategorie": "Radsport-Events"},
+  {"name": "hifi.de", "url": "https://www.hifi.de/feed", "art": "rss", "filter": true, "kategorie": "Technik (HiFi/TV)"},
+  {"name": "LowBeats", "url": "https://www.lowbeats.de/feed/", "art": "rss", "filter": true, "kategorie": "Technik (HiFi)"},
+  {"name": "AreaDVD", "url": "https://www.areadvd.de/feed/", "art": "rss", "filter": true, "kategorie": "Technik (TV/Heimkino)"},
+  {"name": "DigitalFernsehen", "url": "https://www.digitalfernsehen.de/feed/", "art": "rss", "filter": true, "kategorie": "Technik (TV)"},
+  {"name": "Chrononautix", "url": "https://www.chrononautix.com/feed/", "art": "rss", "filter": true, "kategorie": "Uhren"},
+  {"name": "audio.de", "url": "https://www.audio.de/gewinnspiel", "art": "seite", "kategorie": "Technik (HiFi)"},
+  {"name": "HiFi-Regler", "url": "https://www.hifi-regler.de/gewinnspiel", "art": "seite", "kategorie": "Technik (HiFi)"},
+  {"name": "connect Gewinnspiele", "url": "https://www.connect.de/gewinnspiele", "art": "seite", "kategorie": "Technik / Mobilfunk"}
 ]

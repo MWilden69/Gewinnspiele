@@ -51,7 +51,7 @@ Ein JSON-Array. Jeder Eintrag:
   "titel": "Kurzer Titel",
   "url": "https://… (direkte Gewinnspielseite)",
   "typ": "gewinnspiel | raetsel",
-  "kategorie": "Reisen | Technik | Mobilfunk | Fahrrad | Tennis | Sport | Fahrzeuge | Haushalt | Werkzeug | Radsport-Events | Tickets & Events | Gutscheine | Vegane Ernährung | Sporternährung | Erlebnisse & Kurse",
+  "kategorie": "Reisen | Technik | Mobilfunk | Fahrrad | Tennis | Sport | Fahrzeuge | Haushalt | Werkzeug | Radsport-Events | Tickets & Events | Gutscheine | Vegane Ernährung | Sporternährung | Erlebnisse & Kurse | Uhren",
   "gewinn": "Was es zu gewinnen gibt (Wert, falls bekannt)",
   "frist": "TT.MM.JJJJ",
   "benoetigte_angaben": "z. B. Name, E-Mail, Adresse",
