@@ -79,5 +79,5 @@ Ein JSON-Array. Jeder Eintrag:
   - **−1** Bedingungen ungeprüft (`geprueft: false`).
   - Auf 1–5 begrenzen. Im Zweifel konservativ schätzen.
 - Datum immer als `TT.MM.JJJJ`.
-- Optional `manuell_bestaetigen: true` bei Gewinnen ab ca. 1.000 € Wert (Reisen, Fahrzeuge, E-Bikes …): Der Bestätigungs-Assistent klickt dann nie selbst, der Nutzer bestätigt von Hand.
+- Optional `manuell_bestaetigen: true`, wenn ein Einzelgewinn ab ca. 5.000 € wert ist (Autos, Camper, Fernreisen, lange Kreuzfahrten, teure E-Bikes; im Zweifel setzen): Der Bestätigungs-Assistent klickt dann nie selbst, der Nutzer bestätigt von Hand.
 - Optional `hinweis` für Besonderheiten (z. B. „Tägliches Türchen, URL wechselt“).
