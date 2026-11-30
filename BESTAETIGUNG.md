@@ -11,7 +11,7 @@ Was das Skript selbst prüft (der Aufrufer kann das nicht abschwächen):
 - Absender-Domain gehört zu einem Veranstalter der Liste (bzw. Zuordnung).
 - **Nie aus dem Spam-Ordner:** Gefälschte Absender (ohne gültige SPF/DKIM-Signatur) sortiert Gmail in aller Regel in den Spam. Mails dort werden nie automatisch bestätigt. (Eine eigene DKIM-Prüfung ist nicht möglich: Die Rohmail lässt sich mit den verfügbaren Werkzeugen nicht verlustfrei an das Skript übergeben.)
 - Keine Gewinn-, Zahlungs- oder Login-Themen im Betreff (gewonnen, Gewinner, Gewinn abholen, Gebühr, Zoll, Versandkosten, IBAN, Kreditkarte, Passwort, Konto gesperrt, Ausweis). Den Mailtext prüft zusätzlich der Agent.
-- Gewinnspiel mit `manuell_bestaetigen: true` (Gewinn ab ca. 1.000 €) → „selbst“: der Nutzer bestätigt von Hand.
+- Gewinnspiel mit `manuell_bestaetigen: true` (Einzelgewinn ab ca. 5.000 €) → „selbst“: der Nutzer bestätigt von Hand.
 - Der Link ist `https://` und zeigt auf Veranstalter, zugeordneten Absender oder einen bekannten Newsletter-Dienst.
 - **Jede Weiterleitung einzeln:** vor jedem Schritt wieder https + erlaubte Domain, sonst Abbruch, ohne die fremde Seite aufzurufen. Höchstens 5 Weiterleitungen. Nur GET, nie Formulare.
 
