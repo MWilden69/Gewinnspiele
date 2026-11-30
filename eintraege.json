@@ -14,7 +14,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Wohnsitz Deutschland. Zusatzgewinnspiel – unabhängig vom Reifenkauf der Hauptkampagne."
+    "hinweis": "Wohnsitz Deutschland. Zusatzgewinnspiel – unabhängig vom Reifenkauf der Hauptkampagne.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Wochenende Bad Saarow + Boxtraining mit Axel Schulz",
@@ -134,7 +135,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 2,
-    "hinweis": "Sechs Gewinnfragen beantworten; Lösungshilfen stehen auf der Seite. Separate Teilnahmebedingungen nicht auffindbar."
+    "hinweis": "Sechs Gewinnfragen beantworten; Lösungshilfen stehen auf der Seite. Separate Teilnahmebedingungen nicht auffindbar.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Mittelmeer-Kreuzfahrt Celebrity Xcel",
@@ -151,7 +153,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Ab 18, kostenlos. Weitere Angaben (Adresse, Telefon) nur falls nötig."
+    "hinweis": "Ab 18, kostenlos. Weitere Angaben (Adresse, Telefon) nur falls nötig.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Rad im Wert von 7.000 € (FARA Charity)",
@@ -168,7 +171,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Nur Wohnsitz Deutschland, ab 18. Kein Kauf nötig."
+    "hinweis": "Nur Wohnsitz Deutschland, ab 18. Kein Kauf nötig.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "COOPOP SG E-Bike",
@@ -185,7 +189,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Ab 18, kein Kauf nötig. Ziehung am 14.12.2026."
+    "hinweis": "Ab 18, kein Kauf nötig. Ziehung am 14.12.2026.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Apple iPhone 18 Pro (homeplaza)",
@@ -219,7 +224,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Wohnsitz Deutschland, ab 18. Kostenlos."
+    "hinweis": "Wohnsitz Deutschland, ab 18. Kostenlos.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Jura E10 (Technik zu Hause)",
@@ -253,7 +259,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 1,
-    "hinweis": "Verlosung unter Newsletter-Abonnenten laut MyStipendium; Bedingungen auf der Seite nicht auffindbar."
+    "hinweis": "Verlosung unter Newsletter-Abonnenten laut MyStipendium; Bedingungen auf der Seite nicht auffindbar.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Mondi Hotel-Gutscheine",
@@ -270,7 +277,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Ab 18, kostenlos."
+    "hinweis": "Ab 18, kostenlos.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Wellness-Wochenende Salzburger Hof (dm / acáo)",
@@ -305,7 +313,8 @@
     "frist": "23.12.2026",
     "benoetigte_angaben": "Name, E-Mail",
     "score": 4,
-    "hinweis": "Newsletter freiwillig. Steuern/Gebühren der Flüge trägt der Gewinner."
+    "hinweis": "Newsletter freiwillig. Steuern/Gebühren der Flüge trägt der Gewinner.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "inside digital Adventskalender",
@@ -341,7 +350,8 @@
     "gefunden_am": "28.11.2026",
     "score": 5,
     "taeglich": true,
-    "hinweis": "01.–24.12.; jedes Türchen einzeln, verpasste Türchen bis 24.12. nachholbar. Bedingungen erst ab Start lesbar."
+    "hinweis": "01.–24.12.; jedes Türchen einzeln, verpasste Türchen bis 24.12. nachholbar. Bedingungen erst ab Start lesbar.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "KÖMPF24 Adventskalender",
@@ -395,7 +405,8 @@
     "gefunden_am": "28.11.2026",
     "score": 4,
     "taeglich": true,
-    "hinweis": "Wohnsitz EU/CH, ab 18. Jeden Tag (01.–26.12.) ein neues Türchen, Teilnahme gilt nur für den jeweiligen Tag bis 23:59 Uhr."
+    "hinweis": "Wohnsitz EU/CH, ab 18. Jeden Tag (01.–26.12.) ein neues Türchen, Teilnahme gilt nur für den jeweiligen Tag bis 23:59 Uhr.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "connect Adventskalender",
@@ -413,7 +424,8 @@
     "gefunden_am": "28.11.2026",
     "score": 3,
     "taeglich": true,
-    "hinweis": "Verpasste Türchen bis 26.12. nachholbar. Betrieben über die Spieleplattform der Deutschen Fernsehlotterie – Los-Angebote ignorieren, Teilnahme ist kostenlos."
+    "hinweis": "Verpasste Türchen bis 26.12. nachholbar. Betrieben über die Spieleplattform der Deutschen Fernsehlotterie – Los-Angebote ignorieren, Teilnahme ist kostenlos.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "REWE „Doppelte Freude“: VW T-Roc",
@@ -431,7 +443,8 @@
     "gefunden_am": "28.11.2026",
     "score": 4,
     "taeglich": true,
-    "hinweis": "Wohnsitz Deutschland, ab 18. Kostenlos, täglich neu teilnehmen."
+    "hinweis": "Wohnsitz Deutschland, ab 18. Kostenlos, täglich neu teilnehmen.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "BMW M3 für 6 Monate",
@@ -448,7 +461,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Wohnsitz Deutschland, Führerschein Klasse B nötig. Frist laut Teilnahmebedingungen (Verzeichnis nannte 10.12.)."
+    "hinweis": "Wohnsitz Deutschland, Führerschein Klasse B nötig. Frist laut Teilnahmebedingungen (Verzeichnis nannte 10.12.).",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Auszeit im Griesbräu zu Murnau",
@@ -482,24 +496,26 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Nur aus Deutschland. Monatliches Puzzle lösen, dann Formular; unabhängig vom Newsletter-Abo."
+    "hinweis": "Nur aus Deutschland. Monatliches Puzzle lösen, dann Formular; unabhängig vom Newsletter-Abo.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Zehn Clayton E-Bikes (tesa)",
     "url": "https://www.tesa.com/de-de/ueber-uns/press-insights/stories/entdecken-sie-130-jahre-innovationsgeschichte.html",
     "typ": "gewinnspiel",
     "kategorie": "Fahrrad",
-    "gewinn": "1 von 10 Clayton E-Bikes",
+    "gewinn": "1 von 10 Clayton E-Bikes (je ca. 2.500 €)",
     "frist": "31.12.2026",
-    "benoetigte_angaben": "Formular (Details lt. Teilnahmebedingungen prüfen)",
+    "benoetigte_angaben": "Name, Region/Land, E-Mail",
     "konto_noetig": false,
     "newsletter_noetig": false,
-    "geprueft": false,
+    "geprueft": true,
     "loesung": "1896 · Elsa Tesmer · Mehr als 100",
-    "sicherheit": "mittel",
+    "sicherheit": "hoch",
     "gefunden_am": "28.11.2026",
     "score": 5,
-    "hinweis": "Gewinnfragen; Lösung laut MyStipendium, nicht selbst verifiziert."
+    "hinweis": "Drei Gewinnfragen; Teilnahmebedingungen geprüft (Wohnsitz EU, ab 18).",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Clubaufenthalt Robinson Boa Vista",
@@ -515,7 +531,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "score": 3
+    "score": 3,
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Hausbooturlaub Le Boat",
@@ -531,7 +548,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "score": 3
+    "score": 3,
+    "manuell_bestaetigen": true
   },
   {
     "titel": "50 Jahre steuertipps.de",
@@ -548,7 +566,8 @@
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Wohnsitz Deutschland, ab 18. Werbe-Einwilligung freiwillig – nicht anhaken."
+    "hinweis": "Wohnsitz Deutschland, ab 18. Werbe-Einwilligung freiwillig – nicht anhaken.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Kreuzfahrt Mein Schiff: Rainbow Cruise",
@@ -565,7 +584,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Ab 18. Teilnahme = Newsletter-Anmeldung + Marketingprofil."
+    "hinweis": "Ab 18. Teilnahme = Newsletter-Anmeldung + Marketingprofil.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Urlaub in Obertauern",
@@ -616,7 +636,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Monatliche Frage, Einsendung bis Monatsende; richtige Einsendungen nehmen an der Jahresverlosung teil."
+    "hinweis": "Monatliche Frage, Einsendung bis Monatsende; richtige Einsendungen nehmen an der Jahresverlosung teil.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Wellnesswochenende im Reischlhof",
@@ -667,7 +688,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 5,
-    "hinweis": "Volljährig, keine Länderbeschränkung genannt."
+    "hinweis": "Volljährig, keine Länderbeschränkung genannt.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Übernachtung Nürnberg + Lebkuchen-Workshop (Wicklein)",
@@ -718,7 +740,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Seite lädt per JavaScript, Bedingungen nicht gelesen."
+    "hinweis": "Seite lädt per JavaScript, Bedingungen nicht gelesen.",
+    "manuell_bestaetigen": true
   },
   {
     "typ": "gewinnspiel",
@@ -806,7 +829,8 @@
     "gefunden_am": "28.11.2026",
     "score": 4,
     "taeglich": true,
-    "hinweis": "Evtl. an Kauf des Schoko-Adventskalenders gekoppelt – vorher prüfen."
+    "hinweis": "Evtl. an Kauf des Schoko-Adventskalenders gekoppelt – vorher prüfen.",
+    "manuell_bestaetigen": true
   },
   {
     "typ": "gewinnspiel",
@@ -841,7 +865,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Ab 18. Newsletter-Abonnenten nehmen automatisch teil; monatliche Verlosung."
+    "hinweis": "Ab 18. Newsletter-Abonnenten nehmen automatisch teil; monatliche Verlosung.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Jura A8 (EP:ElectronicPartner)",
@@ -875,7 +900,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Volljährig, Wohnsitz Deutschland, Führerschein Klasse B."
+    "hinweis": "Volljährig, Wohnsitz Deutschland, Führerschein Klasse B.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Leserwahl „Best Cars 2027“",
@@ -892,7 +918,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Leserwahl mit Verlosung. Spezielle Teilnahmebedingungen nicht auffindbar."
+    "hinweis": "Leserwahl mit Verlosung. Spezielle Teilnahmebedingungen nicht auffindbar.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Wellness in Jordan's Untermühle (dtv)",
@@ -927,7 +954,8 @@
     "frist": "15.01.2027",
     "benoetigte_angaben": "Name, Adresse, E-Mail, Lieblingskäse",
     "score": 3,
-    "hinweis": "Wohnsitz Deutschland oder Österreich. Newsletter freiwillig."
+    "hinweis": "Wohnsitz Deutschland oder Österreich. Newsletter freiwillig.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Wellnesswochenende Haslinger Hof, Kirchham",
@@ -961,7 +989,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Ab 18. Newsletter-Häkchen ist Pflichtfeld."
+    "hinweis": "Ab 18. Newsletter-Häkchen ist Pflichtfeld.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Kreuzfahrt Mein Schiff: Vielfalt Norwegens",
@@ -978,7 +1007,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Ab 18. Teilnahme = Newsletter-Anmeldung + Marketingprofil."
+    "hinweis": "Ab 18. Teilnahme = Newsletter-Anmeldung + Marketingprofil.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Hurtigruten-Seereise zum Nordkap (Krone)",
@@ -995,7 +1025,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 5,
-    "hinweis": "Wohnsitz Deutschland, ab 18. Kein Kauf nötig. Telefon leer lassen."
+    "hinweis": "Wohnsitz Deutschland, ab 18. Kein Kauf nötig. Telefon leer lassen.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Marokko-Reise (E.O.F.T.)",
@@ -1012,7 +1043,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 5,
-    "hinweis": "Ab 18, kostenlos."
+    "hinweis": "Ab 18, kostenlos.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Reisegutschein 5.000 € (Katlenburger)",
@@ -1029,7 +1061,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Wohnsitz Deutschland. Achtung: Gutschein erst ab 1.000 € Buchungswert einlösbar."
+    "hinweis": "Wohnsitz Deutschland. Achtung: Gutschein erst ab 1.000 € Buchungswert einlösbar.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Hotel Rösslhof, Ramsau am Dachstein",
@@ -1114,7 +1147,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Wohnsitz D/A/CH, ab 18. Voraussetzung: Newsletter-Abo oder Social-Media-Interaktion."
+    "hinweis": "Wohnsitz D/A/CH, ab 18. Voraussetzung: Newsletter-Abo oder Social-Media-Interaktion.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Hausbooturlaub Niederlande (tambiente)",
@@ -1131,7 +1165,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Wohnsitz D/A/CH, ab 18. Keine Katalogbestellung nötig."
+    "hinweis": "Wohnsitz D/A/CH, ab 18. Keine Katalogbestellung nötig.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Seeleiten Lake Spa Hotel, Südtirol (LASCANA)",
@@ -1148,7 +1183,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 2,
-    "hinweis": "Wohnsitz D/A/CH, ab 18. Teilnahme = Newsletter-Anmeldung."
+    "hinweis": "Wohnsitz D/A/CH, ab 18. Teilnahme = Newsletter-Anmeldung.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Camper für ein Jahr (Berghaus)",
@@ -1165,7 +1201,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 2,
-    "hinweis": "Ab 21 Jahren, kostenlos, kein Kauf nötig."
+    "hinweis": "Ab 21 Jahren, kostenlos, kein Kauf nötig.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Seychellen-Urlaub (ELLE)",
@@ -1181,7 +1218,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "score": 3
+    "score": 3,
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Hotel Deimann, Sauerland",
@@ -1232,7 +1270,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Wohnsitz D/A/CH, ab 18. Voraussetzung: Newsletter-Abo oder Social-Media-Interaktion."
+    "hinweis": "Wohnsitz D/A/CH, ab 18. Voraussetzung: Newsletter-Abo oder Social-Media-Interaktion.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Traumreise nach Kanada",
@@ -1249,7 +1288,8 @@
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
     "score": 5,
-    "hinweis": "Ab 18, kostenlos. Partner-Newsletter freiwillig – nicht anhaken. Lösung laut MyStipendium."
+    "hinweis": "Ab 18, kostenlos. Partner-Newsletter freiwillig – nicht anhaken. Lösung laut MyStipendium.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Bundesliga-Tickets Eintracht Frankfurt (Hyundai)",
@@ -1282,7 +1322,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "score": 2
+    "score": 2,
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Würth Bundesliga-Tippspiel",
@@ -1316,7 +1357,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 1,
-    "hinweis": "Bedingungen auf der Seite nicht auffindbar."
+    "hinweis": "Bedingungen auf der Seite nicht auffindbar.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "Cube Touring ONE (Polizei – Dein Partner)",
@@ -1349,7 +1391,8 @@
     "loesung": "",
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
-    "score": 3
+    "score": 3,
+    "manuell_bestaetigen": true
   },
   {
     "titel": "CARAVANING-Gewinnspiel: Campervan",
@@ -1366,7 +1409,8 @@
     "sicherheit": "",
     "gefunden_am": "28.11.2026",
     "score": 4,
-    "hinweis": "Ab 18. Zulassungs- und Nebenkosten trägt der Gewinner."
+    "hinweis": "Ab 18. Zulassungs- und Nebenkosten trägt der Gewinner.",
+    "manuell_bestaetigen": true
   },
   {
     "titel": "7 Nächte Cocoon Hotel München",
@@ -1400,6 +1444,7 @@
     "sicherheit": "mittel",
     "gefunden_am": "28.11.2026",
     "score": 3,
-    "hinweis": "Gewinnfrage; Lösung laut MyStipendium. Teilnahmebedingungen nicht vollständig lesbar."
+    "hinweis": "Gewinnfrage; Lösung laut MyStipendium. Teilnahmebedingungen nicht vollständig lesbar.",
+    "manuell_bestaetigen": true
   }
 ]
