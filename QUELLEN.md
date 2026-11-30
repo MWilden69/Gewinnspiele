@@ -1,6 +1,6 @@
 # Quellen
 
-Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse). Stand der Liste: 29.11.2026.
+Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse, Uhren). Stand der Liste: 29.11.2026.
 
 | # | Quelle | URL | Art | Schwerpunkt |
 |---|--------|-----|-----|-------------|
@@ -37,8 +37,10 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 31 | Leserwahlen & Umfragen (Websuche) | Suchbegriffe: „Leserwahl 2026 Gewinnspiel Fahrrad“, „Leserwahl Rennrad / MTB / E-Bike“, „Leserbefragung Verlosung Fahrrad“, „Umfrage Gewinnspiel Radfahrer“, „ADFC Fahrradklima-Test“ | Fachmagazin | Fahrrad, Radsport-Events, Sport, Technik (Aufwand = wenig Konkurrenz) |
 | 32 | Sporternährung (Websuche + Magazine) | Suchbegriffe: „Gewinnspiel Sporternährung“, „Verlosung Energieriegel / Gels Radsport“, „Gewinnspiel vegane Sportnahrung“; Magazine wie TOUR, Rennrad-News, Runner's World | Fachmagazin/Händler | Sporternährung |
 | 33 | Erlebnisse & Kurse (Websuche) | Suchbegriffe: „Gewinnspiel Fahrtechnikkurs“, „Verlosung Bikefitting“, „Gewinnspiel Leistungsdiagnostik“, „Gewinnspiel Trainingslager Rennrad“, „Gewinnspiel Kochkurs vegan“ | Fachmagazin/Anbieter | Erlebnisse & Kurse |
+| 34 | Technik: TV & HiFi (Websuche + Magazine) | Suchbegriffe: „Gewinnspiel Fernseher OLED“, „Gewinnspiel Lautsprecher / Kopfhörer / Plattenspieler“, „HiFi Gewinnspiel Verlosung“; Magazine: hifi.de, LowBeats, AreaDVD, DigitalFernsehen, audio.de, connect, HiFi-Regler (in der Beobachtungsliste) | Fachmagazin | Technik |
+| 35 | Uhren (Websuche) | Suchbegriffe: „Uhr gewinnen Gewinnspiel“, „Armbanduhr Verlosung“, „GPS-Uhr Gewinnspiel Garmin“; Magazin Chrononautix (in der Beobachtungsliste). Uhrenforen/-magazine meist ohne Feed oder blockiert (Uhrforum, WatchTime, Uhrinstinkt, Chronos) | Fachmagazin | Uhren |
 
-**Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 30.11.2026: 9 Gewinnspiel-Feeds von Rad-, Reise- und Technikmagazinen, 8 Gewinnspiel-Seiten). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
+**Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 30.11.2026: 14 Feeds von Rad-, Reise-, Technik-, HiFi- und Uhrenmagazinen, 11 Gewinnspiel-Seiten). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
 
 **Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
 
