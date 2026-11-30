@@ -15,7 +15,9 @@ spec.loader.exec_module(bl)
 
 LISTE = [{"url": "https://www.veranstalter.de/gewinnspiel"},
          {"url": "https://www.teuer.de/reise", "manuell_bestaetigen": True},
-         {"url": "https://www.tour-magazin.de/adventskalender/"}]
+         {"url": "https://www.tour-magazin.de/adventskalender/"},
+         {"url": "https://www.schweizerkaese.de/gewinnspiel"},
+         {"url": "https://www.elle.de/gewinnspiel-x"}]
 L = "https://www.veranstalter.de/doi?t=abc"
 
 
@@ -81,6 +83,16 @@ class Tests(unittest.TestCase):
         u = "https://shop.delius-klasing.de/doi?x"
         self.assertEqual(lauf(u, [(200, "", "Teilnahme bestätigt")], von="noreply@shop-mail.delius-klasing.de")[0],
                          "bestaetigt")
+
+    def test_zuordnung_kaese(self):
+        u = "https://www.schweizerkaese.de/doi"
+        self.assertEqual(lauf(u, [(200, "", "bestätigt")], von="info@scm-cheese.com")[0], "bestaetigt")
+
+    def test_zusatzziel_nur_fuer_elle(self):
+        u, s = "https://www.elle.de/doi", "https://login.sso-service.de/ok"
+        self.assertEqual(lauf(u, [(302, s, ""), (200, "", "erfolgreich")], von="noreply@elle.de")[0], "bestaetigt")
+        # für einen anderen Veranstalter bleibt sso-service.de fremd
+        self.assertEqual(lauf(L, [(302, s, "")]), ("abgelehnt", [L]))
 
     def test_ohne_erfolgstext_unklar(self):
         self.assertEqual(lauf(L, [(200, "", "<p>Hallo</p>")])[0], "unklar")

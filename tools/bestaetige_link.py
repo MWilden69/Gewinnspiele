@@ -36,7 +36,11 @@ from urllib.parse import urljoin, urlsplit
 LISTE_URL = "https://mwilden69.github.io/Gewinnspiele/eintraege.json"
 
 # Vom Nutzer freigegebene Absender → Veranstalter (siehe BESTAETIGUNG.md)
-ZUORDNUNG = {"delius-klasing.de": "tour-magazin.de", "pentland.com": "your-berghaus.com"}
+ZUORDNUNG = {"delius-klasing.de": "tour-magazin.de", "pentland.com": "your-berghaus.com",
+             "scm-cheese.com": "schweizerkaese.de"}
+
+# Vom Nutzer freigegebene zusätzliche Weiterleitungsziele – gelten NUR für diesen Veranstalter
+ZUSATZ_ZIELE = {"elle.de": {"sso-service.de"}}
 
 # Newsletter-Dienste, über deren Klick-Links Bestätigungen oft laufen (nur als Zwischenstation/Linkdomain)
 DIENSTE = {
@@ -121,7 +125,7 @@ def main():
         ende("selbst", f"hoher Gewinn bei {org} – bitte selbst bestätigen")
 
     url = a.url.strip()
-    erlaubt = {von, org} | DIENSTE
+    erlaubt = {von, org} | DIENSTE | ZUSATZ_ZIELE.get(org, set())
     aktuell = url
     for sprung in range(MAX_SPRUENGE + 1):
         teile = urlsplit(aktuell)
