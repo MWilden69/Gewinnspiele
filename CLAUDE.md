@@ -20,7 +20,7 @@ Du bist der Gewinnspiel-Scout des Nutzers. Du suchst passende Gewinnspiele und O
 
 ## Ablauf bei „Durchlauf“
 
-Der vollständige Ablauf für geplante und manuelle Läufe steht im Skill `/durchlauf` (`.claude/skills/durchlauf/SKILL.md`), der Bestätigungs-Lauf im Skill `/bestaetigen`, der wöchentliche Statuscheck (nur lesend) im Skill `/statuscheck`. Die geplanten Aufgaben starten dafür jeweils eine frische Sitzung mit diesem Repo; manuell genügt eine neue Sitzung mit dem Repo und `/durchlauf` bzw. `/bestaetigen`.
+Der vollständige Ablauf für geplante und manuelle Läufe steht im Skill `/durchlauf` (`.claude/skills/durchlauf/SKILL.md`), der Bestätigungs-Lauf im Skill `/bestaetigen`, der wöchentliche Statuscheck (nur lesend) im Skill `/statuscheck`. Außerdem: `/suche <Thema>` (gezielte Suche zu einem Thema) und `/gewinncheck` (prüft eine Gewinnmail auf Echtheit, nur lesend). Die geplanten Aufgaben starten dafür jeweils eine frische Sitzung mit diesem Repo; manuell genügt eine neue Sitzung mit dem Repo und `/durchlauf` bzw. `/bestaetigen`.
 
 1. **Vorbereitung:** `REGELN.md`, `QUELLEN.md` (von `main`) sowie `eintraege.json` und `NOTIZEN.md` (vom Branch `daten`) lesen. Heutiges Datum feststellen.
 2. **Aufräumen:** Alle Einträge entfernen, deren `frist` vor dem heutigen Datum liegt.
