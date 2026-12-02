@@ -2,6 +2,8 @@
 
 Von den automatischen Läufen gepflegt (neueste oben). Die Quellenliste selbst steht in `QUELLEN.md` auf `main`.
 
+- 02.12.2026: -2 abgelaufen (Almgut, Melitta), keine neuen Einträge. TOUR/BIKE-Adventskalender: Hauptseite lesbar (Gravel-Bike-Hauptpreis, 24 Türchen, separate Teilnahme je Türchen), Türchen-Bedingungen weiter nicht abrufbar → bleibt ungeprüft. Allround-PC (Türchen 9 neu, Beobachtung), MOUNTAINBIKE/OUTDOOR (Adresse+Rätselfrage je Türchen, Bedingungen pro Tür), Urlaubsguru (App) unverändert; connect weiter 403. Websuchen Rad-Advent/Westerwald-Gastro ohne neue Treffer.
+
 - 01.12.2026 (Suche Rennrad): 0 neu. Verworfen: ROADBIKE-Leserwahl 2026 (Motor Presse, Start 23.06.2026, Teilnahmeschluss nirgends auffindbar, Bike-X-Seite 404 → vermutlich beendet), Rennrad-News User Award 2026 (endete 25.01.2026), RennRad-Magazin-Verlosungen (alle beendet), Fahrrad-XXL-Gutschein-Verlosung (nur für Bewerter/Kunden), Maratona dles Dolomites 2027 (Los-Anmeldung endete 10.11.2026). TOUR/BIKE-Adventskalender 2026 Seite noch leer bzw. nicht lesbar (Eintrag bleibt ungeprüft). ADAC: kein offenes Rennrad-Gewinnspiel für Mitglieder gefunden. Beobachtungsliste: 1 neuer Link (connect-Adventskalender, bereits in der Liste).
 
 - 01.12.2026 (Suche Mountainbike/E-MTB): +1 neu (eMTB-News Winterpokal, Monatsverlosung, Konto nötig). Verworfen/abgelaufen: MOUNTAINBIKE-Leserwahl (endete 04.08.2026), eMTB-News User Award (25.01.2026), ENDURO-Leserumfrage (31.08.2026), Upway-E-Bike (30.04.2026), bike-components-Advent 2026 (Bedingungen noch nicht online, 2025 nur Instagram/Facebook). ADAC: keine passende Mitglieder-Verlosung gefunden. Kein MTB-Gewinnspiel mit Bezug Westerwald gefunden. MOUNTAINBIKE-Adventskalender und BikeX-Weihnachtsgewinnspiel bereits in der Liste.
