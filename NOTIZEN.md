@@ -2,6 +2,8 @@
 
 Von den automatischen Läufen gepflegt (neueste oben). Die Quellenliste selbst steht in `QUELLEN.md` auf `main`.
 
+- 07.12.2026: Keine neuen Einträge, nichts abgelaufen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 14 (Philips Hue, über XXL-Eintrag abgedeckt). Verworfen: ELTERN- und BRIGITTE-Adventskalender (Scott-E-Bike; Werbeeinwilligung bzw. Newsletter-Abo Pflicht, Telefon abgefragt). SZ-Adventskalender (E-Bike, SZ-Konto, Werbeeinwilligung unklar, Veranstalterseite nicht abrufbar) → nicht übernommen. Westerwald-Suche: nichts Neues (VG-Rengsdorf-Waldbreitbach-Gewinnspiel weiter ohne klare Frist).
+
 - 06.12.2026: Keine neuen Einträge, nichts abgelaufen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 13 (ASUS ROG Kithara, über XXL-Eintrag abgedeckt). Suchen Rad-Advent/Westerwald: nichts Neues; BIKE/TOUR-Kalender 2026 weiter nicht lesbar → ungeprüft; Kaufland-Advent/Tchibo ohne Kategorie-Bezug. Casio-Kalender und Motorrad&Reisen weiter nicht geprüft.
 
 - 05.12.2026: -4 abgelaufen (Zuhause3 Wellness, homeplaza Cube, Celebrity Xcel, FARA Charity), keine neuen Einträge. Beobachtung: Allround-PC Türchen 12 (Samsung SSD, über XXL-Eintrag abgedeckt). TOUR/BIKE- und bike-magazin-Adventskalender: Cookie-/Paywall-Seite, Bedingungen weiter nicht lesbar → ungeprüft. BikeX-Weihnachtsgewinnspiel 2026 läuft (Einzelpreise, kein Rad). Motorrad&Reisen-Adventskalender (Motorrad, Hauptpreis 24.12.) nicht geprüft. Websuchen Westerwald/Gastro: nichts Neues.
