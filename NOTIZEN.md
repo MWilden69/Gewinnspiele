@@ -2,6 +2,8 @@
 
 Von den automatischen Läufen gepflegt (neueste oben). Die Quellenliste selbst steht in `QUELLEN.md` auf `main`.
 
+- 09.12.2026: Keine neuen Einträge, nichts abgelaufen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 16 (Zendure, über XXL-Eintrag abgedeckt), hifi.de-Meldung ohne Gewinnspiel. TOUR/BIKE-Türchen-Bedingungen weiter nicht lesbar → ungeprüft. Suchen Rad-Advent und Westerwald-Gastro: nichts Neues (Diamantrad nur Instagram, SZ/ELTERN wie bereits verworfen). MOTORRAD-Leserwahl weiter nicht geprüft.
+
 - 08.12.2026: +1 neu (Leserwahl AUDIO+stereoplay 2027, Bedingungen gelesen, 50 HiFi-Preise, Frist 11.01.2027, manuell_bestaetigen wegen Hauptpreis 19.200 €). Keine abgelaufenen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 15 (über XXL-Eintrag abgedeckt). Nicht übernommen: TOUR/BIKE-Leserumfrage (Marktforschung, keine Frist/Bedingungen sichtbar), MOTORRAD-Leserwahl 2027 (Frist 17.01.2027, Bedingungen nicht geprüft → nächster Lauf). TOUR/BIKE-Adventskalender weiter ungeprüft. Suchen Rad-Advent/Westerwald-Gastro: nichts Neues.
 
 - 07.12.2026: Keine neuen Einträge, nichts abgelaufen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 14 (Philips Hue, über XXL-Eintrag abgedeckt). Verworfen: ELTERN- und BRIGITTE-Adventskalender (Scott-E-Bike; Werbeeinwilligung bzw. Newsletter-Abo Pflicht, Telefon abgefragt). SZ-Adventskalender (E-Bike, SZ-Konto, Werbeeinwilligung unklar, Veranstalterseite nicht abrufbar) → nicht übernommen. Westerwald-Suche: nichts Neues (VG-Rengsdorf-Waldbreitbach-Gewinnspiel weiter ohne klare Frist).
