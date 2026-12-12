@@ -2,6 +2,8 @@
 
 Von den automatischen Läufen gepflegt (neueste oben). Die Quellenliste selbst steht in `QUELLEN.md` auf `main`.
 
+- 12.12.2026: Keine neuen Einträge, nichts abgelaufen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 19 (Teufel, über XXL-Eintrag abgedeckt), DigitalFernsehen-Treffer ohne Gewinnspiel. TOUR/BIKE-Kalender: Seite lesbar (1.–24.12., Türchen einzeln, Ziehung im neuen Jahr), Türchen-Bedingungen weiter nicht erreichbar → ungeprüft. Suchen Rad-Advent und Westerwald-Gastro: nichts Neues (M&R-Adventskalender Motorrad: Kategorie/Bedingungen nicht geprüft). Abgleich: 48 erledigt, 15 nicht interessant.
+
 - 11.12.2026: +1 neu (MOTORRAD-Leserwahl 2027, Bedingungen der Motor Presse gelesen, Frist 17.01.2027, manuell_bestaetigen wegen Motorrad-Hauptgewinn). Keine abgelaufenen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 18 (Luftreiniger, über XXL-Eintrag abgedeckt). TOUR/BIKE-Seite jetzt lesbar (Hauptpreis MYVELO Gavia, 24 Türchen), Türchen-Bedingungen aber auch mit Browser nicht erreichbar → weiter ungeprüft. Verworfen: ADAC Motorwelt-Preisrätsel (Telefon/SMS-Pflicht). BIKE- und RADFAHREN-Leserumfrage ohne erkennbare Frist/Bedingungen → nicht übernommen. Westerwald-Gastro-Suche: nichts Neues.
 
 - 10.12.2026: Keine neuen Einträge, nichts abgelaufen (früheste Frist 13.12.). Beobachtung: Allround-PC Türchen 17 (JBL, über XXL-Eintrag abgedeckt). TOUR/BIKE-Türchen-Bedingungen weiter nicht lesbar → ungeprüft (Hauptpreis MYVELO Gavia, 31 Türchen/24 Tage laut Seite). MOTORRAD-Leserwahl: Seite zeigt nur Ergebnis 2026, nichts zu prüfen.
