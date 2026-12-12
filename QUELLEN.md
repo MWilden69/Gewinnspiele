@@ -1,6 +1,8 @@
 # Quellen
 
-Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse, Uhren). Stand der Liste: 29.11.2026.
+Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse, Uhren). Stand der Liste: 12.12.2026.
+
+**Pflicht-Verzeichnisse (jeden Lauf vollständig):** #1 MyStipendium, #16/#28 Supergewinne, #2 Schnäppchenfuchs (Playwright), #36 mydealz-Gruppe Gewinnspiele (Playwright).
 
 | # | Quelle | URL | Art | Schwerpunkt |
 |---|--------|-----|-----|-------------|
@@ -38,9 +40,12 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 32 | Sporternährung (Websuche + Magazine) | Suchbegriffe: „Gewinnspiel Sporternährung“, „Verlosung Energieriegel / Gels Radsport“, „Gewinnspiel vegane Sportnahrung“; Magazine wie TOUR, Rennrad-News, Runner's World | Fachmagazin/Händler | Sporternährung |
 | 33 | Erlebnisse & Kurse (Websuche) | Suchbegriffe: „Gewinnspiel Fahrtechnikkurs“, „Verlosung Bikefitting“, „Gewinnspiel Leistungsdiagnostik“, „Gewinnspiel Trainingslager Rennrad“, „Gewinnspiel Kochkurs vegan“ | Fachmagazin/Anbieter | Erlebnisse & Kurse |
 | 34 | Technik: TV & HiFi (Websuche + Magazine) | Suchbegriffe: „Gewinnspiel Fernseher OLED“, „Gewinnspiel Lautsprecher / Kopfhörer / Plattenspieler“, „HiFi Gewinnspiel Verlosung“; Magazine: hifi.de, LowBeats, AreaDVD, DigitalFernsehen, audio.de, connect, HiFi-Regler (in der Beobachtungsliste) | Fachmagazin | Technik |
+| 36 | mydealz – Gruppe Gewinnspiele | https://www.mydealz.de/gruppe/gewinnspiele | Community | alle; neue Beiträge der Community, oft kleine Aktionen; nur mit echtem Browser (Playwright); Link zur Veranstalterseite folgen |
+| 37 | Kunden- und Verbandsmagazine (Websuche) | Suchbegriffe: „ADFC Radwelt Gewinnspiel“, „DAV Panorama Verlosung“, „DGV Golf Gewinnspiel“, „Kundenmagazin Gewinnspiel Reise“, „Sparkasse / Volksbank Gewinnspiel <Monat Jahr>“, „Krankenkasse Gewinnspiel Fahrrad“ | Verband/Kundenmagazin | alle; Mitglieder-Aktionen ohne Kauf-/Beitragspflicht übernehmen (wenig Konkurrenz) |
+| 38 | Online-Rätsel (Websuche) | Suchbegriffe: „Kreuzworträtsel Gewinnspiel online <Monat Jahr>“, „Preisrätsel Reise gewinnen“, „Rätsel Gewinnspiel Magazin“ | Magazin | Rätsel in allen Kategorien (Aufwand = wenig Konkurrenz) |
 | 35 | Uhren (Websuche) | Suchbegriffe: „Uhr gewinnen Gewinnspiel“, „Armbanduhr Verlosung“, „GPS-Uhr Gewinnspiel Garmin“; Magazin Chrononautix (in der Beobachtungsliste). Uhrenforen/-magazine meist ohne Feed oder blockiert (Uhrforum, WatchTime, Uhrinstinkt, Chronos) | Fachmagazin | Uhren |
 
-**Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 30.11.2026: 14 Feeds von Rad-, Reise-, Technik-, HiFi- und Uhrenmagazinen, 11 Gewinnspiel-Seiten). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
+**Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 12.12.2026: 14 Feeds von Rad-, Reise-, Technik-, HiFi- und Uhrenmagazinen, 11 Gewinnspiel-Seiten, MyStipendium-Hauptseite und 13 **Google-News-Suchfeeds** – je Kategorie eine Suche der letzten 7–14 Tage, max. 10 neue Treffer je Feed und Lauf). Liefert Google News aus der Cloud keine Treffer (Fehler im Lauf), im Bericht melden – Ersatz wäre Bing News RSS (`https://www.bing.com/news/search?q=…&format=rss`). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
 
 **Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
 
