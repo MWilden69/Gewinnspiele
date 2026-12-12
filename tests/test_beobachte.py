@@ -57,6 +57,19 @@ class Tests(unittest.TestCase):
         self.assertEqual(sorted(n["link"] for n in erg["neu"]),
                          ["https://andere.example/verlosung-e-bike", "https://seite.example/gewinnspiel/reise"])
 
+    def test_obergrenze_je_quelle_rest_kommt_spaeter(self):
+        items = "".join(f"<item><title>Gewinnspiel {i}</title><link>https://viel.example/{i}</link></item>"
+                        for i in range(5))
+        feed = f"<rss><channel>{items}</channel></rss>"
+        q = [{"name": "V", "url": "https://viel.example/feed", "art": "rss", "max_neu": 3}]
+        erg, stand = self.lauf(q, {"https://viel.example/feed": feed})
+        self.assertEqual(len(erg["neu"]), 3)
+        erg2, _ = self.lauf(q, {"https://viel.example/feed": feed}, stand=stand)
+        self.assertEqual([n["link"] for n in erg2["neu"]], ["https://viel.example/3", "https://viel.example/4"])
+
+    def test_leserwahl_zaehlt_als_schlagwort(self):
+        self.assertTrue(bo.SCHLAGWORT.search("Leserwahl 2027: Stimmen Sie ab"))
+
     def test_zweiter_lauf_meldet_nur_neues(self):
         q = [{"name": "M", "url": "https://mag.example/feed", "art": "rss"}]
         _, stand = self.lauf(q, {"https://mag.example/feed": RSS})
