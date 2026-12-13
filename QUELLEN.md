@@ -2,12 +2,11 @@
 
 Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse, Uhren). Stand der Liste: 12.12.2026.
 
-**Pflicht-Verzeichnisse (jeden Lauf vollständig):** #1 MyStipendium, #16/#28 Supergewinne, #2 Schnäppchenfuchs (Playwright), #36 mydealz-Gruppe Gewinnspiele (Playwright).
+**Pflicht-Verzeichnisse (jeden Lauf vollständig):** #1 MyStipendium, #16/#28 Supergewinne, #36 mydealz-Gruppe Gewinnspiele (Playwright).
 
 | # | Quelle | URL | Art | Schwerpunkt |
 |---|--------|-----|-----|-------------|
 | 1 | MyStipendium – Gewinnspiele | https://www.mystipendium.de/geld/kostenlose-gewinnspiele | Verzeichnis | alle; Unterseiten: `/geld/reise-gewinnen`, `/geld/e-bike-gewinnen`, `/geld/iphone-gewinnen`, `/geld/auto-gewinnen`, `/geld/wohnmobil-gewinnen`, `/geld/tickets-gewinnen`, `/geld/adventskalender-gewinnspiele` |
-| 2 | Schnäppchenfuchs – Gewinnspiele | https://schnaeppchenfuchs.com/gewinnspiele | Verzeichnis | alle (Werte per JavaScript, oft nicht abrufbar) |
 | 3 | schauinsland-reisen – Gewinnspiele | https://www.schauinsland-reisen.de/gewinnspiele | Veranstalter | Reisen |
 | 4 | inside digital – Adventskalender/Gewinnspiele | https://www.inside-digital.de/adventskalender | Magazin | Mobilfunk, Technik |
 | 5 | teltarif.de – Gewinnspiele | https://www.teltarif.de/gewinnspiel/ | Magazin | Mobilfunk (Adventskalender nur für Newsletter-Abonnenten) |
@@ -48,6 +47,8 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 **Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 12.12.2026: 14 Feeds von Rad-, Reise-, Technik-, HiFi- und Uhrenmagazinen, 11 Gewinnspiel-Seiten, MyStipendium-Hauptseite und 13 **Google-News-Suchfeeds** – je Kategorie eine Suche der letzten 7–14 Tage, max. 10 neue Treffer je Feed und Lauf). Liefert Google News aus der Cloud keine Treffer (Fehler im Lauf), im Bericht melden – Ersatz wäre Bing News RSS (`https://www.bing.com/news/search?q=…&format=rss`). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
 
 **Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
+
+**Gestrichen (13.12.2026):** #2 Schnäppchenfuchs – zeigt nur noch Einträge von 2018.
 
 ## Hinweise zum Abruf
 
