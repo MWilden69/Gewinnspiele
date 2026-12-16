@@ -1,22 +1,5 @@
 [
   {
-    "titel": "Mondi Hotel-Gutscheine",
-    "url": "https://www.mondihotels.com/de/newsletter/",
-    "typ": "gewinnspiel",
-    "kategorie": "Reisen",
-    "gewinn": "1x 1.000 €, 5x 500 €, 10x 200 € Mondi-Hotelgutschein",
-    "frist": "15.12.2026",
-    "benoetigte_angaben": "E-Mail (Newsletter-Anmeldung)",
-    "konto_noetig": false,
-    "newsletter_noetig": true,
-    "geprueft": true,
-    "loesung": "",
-    "sicherheit": "",
-    "gefunden_am": "28.11.2026",
-    "score": 4,
-    "hinweis": "Ab 18, kostenlos."
-  },
-  {
     "typ": "gewinnspiel",
     "konto_noetig": false,
     "newsletter_noetig": true,
@@ -682,6 +665,24 @@
     "score": 3,
     "taeglich": true,
     "hinweis": "Nur die Tagespreise sind ohne Kauf. Camper-Verlosung nur mit ALDI-Nord-Kassenbon (Kaufpflicht → ignorieren). Teilnahmebedingungen nicht ladbar."
+  },
+  {
+    "titel": "teltarif-Adventskalender: Tagespreise + Sonos Stereo Set / o2-Vertrag",
+    "url": "https://www.teltarif.de/adventskalender/",
+    "typ": "gewinnspiel",
+    "kategorie": "Mobilfunk",
+    "gewinn": "über 90 Preise, Hauptgewinn Sonos Stereo Set oder o2 Mobilfunkvertrag",
+    "frist": "24.12.2026",
+    "benoetigte_angaben": "E-Mail (Newsletter-Abonnent)",
+    "konto_noetig": false,
+    "newsletter_noetig": true,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "16.12.2026",
+    "score": 3,
+    "taeglich": true,
+    "hinweis": "Teilnahme nur für Abonnenten des kostenlosen teltarif-Newsletters; tägliche Preisfrage"
   },
   {
     "titel": "handyhase-Adventskalender: iPhone 18 Pro Max",
@@ -1908,6 +1909,24 @@
     "score": 4,
     "taeglich": false,
     "hinweis": "Teilnahmebedingungen auf der Seite nicht abrufbar; Frist laut MyStipendium."
+  },
+  {
+    "titel": "Familotel-Gewinnspiel (MEINE LIEBLINGE): 1 Woche Familienurlaub u. a.",
+    "url": "https://www.meine-lieblinge.com/familotel-gewinnspiel/",
+    "typ": "gewinnspiel",
+    "kategorie": "Reisen",
+    "gewinn": "3× 1 Woche Familotel, 3× Kurzurlaub (2 Nächte), 9× Fan-Pakete",
+    "frist": "31.01.2027",
+    "benoetigte_angaben": "Name, Adresse, E-Mail (Telefon freiwillig)",
+    "konto_noetig": false,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "16.12.2026",
+    "score": 3,
+    "taeglich": false,
+    "hinweis": "Werbeeinwilligungen (Familotel, TINEMA) freiwillig"
   },
   {
     "titel": "Marokko-Reise (E.O.F.T.)",
