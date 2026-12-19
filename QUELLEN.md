@@ -1,6 +1,6 @@
 # Quellen
 
-Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse, Uhren). Stand der Liste: 12.12.2026.
+Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleich gewichtet (Reisen, Technik, Mobilfunk, Fahrrad, Tennis, Sport, Fahrzeuge, Haushalt, Werkzeug, Radsport-Events, Tickets & Events, Gutscheine, Vegane Ernährung, Sporternährung, Erlebnisse & Kurse, Uhren). Stand der Liste: 19.12.2026.
 
 **Pflicht-Verzeichnisse (jeden Lauf vollständig):** #1 MyStipendium, #16/#28 Supergewinne, #36 mydealz-Gruppe Gewinnspiele (Playwright).
 
@@ -13,7 +13,6 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 6 | Allround-PC – Aktionen | https://www.allround-pc.com/aktionen | Magazin | Technik (XXL-Adventskalender) |
 | 7 | HiFi-Journal – Adventskalender | https://www.hifi-journal.de/adventskalender-2026 | Magazin | Technik (Audio/TV, Community-Konto nötig) |
 | 8 | TOUR/BIKE (Delius Klasing) – Adventskalender | https://www.tour-magazin.de/adventskalender/ | Magazin | Fahrrad |
-| 9 | MTB-News – Gewinnspiele | https://www.mtb-news.de/news/tag/gewinnspiel/ | Magazin | Fahrrad (viele alte Artikel – Datum prüfen) |
 | 10 | tennis MAGAZIN – Gewinnspiele | https://www.tennismagazin.de/gewinnspiele/ | Magazin | Tennis |
 | 11 | tennis.de (DTB) | https://www.tennis.de/ | Verband | Tennis (manche Aktionen nur mit Premium-Abo → Ausschluss) |
 | 12 | Runner's World – Gewinnspiele | https://www.runnersworld.de/gewinnspiele/ | Magazin | Sport |
@@ -31,7 +30,6 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 24 | Westerwald Touristik | https://www.westerwald.info/ | Regional | Reisen/Events im Westerwald |
 | 29 | Lokalmedien Westerwald (Websuche) | Suchbegriffe: „Restaurant Gutschein gewinnen Westerwald“, „Verlosung Gutschein Montabaur / Westerburg / Hachenburg / Koblenz / Limburg“ | Regional | Gutscheine (Restaurants) – Lokalradios, Stadtmagazine, Gastro-Jubiläen; reine Social-Media-Verlosungen ausschließen |
 | 25 | radsport-events.de | https://radsport-events.de/news | Fachportal | Radsport-Events (Startplätze, Jedermann-Rennen) |
-| 26 | Rennrad-News / MTB-News | https://www.rennrad-news.de/news/tag/gewinnspiel/ | Fachmagazin | Radsport-Events, Fahrrad |
 | 27 | MyStipendium – Tickets | https://www.mystipendium.de/geld/tickets-gewinnen | Verzeichnis | Tickets & Events |
 | 28 | Supergewinne – Gutscheine | https://www.supergewinne.de/gewinnspiele/gutscheine | Verzeichnis | Gutscheine (Achtung: viele mit Kassenbon/Code → Kaufpflicht) |
 | 30 | Regionale Firmen (Websuche) | Suchbegriffe: „Gewinnspiel evm“, „Gewinnspiel Sparkasse Westerwald-Sieg“, „Gewinnspiel Westerwald Bank“, „Gewinnspiel Stadtwerke Montabaur / Koblenz / Limburg“, „Verlosung Stadtmarketing Hachenburg / Westerburg / Bad Marienberg“, Energieversorger evm: https://www.evm.de | Regional | alle Kategorien; Kunden-/Mitglieder-Aktionen ohne Kundenpflicht übernehmen |
@@ -44,11 +42,13 @@ Diese Seiten durchsucht der Scout bei jedem Durchlauf. Die Kategorien sind gleic
 | 38 | Online-Rätsel (Websuche) | Suchbegriffe: „Kreuzworträtsel Gewinnspiel online <Monat Jahr>“, „Preisrätsel Reise gewinnen“, „Rätsel Gewinnspiel Magazin“ | Magazin | Rätsel in allen Kategorien (Aufwand = wenig Konkurrenz) |
 | 35 | Uhren (Websuche) | Suchbegriffe: „Uhr gewinnen Gewinnspiel“, „Armbanduhr Verlosung“, „GPS-Uhr Gewinnspiel Garmin“; Magazin Chrononautix (in der Beobachtungsliste). Uhrenforen/-magazine meist ohne Feed oder blockiert (Uhrforum, WatchTime, Uhrinstinkt, Chronos) | Fachmagazin | Uhren |
 
-**Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 12.12.2026: 14 Feeds von Rad-, Reise-, Technik-, HiFi- und Uhrenmagazinen, 11 Gewinnspiel-Seiten, MyStipendium-Hauptseite und 13 **Google-News-Suchfeeds** – je Kategorie eine Suche der letzten 7–14 Tage, max. 10 neue Treffer je Feed und Lauf). Liefert Google News aus der Cloud keine Treffer (Fehler im Lauf), im Bericht melden – Ersatz wäre Bing News RSS (`https://www.bing.com/news/search?q=…&format=rss`). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
+**Beobachtungsliste:** Zusätzlich prüft jeder Durchlauf die festen Feeds und Seiten in `beobachtung.json` mit `tools/beobachte.py` und bekommt nur neue Gewinnspiel-Artikel gemeldet (Stand 19.12.2026: 9 Feeds von Rad-, Reise-, Technik-, HiFi- und Uhrenmagazinen, 11 Gewinnspiel-Seiten, MyStipendium-Hauptseite und 13 **Google-News-Suchfeeds** – je Kategorie eine Suche der letzten 7–14 Tage, max. 10 neue Treffer je Feed und Lauf). Liefert Google News aus der Cloud keine Treffer (Fehler im Lauf), im Bericht melden – Ersatz wäre Bing News RSS (`https://www.bing.com/news/search?q=…&format=rss`). Geprüft und verworfen, weil ohne feste Gewinnspielseite oder Feed: Rad-Marken (Rose, Canyon, Cube, Schwalbe, Vaude, Ortlieb, Komoot …), Tourismusverbände (RLP, Westerwald, Eifel, Mosel, Sauerland, Südtirol, Tirol), Tennis-Händler/-Verbände, TOUR/ROADBIKE/BIKE (kein Feed), velomotion (blockiert).
 
 **Prüfwerkzeug (keine Quelle):** Schwarze Liste der Verbraucherzentrale Hamburg – https://www.vzhh.de/gewinnspiel-melden
 
 **Gestrichen (13.12.2026):** #2 Schnäppchenfuchs – zeigt nur noch Einträge von 2018.
+
+**Gestrichen (19.12.2026, Wochen-Review):** #9 MTB-News und #26 Rennrad-News – neuester Gewinnspiel-Artikel von 2023/2024, in 7 Läufen kein Fund. Aus der Beobachtungsliste entfernt: Feeds von Rennrad-News, MTB-News, eMTB-News, E-Bike-News und RennRad-Magazin (letzter Gewinnspiel-Artikel 2022–2025) sowie „Google News: Radsport-Events“ (keine Treffer, auch mit 30 Tagen und anderen Begriffen nicht). Radsport-Startplätze bleiben über Websuche (Mittwoch), We Love Cycling, Eschborn-Frankfurt und radsport-events.de (#25) abgedeckt.
 
 ## Hinweise zum Abruf
 
