@@ -58,7 +58,7 @@
     "typ": "gewinnspiel",
     "kategorie": "Technik",
     "gewinn": "31 Türchen mit Technik-Preisen (z. B. Philips Hue, JBL, Teufel-Kopfhörer, be quiet!-Bundle)",
-    "frist": "20.12.2026",
+    "frist": "22.12.2026",
     "benoetigte_angaben": "E-Mail, ggf. Adresse (Gewinnspiel-App)",
     "konto_noetig": false,
     "newsletter_noetig": false,
@@ -68,7 +68,25 @@
     "gefunden_am": "01.12.2026",
     "score": 4,
     "taeglich": true,
-    "hinweis": "Wohnsitz D/A, ab 14. Kostenlos. Letztes Türchen (24, Soundcore AeroClip 2) läuft 17.–20.12.2026; jedes Türchen ca. 4 Tage."
+    "hinweis": "Wohnsitz D/A, ab 14. Kostenlos. Kalender läuft über 24 Türchen hinaus; Türchen 26 (Xiaomi 17) läuft 19.–22.12.2026, jedes Türchen ca. 4 Tage."
+  },
+  {
+    "konto_noetig": false,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "Bergwelten-Adventkalender: 24 Outdoor-Preise + Kurzurlaub Katschberg",
+    "url": "https://www.bergwelten.com/a/bergwelten-adventkalender",
+    "typ": "gewinnspiel",
+    "kategorie": "Sport",
+    "gewinn": "24 Outdoor-Gewinnspiele (Ausrüstung, Bergmode, u. a. Jahresvorrat veganes Bio-Proteinpulver Schalk Mühle) und Hauptpreis Kurzurlaub Hotel Das KATSCHBERG",
+    "frist": "22.12.2026",
+    "benoetigte_angaben": "Name, E-Mail, ggf. Adresse",
+    "score": 5,
+    "hinweis": "Red Bull Media House. Wohnsitz D/A/CH, ab 18. Alle Türchen bis 22.12. offen, jedes einzeln teilnehmen. Werbeeinwilligung freiwillig."
   },
   {
     "typ": "gewinnspiel",
@@ -87,6 +105,24 @@
     "benoetigte_angaben": "Name, E-Mail",
     "score": 4,
     "hinweis": "Newsletter freiwillig. Steuern/Gebühren der Flüge trägt der Gewinner."
+  },
+  {
+    "konto_noetig": false,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "Weihnachts-Gewinnspiel VFA Koblenz: E-Bike, Tennis-Open- und Baskets-Tickets",
+    "url": "https://rz-corporate.funnel.surf/weihnachtsgewinn/start",
+    "typ": "gewinnspiel",
+    "kategorie": "Fahrrad",
+    "gewinn": "Hercules E-Bike Nos SUV 3.1, 3×2 Tickets Koblenz Tennis Open (Jan. 2027), 3×2 VIP-Karten EPG Baskets, AirPods, Tablet, Therme-Tickets u. a. (über 30 Preise)",
+    "frist": "23.12.2026",
+    "benoetigte_angaben": "Name, Adresse, E-Mail (Telefon freiwillig), Wunschpreise",
+    "score": 5,
+    "hinweis": "Verlag für Anzeigenblätter Koblenz. Wohnsitz Deutschland, ab 18, kostenlos. Sachpreise persönlich in Koblenz oder Limburg abholen; Tickets per Post."
   },
   {
     "typ": "gewinnspiel",
@@ -829,6 +865,24 @@
     "hinweis": "Nur für beOne-Mitglieder; Türchen 7 Tage offen"
   },
   {
+    "konto_noetig": false,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": true,
+    "titel": "EDEKA & Ferrero „Unser Fest mit Herz“: 5.800 Gewinne",
+    "url": "https://www.edeka-ferrero-gewinnspiel.de/",
+    "typ": "gewinnspiel",
+    "kategorie": "Haushalt",
+    "gewinn": "u. a. 22 Reisegutscheine, 111 KitchenAid Artisan, 260 Philips Airfryer, 222 EDEKA-Gutscheine à 150 €",
+    "frist": "24.12.2026",
+    "benoetigte_angaben": "E-Mail",
+    "score": 4,
+    "hinweis": "Wohnsitz Deutschland, volljährig, kein Kauf. Tägliche Teilnahme. Wegwerf-/Trash-Mails werden nicht berücksichtigt. Sonderverlosung nur für Ferrero-Newsletter (freiwillig)."
+  },
+  {
     "titel": "handyhase-Adventskalender: iPhone 18 Pro Max",
     "url": "https://www.handyhase.de/gewinnspiele/adventskalender-gewinnspiel-2026/",
     "typ": "gewinnspiel",
@@ -1013,6 +1067,24 @@
     "manuell_bestaetigen": true,
     "hinweis": "Ab 18. Bestätigtes Newsletter-Abo ist Pflicht. Jedes Türchen 4 Tage offen.",
     "score": 4
+  },
+  {
+    "konto_noetig": false,
+    "newsletter_noetig": true,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "Calumet-Weihnachtsgewinnspiel: Sony Alpha 7C II, Canon EOS R7 u. a.",
+    "url": "https://www.calumet.de/wettbewerbe/weihnachtsgewinnspiel",
+    "typ": "gewinnspiel",
+    "kategorie": "Technik",
+    "gewinn": "Sony Alpha 7C II mit Objektiv (2.745 €), Canon EOS R7 (1.989 €), Profoto A10, Tamron 90mm Macro",
+    "frist": "27.12.2026",
+    "benoetigte_angaben": "E-Mail (Newsletter)",
+    "score": 2,
+    "hinweis": "Wohnsitz Deutschland, ab 18. Teilnahme = Calumet-Newsletter (muss bei Ziehung aktiv sein)."
   },
   {
     "titel": "Gipfelfieber Outdoor-Adventskalender",
@@ -1666,6 +1738,25 @@
     "score": 2
   },
   {
+    "konto_noetig": false,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "engbers: Douro-Flussreise für 2 (Thurgau Travel)",
+    "url": "https://www.engbers.com/landingpage/gewinnspiel",
+    "typ": "gewinnspiel",
+    "kategorie": "Reisen",
+    "gewinn": "8-tägige Flussreise Douro Spirit für 2 inkl. Flug ab Frankfurt, Vollpension, Ausflüge",
+    "frist": "31.12.2026",
+    "benoetigte_angaben": "Name, Adresse, Geburtsdatum, E-Mail (Telefon freiwillig)",
+    "score": 4,
+    "manuell_bestaetigen": true,
+    "hinweis": "Ab 18, kein Kauf. Newsletter freiwillig, keine Weitergabe an Dritte. Benachrichtigung per Post. Reise April–November 2027."
+  },
+  {
     "typ": "gewinnspiel",
     "konto_noetig": false,
     "newsletter_noetig": false,
@@ -1952,6 +2043,24 @@
     "hinweis": "Ab 18, keine Buchung nötig, Newsletter freiwillig. Aufwand (eigener Beitrag) = wenig Konkurrenz."
   },
   {
+    "konto_noetig": false,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "Hyundai IONIQ 3 für sechs Monate",
+    "url": "https://www.hyundai.com/de/de/hyundai-welt/sponsoring-und-events/fussball-sponsoring/ioniq-3-gewinnspiel.html",
+    "typ": "gewinnspiel",
+    "kategorie": "Fahrzeuge",
+    "gewinn": "Hyundai IONIQ 3 als Leihwagen für 6 Monate inkl. Versicherung",
+    "frist": "11.01.2027",
+    "benoetigte_angaben": "Name, E-Mail, PLZ, Ort (Handynummer freiwillig)",
+    "score": 3,
+    "hinweis": "Wohnsitz Deutschland, Führerschein Klasse B. Übergabe/Rückgabe in Offenbach; Selbstbeteiligung im Schadensfall trägt der Gewinner. Werbeeinwilligung freiwillig."
+  },
+  {
     "titel": "AUTO ZEITUNG: Sennheiser MOMENTUM True Wireless 5",
     "url": "https://www.autozeitung.de/gewinnspiele/ein-weihnachtsgeschenk-fur-die-ohren",
     "typ": "gewinnspiel",
@@ -2057,6 +2166,24 @@
     "score": 3,
     "taeglich": false,
     "hinweis": "Frist geschätzt"
+  },
+  {
+    "konto_noetig": false,
+    "newsletter_noetig": true,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "CHIP Store: 3 Dreame-Saugroboter",
+    "url": "https://www.chipstore.de/chip-store-gewinnspiel/",
+    "typ": "gewinnspiel",
+    "kategorie": "Haushalt",
+    "gewinn": "3 gebrauchte, geprüfte Saugroboter (DreameBot L10S, Mova S10 Plus u. a.)",
+    "frist": "15.01.2027",
+    "benoetigte_angaben": "E-Mail (Newsletter)",
+    "score": 2,
+    "hinweis": "BurdaForward. Wohnsitz Deutschland, ab 18. Teilnahme = CHIP-Store-Newsletter. Endet 15.01.2027, 15 Uhr."
   },
   {
     "titel": "MOTORRAD-Leserwahl 2027 (Motorrad-Hauptgewinn)",
@@ -2534,6 +2661,24 @@
     "hinweis": "Wohnsitz Deutschland, ab 18. Gewinnfrage; Lösung laut MyStipendium."
   },
   {
+    "konto_noetig": false,
+    "newsletter_noetig": false,
+    "geprueft": true,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "Graubünden: Langlaufurlaub „Weitlanglaufen Engadin“ für 2",
+    "url": "https://www.graubuenden.ch/de/aktivitaeten/winter/langlaufen/langlaufregion",
+    "typ": "gewinnspiel",
+    "kategorie": "Reisen",
+    "gewinn": "Langlauf-Package Engadin für 2 Personen",
+    "frist": "15.03.2027",
+    "benoetigte_angaben": "Name, E-Mail, Antwort auf Gewinnfrage",
+    "score": 3,
+    "hinweis": "Graubünden Ferien. Wohnsitz CH, D, A oder FL, ab 18. Nordic-Newsletter freiwillig."
+  },
+  {
     "titel": "Hochzeitsreise nach Saint Lucia (braut.de)",
     "url": "https://braut.de/gewinnt-eure-traum-hochzeitsreise-nach-saint-lucia/",
     "typ": "gewinnspiel",
@@ -2586,6 +2731,24 @@
     "score": 3,
     "taeglich": false,
     "hinweis": "Werbeeinwilligung Veranstalter Pflicht (E-Mail-Angebote der ReiseClub Dortmund GmbH, widerrufbar). Keine Telefonangabe."
+  },
+  {
+    "konto_noetig": false,
+    "newsletter_noetig": true,
+    "geprueft": false,
+    "loesung": "",
+    "sicherheit": "",
+    "gefunden_am": "19.12.2026",
+    "taeglich": false,
+    "titel": "Wellnesshotel Riedlberg, Bayerischer Wald (wellness-heaven)",
+    "url": "https://www.wellness-heaven.de/wellness/wellness-gewinnspiel/",
+    "typ": "gewinnspiel",
+    "kategorie": "Reisen",
+    "gewinn": "2 Nächte für 2 im Luxus-Chalet mit privater Sauna, ¾-Pension (1.200 €)",
+    "frist": "01.04.2027",
+    "benoetigte_angaben": "Name, Adresse, E-Mail",
+    "score": 2,
+    "hinweis": "Teilnahme = Newsletter-Zustimmung, Double-Opt-in. Teilnahmebedingungen nicht gelesen."
   },
   {
     "titel": "Traumreise nach Kanada",
