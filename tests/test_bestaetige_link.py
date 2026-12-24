@@ -17,7 +17,8 @@ LISTE = [{"url": "https://www.veranstalter.de/gewinnspiel"},
          {"url": "https://www.teuer.de/reise", "manuell_bestaetigen": True},
          {"url": "https://www.tour-magazin.de/adventskalender/"},
          {"url": "https://www.schweizerkaese.de/gewinnspiel"},
-         {"url": "https://www.elle.de/gewinnspiel-x"}]
+         {"url": "https://www.elle.de/gewinnspiel-x"},
+         {"url": "https://www.bike24.de/gewinnspiel"}]
 L = "https://www.veranstalter.de/doi?t=abc"
 
 
@@ -92,6 +93,13 @@ class Tests(unittest.TestCase):
         u, s = "https://www.elle.de/doi", "https://login.sso-service.de/ok"
         self.assertEqual(lauf(u, [(302, s, ""), (200, "", "erfolgreich")], von="noreply@elle.de")[0], "bestaetigt")
         # für einen anderen Veranstalter bleibt sso-service.de fremd
+        self.assertEqual(lauf(L, [(302, s, "")]), ("abgelehnt", [L]))
+
+    def test_zuordnung_bike24_mit_zusatzziel(self):
+        u, s = "https://link.bike24.com/u/x", "https://node.ems-ci.com/confirm"
+        self.assertEqual(lauf(u, [(302, s, ""), (200, "", "bestätigt")], von="info@mail.bike24.com"),
+                         ("bestaetigt", [u, s]))
+        # für einen anderen Veranstalter bleibt ems-ci.com fremd
         self.assertEqual(lauf(L, [(302, s, "")]), ("abgelehnt", [L]))
 
     def test_ohne_erfolgstext_unklar(self):

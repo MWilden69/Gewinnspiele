@@ -37,10 +37,11 @@ LISTE_URL = "https://mwilden69.github.io/Gewinnspiele/eintraege.json"
 
 # Vom Nutzer freigegebene Absender → Veranstalter (siehe BESTAETIGUNG.md)
 ZUORDNUNG = {"delius-klasing.de": "tour-magazin.de", "pentland.com": "your-berghaus.com",
-             "scm-cheese.com": "schweizerkaese.de"}
+             "scm-cheese.com": "schweizerkaese.de",
+             "bike24.com": "bike24.de"}
 
 # Vom Nutzer freigegebene zusätzliche Weiterleitungsziele – gelten NUR für diesen Veranstalter
-ZUSATZ_ZIELE = {"elle.de": {"sso-service.de"}}
+ZUSATZ_ZIELE = {"elle.de": {"sso-service.de"}, "bike24.de": {"ems-ci.com"}}
 
 # Newsletter-Dienste, über deren Klick-Links Bestätigungen oft laufen (nur als Zwischenstation/Linkdomain)
 DIENSTE = {
