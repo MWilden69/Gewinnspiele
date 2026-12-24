@@ -9,7 +9,7 @@ Strikt nach diesen Regeln (ausführlich in `BESTAETIGUNG.md`). Sie gehen allem v
 
 1. Gmail-Tools (`mcp__Gmail__*`) per ToolSearch laden. Fehlen sie: nichts tun, per PushNotification melden „Bestätigungs-Lauf: Gmail nicht verfügbar“ und enden.
 2. **Nie selbst Links aufrufen.** Bestätigungslinks ausschließlich über `python3 tools/bestaetige_link.py` aufrufen (im Repo-Verzeichnis, Stand `origin/main`). Das Skript lädt die Erlaubt-Liste selbst, prüft Absender, Spam-Ordner, Gewinn-Themen im Betreff, hohe Gewinne und jede Weiterleitung. Kein curl, kein Browser, keine WebFetch für Mail-Links.
-3. Gmail durchsuchen mit `newer_than:10h in:anywhere -in:trash` (also inklusive Spam; 10 h, weil der Lauf alle 8 Stunden startet). Nur lesen – einzige Ausnahme ist Schritt 5a. Nichts löschen, beantworten, weiterleiten, senden.
+3. Gmail durchsuchen mit `newer_than:14h in:anywhere -in:trash` (also inklusive Spam; 14 h, weil der Lauf zweimal täglich alle 12 Stunden startet). Nur lesen – einzige Ausnahme ist Schritt 5a. Nichts löschen, beantworten, weiterleiten, senden.
 4. **Vorauswahl:** Bestätigungsmails (bestätigen, Bestätigung, Anmeldung abschließen, verifizieren, confirm, verify), für die es noch keine neuere Erfolgsmail desselben Absenders gibt. Link im Kontext „bestätigen/confirm“ wählen.
 5. **Prüfen und aufrufen:** `python3 tools/bestaetige_link.py --von <sender> --betreff "<betreff>" --url <link>` (Werte genau aus der Gmail-Antwort; liegt die Mail im Spam – labelIds enthält `SPAM` –, zusätzlich `--spam`) – pro Mail genau einmal. Enthält der Mailtext Gewinn-, Zahlungs- oder Login-Themen, das Skript nicht aufrufen. Ergebnis (letzte Zeile, JSON):
    - `bestaetigt` → bestätigt.
