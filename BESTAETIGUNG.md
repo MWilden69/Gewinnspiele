@@ -1,6 +1,6 @@
 # Bestätigungs-Assistent
 
-Ein geplanter Lauf (alle 8 Stunden in einer frischen Sitzung, Skill `/bestaetigen`) liest das Gewinnspiel-Postfach (Gmail-Connector) und bestätigt Double-Opt-in-Mails von Gewinnspielen, an denen der Nutzer selbst teilgenommen hat. Formulare schickt weiterhin nur der Nutzer ab.
+Ein geplanter Lauf (zweimal täglich, 09:01 und 21:01 Uhr, in einer frischen Sitzung, Skill `/bestaetigen`) liest das Gewinnspiel-Postfach (Gmail-Connector) und bestätigt Double-Opt-in-Mails von Gewinnspielen, an denen der Nutzer selbst teilgenommen hat. Formulare schickt weiterhin nur der Nutzer ab.
 
 ## Ablauf
 
@@ -16,7 +16,7 @@ Was das Skript selbst prüft (der Aufrufer kann das nicht abschwächen):
 - **Jede Weiterleitung einzeln:** vor jedem Schritt wieder https + erlaubte Domain, sonst Abbruch, ohne die fremde Seite aufzurufen. Höchstens 5 Weiterleitungen. Nur GET, nie Formulare.
 
 Schritte für den Agenten:
-1. **Mails suchen:** Gmail nach Mails der letzten 10 Stunden durchsuchen, **einschließlich Spam** (`newer_than:10h in:anywhere -in:trash`). Nur lesen – nichts löschen, beantworten oder weiterleiten. Einzige Ausnahme: das Ablegen in Schritt 4.
+1. **Mails suchen:** Gmail nach Mails der letzten 14 Stunden durchsuchen, **einschließlich Spam** (`newer_than:14h in:anywhere -in:trash`). Nur lesen – nichts löschen, beantworten oder weiterleiten. Einzige Ausnahme: das Ablegen in Schritt 4.
 2. **Vorauswahl:** Bestätigungsmails (bestätigen, Bestätigung, Anmeldung abschließen, verifizieren, confirm, verify), für die es noch **keine** neuere Erfolgsmail desselben Absenders gibt. Den Link im Kontext „bestätigen/confirm“ wählen.
 3. **Prüfen und aufrufen:** `python3 tools/bestaetige_link.py --von <sender> --betreff "<betreff>" --url <link>` ausführen, bei Mails im Spam (labelIds enthält `SPAM`) zusätzlich `--spam` – pro Mail **genau einmal**. Werte genau aus der Gmail-Antwort übernehmen. Enthält der Mailtext Gewinn-, Zahlungs- oder Login-Themen, das Skript gar nicht erst aufrufen. Ergebnis:
    - `bestaetigt` → bestätigt.
