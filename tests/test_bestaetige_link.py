@@ -17,7 +17,10 @@ LISTE = [{"url": "https://www.veranstalter.de/gewinnspiel"},
          {"url": "https://www.teuer.de/reise", "manuell_bestaetigen": True},
          {"url": "https://www.tour-magazin.de/adventskalender/"},
          {"url": "https://www.schweizerkaese.de/gewinnspiel"},
-         {"url": "https://www.elle.de/gewinnspiel-x"}]
+         {"url": "https://www.elle.de/gewinnspiel-x"},
+         {"url": "https://gewinnspiel.mein-ferrero.de/aktion"},
+         {"url": "https://www.merian.de/gewinnspiel/x"},
+         {"url": "https://www.awmagazin.de/gewinnspiele/x"}]
 L = "https://www.veranstalter.de/doi?t=abc"
 
 
@@ -93,6 +96,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(lauf(u, [(302, s, ""), (200, "", "erfolgreich")], von="noreply@elle.de")[0], "bestaetigt")
         # für einen anderen Veranstalter bleibt sso-service.de fremd
         self.assertEqual(lauf(L, [(302, s, "")]), ("abgelehnt", [L]))
+
+    def test_zuordnung_ferrero(self):
+        u = "https://doi.gewinnspiel.mein-ferrero.de/confirm"
+        self.assertEqual(lauf(u, [(200, "", "bestätigt")], von="noreply@meinferrero.ferrero.com")[0], "bestaetigt")
+
+    def test_hubspot_nur_fuer_merian_und_aw(self):
+        h = "https://x1.eu1.hubspotlinks.com/Ctc/abc"
+        for d in ("merian.de", "awmagazin.de"):
+            ziel = f"https://www.{d}/danke"
+            self.assertEqual(lauf(h, [(302, ziel, ""), (200, "", "Vielen Dank")], von=f"redaktion@{d}"),
+                             ("bestaetigt", [h, ziel]))
+        # für andere Veranstalter bleibt hubspotlinks.com fremd
+        self.assertEqual(lauf(h), ("abgelehnt", []))
+        # auch nach HubSpot wird jede Weiterleitung geprüft
+        self.assertEqual(lauf(h, [(302, "https://boese.example/x", "")], von="redaktion@merian.de"),
+                         ("abgelehnt", [h]))
 
     def test_ohne_erfolgstext_unklar(self):
         self.assertEqual(lauf(L, [(200, "", "<p>Hallo</p>")])[0], "unklar")
